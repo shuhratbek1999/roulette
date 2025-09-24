@@ -26,7 +26,6 @@ const MainLayout = ({ children }) => {
           <div
             style={{
               minWidth: 280,
-              // padding: "clamp(10px,3%,30px)",
             }}
           >
             {children}

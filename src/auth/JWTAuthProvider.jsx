@@ -1,5 +1,3 @@
-//This is uni auth system that contains user informations and actions such as login logout etc.
-
 import { createContext, useContext, useEffect, useState } from "react";
 import jwtAxios, { setAuthToken, setSiteId } from "./jwt-api";
 import { useNavigate } from "react-router-dom";

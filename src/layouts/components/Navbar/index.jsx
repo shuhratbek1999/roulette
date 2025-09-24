@@ -4,7 +4,7 @@ import React from "react";
 import { MenuFoldOutlined, MenuUnfoldOutlined } from "@ant-design/icons";
 import styles from "./index.module.scss";
 
-import logo from "../../../assets/logo.jpg";
+import logo from "../../../assets/logo.png";
 
 export default function Navbar({ collapsed, setCollapsed }) {
   return (
