@@ -1,7 +1,7 @@
 //This is a login page
 
 import React from "react";
-import logo from "../../../assets/logo.png";
+import logo from "../../../assets/logo.svg";
 import styles from "./index.module.scss";
 import { Button, Checkbox, Form, Input } from "antd";
 import { useAuthActions } from "../../../auth/JWTAuthProvider";

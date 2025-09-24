@@ -21,3 +21,9 @@
     margin: 0 auto 30px;
   }
 }
+
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
