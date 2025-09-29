@@ -1,9 +1,5 @@
 import axios from "axios";
-import { API_URL, ENV } from './../shared/env';
-
-
-console.log("API_URL:", API_URL);
-console.log("ENV:", ENV);
+import { API_URL } from './../shared/env';
 
 const jwtAxios = axios.create({
   baseURL: `${API_URL}/api/v1`, //YOUR_API_URL HERE
