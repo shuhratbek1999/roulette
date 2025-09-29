@@ -2,7 +2,7 @@ import axios from "axios";
 import { API_URL, ENV } from './../shared/env';
 
 
-console.log("API_URL:", API_URL); // bunda endi https://baas-api.w2w.uz chiqishi kerak
+console.log("API_URL:", API_URL);
 console.log("ENV:", ENV);
 
 const jwtAxios = axios.create({
