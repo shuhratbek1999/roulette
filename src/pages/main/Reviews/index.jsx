@@ -9,13 +9,11 @@ const ReviewPage = () => {
   const [data, setData] = useState([]);
   const [editingKey, setEditingKey] = useState(null);
 
-  // YouTube linkni iframe formatiga o‘tkazuvchi funksiya
+  // Function that converts a YouTube link to an iframe
   const normalizeYouTubeLink = (url) => {
-    // Agar iframe html berilgan bo‘lsa, src ichidan olib tashlaymiz
     const iframeMatch = url.match(/src="([^"]+)"/);
     if (iframeMatch) return iframeMatch[1];
 
-    // Agar oddiy youtube link bo‘lsa
     const watchMatch = url.match(/(?:v=|\/)([0-9A-Za-z_-]{11})(?:\?|&|$)/);
     if (watchMatch) {
       return `https://www.youtube.com/embed/${watchMatch[1]}`;
