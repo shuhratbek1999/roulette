@@ -103,7 +103,7 @@ const BookingsTable = ({ rows, selectedRowKeys, setSelectedRowKeys, onEdit, onDe
       },
     },
     {
-      title: "Действия",
+      title: "Actions",
       key: "actions",
       fixed: "right",
       render: (_, record) => (
@@ -113,17 +113,14 @@ const BookingsTable = ({ rows, selectedRowKeys, setSelectedRowKeys, onEdit, onDe
             icon={<EditOutlined />}
             onClick={() => onEdit(record)}
           >
-            Редактировать
           </Button>
           <Popconfirm
-            title="Удалить бронирование?"
-            okText="Да"
-            cancelText="Нет"
+            title="Delete reservation?"
+            okText="Yes"
+            cancelText="No"
             onConfirm={() => onDelete(record.id)}
           >
-            <Button type="link" danger icon={<DeleteOutlined />}>
-              Удалить
-            </Button>
+            <Button type="link" danger icon={<DeleteOutlined />}></Button>
           </Popconfirm>
         </Space>
       ),

@@ -19,18 +19,22 @@ aside{
             gap: 12px;
             color: #FFF;
             font-size: 16px;
-            font-weight: 400;
+            font-weight: 600;
             line-height: 22px; /* 137.5% */
             border-radius: 8px;
             transition: .3s ease all;
             &.active,
             &:hover{
-                background: #002C8C;
+                background: radial-gradient(99.35% 140.93% at 0% -40.93%, #FFCF9F 0%, #FF8001 100%);
             }
         }
         .cr-user-info{
             margin-top: auto;
             padding: 0;
+            background: radial-gradient(99.35% 140.93% at 0% -40.93%, #FFCF9F 0%, #FF8001 100%);
+            padding: 10px 12px;
+            border-radius: 8px;
+            min-height: 40px;
             a{
                 padding: 0 !important;
                 color: #FFF !important;
@@ -52,6 +56,10 @@ aside{
             }
             .cr-user-info-content{
                 margin: 0;
+            }
+            .cr-user-info-avatar{
+                background: white;
+                color: #000;
             }
         }
     }

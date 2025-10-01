@@ -47,11 +47,11 @@ const BookingForm = ({ open, onCancel, initialValues, onSubmit }) => {
   return (
     <Modal
       width={860}
-      title={isEdit ? "Изменить бронирование" : "Новое бронирование"}
+      title={isEdit ? "Edit your booking" : "New booking"}
       open={open}
       onCancel={onCancel}
       onOk={handleOk}
-      okText={isEdit ? "Сохранить" : "Добавить"}
+      okText={isEdit ? "Save" : "Add"}
       destroyOnClose
     >
       <Form

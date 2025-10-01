@@ -1,12 +1,13 @@
 .bookings-page {
-  padding: 20px;
-
   .bookings-actions {
     display: flex;
     gap: 10px;
     margin-bottom: 16px;
   }
-
+  .ant-card-body .ant-card-body{
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+  }
   .ant-card {
     border-radius: 12px;
   }
