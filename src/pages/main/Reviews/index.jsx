@@ -60,7 +60,7 @@ const ReviewPage = () => {
   };
 
   return (
-    <div style={{ padding: 24 }}>
+    <div>
       <Space style={{ justifyContent: "space-between", width: "100%" }}>
         <h2 style={{ marginBottom: 16 }}>Review Management</h2>
 
