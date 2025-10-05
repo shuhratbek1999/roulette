@@ -1,29 +1,29 @@
 import React from "react";
 import { Card, Button } from "antd";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import HallForm from "./components/HallForm";
+import RoomForm from "./components/RoomForm";
 
-const HallFormPage = () => {
+const RoomFormPage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { state: editingHall } = useLocation(); // ✅ editingBlog emas, editingHall bo‘lishi kerak
+  const { state: editingHall } = useLocation(); 
 
   const handleSave = (newHall, isEditing) => {
-    navigate("/main/hall", { state: { newHall, isEditing } });
+    navigate("/main/rooms", { state: { newHall, isEditing } });
   };
 
   return (
     <Card
       title={id ? "Edit Hall" : "Add a New Hall"}
-      extra={<Button onClick={() => navigate("/main/hall")}>Back</Button>}
+      extra={<Button onClick={() => navigate("/main/rooms")}>Back</Button>}
     >
-      <HallForm
+      <RoomForm
         onSave={handleSave}
         editingHall={editingHall} 
-        onCancelEdit={() => navigate("/main/hall")}
+        onCancelEdit={() => navigate("/main/rooms")}
       />
     </Card>
   );
 };
 
-export default HallFormPage;
+export default RoomFormPage;

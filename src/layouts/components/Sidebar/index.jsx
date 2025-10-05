@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 import { Layout, Menu } from "antd";
 import { NavLink } from "react-router-dom";
-import {
-  useLocation,
-  useNavigate,
-  useSearchParams,
-} from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import UserInfo from "../UserInfo";
 import menuItems from "../../../pages/menuItems";
 import "./index.style.scss";
@@ -18,14 +14,16 @@ const Sidebar = () => {
 
   return (
     <Sider trigger={null} collapsible collapsed={collapsed}>
-      {menuItems.map((item) => (
-        <Menu key={item.key}>
-          <NavLink to={item.link} activeClassName="menuTab active">
-            {item.icon}
-            <span>{item.messageId}</span>
-          </NavLink>
-        </Menu>
-      ))}
+      <div className="menu-wrap">
+        {menuItems.map((item) => (
+          <Menu key={item.key}>
+            <NavLink to={item.link} activeClassName="menuTab active">
+              {item.icon}
+              <span>{item.messageId}</span>
+            </NavLink>
+          </Menu>
+        ))}
+      </div>
       <UserInfo />
     </Sider>
   );

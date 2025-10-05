@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Form, Input, Button, Upload, Tabs, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 const { TabPane } = Tabs;
 const { TextArea } = Input;
 
-
-const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
+const FormWrap = ({ onSave, editingBlog, onCancelEdit }) => {
   const [form] = Form.useForm();
   const [activeTab, setActiveTab] = useState("uz");
 
@@ -47,7 +48,7 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
   const onFinishFailed = ({ errorFields }) => {
     if (errorFields.length) {
       const firstError = errorFields[0];
-      const [field, lang] = firstError.name; 
+      const [field, lang] = firstError.name;
 
       setActiveTab(lang);
 
@@ -59,49 +60,50 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
     <Form
       form={form}
       layout="vertical"
-      validateTrigger="onSubmit" 
+      validateTrigger="onSubmit"
       onFinish={onFinish}
       onFinishFailed={onFinishFailed}
     >
-
+      {/* Image upload */}
       <Form.Item
-              name="image"
-              label="Image"
-              valuePropName="fileList"
-              getValueFromEvent={(e) => e.fileList}
-              rules={editingBlog ? [] : [{ required: true, message: "Upload an image!" }]}
-            >
-              <Upload
-                listType="picture-card"
-                beforeUpload={(file) => {
-                  const allowedTypes = [
-                    "image/png",
-                    "image/jpeg",
-                    "image/jpg",
-                    "image/svg+xml",
-                    "image/webp",
-                  ];
-      
-                  if (!allowedTypes.includes(file.type)) {
-                    message.error("Only PNG, JPG, SVG or WEBP format is allowed!");
-                    return Upload.LIST_IGNORE; 
-                  }
-      
-                  return false;
-                }}
-                maxCount={1}
-              >
-                <div>
-                  <PlusOutlined />
-                  <div style={{ marginTop: 8 }}>Upload</div>
-                </div>
-              </Upload>
-            </Form.Item>
+        name="image"
+        label="Image"
+        valuePropName="fileList"
+        getValueFromEvent={(e) => e.fileList}
+        rules={editingBlog ? [] : [{ required: true, message: "Upload an image!" }]}
+      >
+        <Upload
+          listType="picture-card"
+          beforeUpload={(file) => {
+            const allowedTypes = [
+              "image/png",
+              "image/jpeg",
+              "image/jpg",
+              "image/svg+xml",
+              "image/webp",
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+              message.error("Only PNG, JPG, SVG or WEBP format is allowed!");
+              return Upload.LIST_IGNORE;
+            }
+
+            return false;
+          }}
+          maxCount={1}
+        >
+          <div>
+            <PlusOutlined />
+            <div style={{ marginTop: 8 }}>Upload</div>
+          </div>
+        </Upload>
+      </Form.Item>
 
       <Tabs activeKey={activeTab} onChange={(key) => setActiveTab(key)}>
+        {/* Uzbek */}
         <TabPane tab="UZ" key="uz" forceRender>
           <Form.Item
-            style={{ marginBottom: '10px' }}
+            style={{ marginBottom: "10px" }}
             name={["title", "uz"]}
             label="Title (UZ)"
             rules={[{ required: true, message: "Enter the Uzbek title!" }]}
@@ -109,7 +111,7 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
             <Input placeholder="Enter title in Uzbek" />
           </Form.Item>
           <Form.Item
-            style={{ marginBottom: '10px' }}
+            style={{ marginBottom: "10px" }}
             name={["description", "uz"]}
             label="Description (UZ)"
             rules={[{ required: true, message: "Enter the Uzbek description!" }]}
@@ -120,14 +122,16 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
             name={["body", "uz"]}
             label="Body (UZ)"
             rules={[{ required: true, message: "Enter the Uzbek body text!" }]}
+            valuePropName="value"
           >
-            <TextArea rows={4} placeholder="Enter body text in Uzbek" />
+            <ReactQuill theme="snow" style={{ height: 150, width: "100%", display: "inline-block" }} placeholder="Enter body text in Uzbek" />
           </Form.Item>
         </TabPane>
 
+        {/* Russian */}
         <TabPane tab="RU" key="ru" forceRender>
           <Form.Item
-            style={{ marginBottom: '10px' }}
+            style={{ marginBottom: "10px" }}
             name={["title", "ru"]}
             label="Title (RU)"
             rules={[{ required: true, message: "Enter the Russian title!" }]}
@@ -135,7 +139,7 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
             <Input placeholder="Enter title in Russian" />
           </Form.Item>
           <Form.Item
-            style={{ marginBottom: '10px' }}
+            style={{ marginBottom: "10px" }}
             name={["description", "ru"]}
             label="Description (RU)"
             rules={[{ required: true, message: "Enter the Russian description!" }]}
@@ -146,14 +150,16 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
             name={["body", "ru"]}
             label="Body (RU)"
             rules={[{ required: true, message: "Enter the Russian body text!" }]}
+            valuePropName="value"
           >
-            <TextArea rows={4} placeholder="Enter body text in Russian" />
+            <ReactQuill theme="snow" style={{ height: 150, width: "100%", display: "inline-block" }} placeholder="Enter body text in Russian" />
           </Form.Item>
         </TabPane>
 
+        {/* English */}
         <TabPane tab="EN" key="en" forceRender>
           <Form.Item
-            style={{ marginBottom: '10px' }}
+            style={{ marginBottom: "10px" }}
             name={["title", "en"]}
             label="Title (EN)"
             rules={[{ required: true, message: "Enter the English title!" }]}
@@ -161,7 +167,7 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
             <Input placeholder="Enter title in English" />
           </Form.Item>
           <Form.Item
-            style={{ marginBottom: '10px' }}
+            style={{ marginBottom: "10px" }}
             name={["description", "en"]}
             label="Description (EN)"
             rules={[{ required: true, message: "Enter the English description!" }]}
@@ -172,8 +178,9 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
             name={["body", "en"]}
             label="Body (EN)"
             rules={[{ required: true, message: "Enter the English body text!" }]}
+            valuePropName="value"
           >
-            <TextArea rows={4} placeholder="Enter body text in English" />
+            <ReactQuill theme="snow" style={{ height: 150, width: "100%", display: "inline-block" }} placeholder="Enter body text in English" />
           </Form.Item>
         </TabPane>
       </Tabs>
@@ -190,4 +197,4 @@ const BlogForm = ({ onSave, editingBlog, onCancelEdit }) => {
   );
 };
 
-export default BlogForm;
+export default FormWrap;

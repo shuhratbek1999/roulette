@@ -1,15 +1,20 @@
 import BlogsPage from "./Blogs";
 import BlogFormPage from "./Blogs/BlogFormPage";
 import Booking from "./Booking";
+import BookingFormPage from "./Booking/BookingFormPage";
 import Companies from "./Companies";
 import Dashboard from "./Dashboard";
-import HallPage from "./HallCards";
-import HallFormPage from "./HallCards/HallFormPage";
 import PartnersPage from "./Partners";
 import ReviewPage from "./Reviews";
 import Rooms from "./Rooms";
+import RoomFormPage from "./Rooms/RoomFormPage";
+import RoomsLeads from "./RoomsLeads";
 import Settings from "./Settings";
-import TelegramNews from "./TelegramNews";
+import UserPage from "./UsersPage";
+import UserFormPage from "./UsersPage/UserFormPage";
+import VacanciesPage from "./Vacancies";
+import VacanciesFormPage from "./Vacancies/VacanciesForm";
+import VacanciesLeads from "./VacanciesLeads";
 
 const mainRoutes = [
   {
@@ -17,12 +22,42 @@ const mainRoutes = [
     element: <Dashboard />,
   },
   {
+    path: "/main/users",
+    element: <UserPage />,
+  },
+  {
+    path: "/main/users/form",
+    element: <UserFormPage />,
+  },
+  {
+    path: "/main/users/edit/:id",
+    element: <UserFormPage />,
+  },
+  // Rooms
+  {
     path: "/main/rooms",
     element: <Rooms />,
   },
   {
+    path: "/main/rooms/form",
+    element: <RoomFormPage />,
+  },
+  {
+    path: "/main/rooms/edit/:id",
+    element: <RoomFormPage />,
+  },
+  // Booking
+  {
     path: "/main/booking",
     element: <Booking />,
+  },
+  {
+    path: "/main/booking/form",
+    element: <BookingFormPage />,
+  },
+  {
+    path: "/main/booking/edit/:id",
+    element: <BookingFormPage />,
   },
   {
     path: "/main/companies",
@@ -41,19 +76,6 @@ const mainRoutes = [
     path: "/main/blogs/edit/:id",
     element: <BlogFormPage />,
   },
-  // Hall page
-  {
-    path: "/main/hall",
-    element: <HallPage />,
-  },
-  {
-    path: "/main/hall/form",
-    element: <HallFormPage />,
-  },
-  {
-    path: "/main/hall/edit/:id",
-    element: <HallFormPage />,
-  },
   {
     path: "/main/partners",
     element: <PartnersPage />,
@@ -62,9 +84,26 @@ const mainRoutes = [
     path: "/main/reviews",
     element: <ReviewPage />,
   },
+  // Vacancies
   {
-    path: "/main/telegramNews",
-    element: <TelegramNews />,
+    path: "/main/vacancies",
+    element: <VacanciesPage />,
+  },
+  {
+    path: "/main/vacancies-leads",
+    element: <VacanciesLeads />,
+  },
+  {
+    path: "/main/vacancies/form",
+    element: <VacanciesFormPage />,
+  },
+  {
+    path: "/main/vacancies/edit/:id",
+    element: <VacanciesFormPage />,
+  },
+  {
+    path: "/main/rooms-leads",
+    element: <RoomsLeads />,
   },
   {
     path: "/main/settings",

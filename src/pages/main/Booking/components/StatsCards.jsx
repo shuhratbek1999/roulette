@@ -20,22 +20,22 @@ const StatsCards = ({ stats }) => {
 
   const cards = [
     {
-      title: "Общая сумма",
+      title: "Total amount",
       value: data.total,
       icon: <DollarOutlined style={{ color: "#1890ff" }} />,
     },
     {
-      title: "Оплачено",
+      title: "Paid",
       value: data.paid,
       icon: <CheckCircleOutlined style={{ color: "#52c41a" }} />,
     },
     {
-      title: "В ожидании",
+      title: "Waiting",
       value: data.pending,
       icon: <ClockCircleOutlined style={{ color: "#faad14" }} />,
     },
     {
-      title: "Отменено",
+      title: "Cancelled",
       value: data.cancelled,
       icon: <CloseCircleOutlined style={{ color: "#ff4d4f" }} />,
     },

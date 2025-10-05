@@ -1,88 +1,60 @@
-import React, { useState } from "react";
-import { Button, Card } from "antd";
-import RoomsTable from "./components/RoomsTable";
-import RoomFormModal from "./components/RoomFormModal";
-import FilterBar from "./components/FilterBar";
-import { PlusOutlined } from "@ant-design/icons";
-import "./index.style.scss";
+import React, { useState, useEffect } from "react";
+import { Card, Button, message } from "antd";
+import CardList from "./components/CardsList";
+import { useNavigate, useLocation } from "react-router-dom";
 
-// Demo data
-const initialRooms = [
-  { id: 1, name: "Зал №1", capacity: 100, building: "Building A" },
-  { id: 2, name: "Зал №2", capacity: 50, building: "Building B" },
-  { id: 3, name: "Зал №3", capacity: 200, building: "Building A" },
-];
+const Rooms = () => {
+  const [halls, setHalls] = useState([]);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-export default function Rooms() {
-  const [rooms, setRooms] = useState(initialRooms);
-  const [modalVisible, setModalVisible] = useState(false);
-  const [editingRoom, setEditingRoom] = useState(null);
+  useEffect(() => {
+    if (location.state?.newHall) {
+      const { newHall, isEditing } = location.state;
 
-  const handleAdd = () => {
-    setEditingRoom(null);
-    setModalVisible(true);
-  };
+      setHalls((prev) => {
+        if (isEditing) {
+          return prev.map((h) => (h.id === newHall.id ? newHall : h));
+        } else {
+          const exists = prev.some((h) => h.id === newHall.id);
+          return exists ? prev : [...prev, newHall];
+        }
+      });
 
-  const handleEdit = (room) => {
-    setEditingRoom(room);
-    setModalVisible(true);
-  };
+      navigate("/main/rooms", { replace: true });
+    }
+  }, [location.state, navigate]);
 
   const handleDelete = (id) => {
-    setRooms(rooms.filter((r) => r.id !== id));
-  };
-
-  const handleSubmit = (values) => {
-    if (editingRoom) {
-      setRooms(
-        rooms.map((r) =>
-          r.id === editingRoom.id ? { ...r, ...values } : r
-        )
-      );
-    } else {
-      const newRoom = { id: Date.now(), ...values };
-      setRooms([...rooms, newRoom]);
-    }
-    setModalVisible(false);
-  };
-
-  const handleSearch = (filters) => {
-    let filtered = initialRooms;
-    if (filters.name) {
-      filtered = filtered.filter((r) =>
-        r.name.toLowerCase().includes(filters.name.toLowerCase())
-      );
-    }
-    if (filters.building) {
-      filtered = filtered.filter((r) => r.building === filters.building);
-    }
-    setRooms(filtered);
-  };
-
-  const handleReset = () => {
-    setRooms(initialRooms);
+    setHalls((prev) => prev.filter((h) => h.id !== id));
+    message.success("Hall successfully deleted!");
   };
 
   return (
-    <div className="p-4">
+    <div>
       <Card
-        title="Управление залами"
+        style={{
+          borderRadius: "12px",
+          boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+          padding: "10px 0",
+        }}
+        title="List of Halls"
         extra={
-          <Button type="primary" onClick={handleAdd}>
-            <PlusOutlined /> Добавить зал
+          <Button type="primary" onClick={() => navigate("/main/rooms/form")}>
+            Add New Hall
           </Button>
         }
       >
-        <FilterBar onSearch={handleSearch} onReset={handleReset} />
-        <RoomsTable data={rooms} onEdit={handleEdit} onDelete={handleDelete} />
+        <CardList
+          halls={halls}
+          onEdit={(hall) =>
+            navigate(`/main/rooms/edit/${hall.id}`, { state: hall })
+          }
+          onDelete={handleDelete}
+        />
       </Card>
-
-      <RoomFormModal
-        visible={modalVisible}
-        onCancel={() => setModalVisible(false)}
-        onSubmit={handleSubmit}
-        initialValues={editingRoom}
-      />
     </div>
   );
-}
+};
+
+export default Rooms;

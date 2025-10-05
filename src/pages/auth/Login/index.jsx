@@ -21,8 +21,8 @@ export default function Login() {
             ENV === "development"
               ? {
                   rememberMe: true,
-                  phone: "998111111111",
-                  password: "root",
+                  login: "John51", // 🔑 yangi API uchun login
+                  password: "John512312",
                 }
               : {
                   rememberMe: true,
@@ -30,15 +30,15 @@ export default function Login() {
           }
         >
           <Form.Item
-            name="phone"
+            name="login"
             rules={[
               {
                 required: true,
-                message: "Foydalanuvchi telefonini kiritish majburiy!",
+                message: "Foydalanuvchi loginini kiritish majburiy!",
               },
             ]}
           >
-            <Input type="number" placeholder={"998(__)___-__-__"} />
+            <Input type="text" placeholder={"User name"} />
           </Form.Item>
 
           <Form.Item
@@ -52,16 +52,13 @@ export default function Login() {
                     );
                   }
                   return Promise.resolve();
-
-                  // return Promise.reject(
-                  //   new Error("Password length must be at least 8 characters")
-                  // );
                 },
               }),
             ]}
           >
             <Input.Password placeholder={"Parol:"} />
           </Form.Item>
+
           <Form.Item name="rememberMe" valuePropName="checked">
             <Checkbox>Eslab qolish</Checkbox>
           </Form.Item>

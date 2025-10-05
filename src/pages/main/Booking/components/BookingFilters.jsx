@@ -38,7 +38,7 @@ const BookingFilters = ({ onFilter }) => {
       <Row gutter={[16, 16]}>
         <Col xs={24} sm={12} md={6}>
           <Input
-            placeholder="Поиск по компании или клиенту"
+            placeholder="Search by company or client"
             prefix={<SearchOutlined />}
             value={form.search}
             onChange={(e) => handleChange("search", e.target.value)}
@@ -53,7 +53,7 @@ const BookingFilters = ({ onFilter }) => {
         </Col>
         <Col xs={24} sm={12} md={4}>
           <Select
-            placeholder="Зал"
+            placeholder="Hall"
             style={{ width: "100%" }}
             value={form.room}
             onChange={(val) => handleChange("room", val)}
@@ -65,7 +65,7 @@ const BookingFilters = ({ onFilter }) => {
         </Col>
         <Col xs={24} sm={12} md={4}>
           <Select
-            placeholder="Статус"
+            placeholder="Status"
             style={{ width: "100%" }}
             value={form.status}
             onChange={(val) => handleChange("status", val)}
@@ -78,14 +78,14 @@ const BookingFilters = ({ onFilter }) => {
         </Col>
         <Col xs={24} sm={12} md={4}>
           <Select
-            placeholder="Оплата"
+            placeholder="Payment"
             style={{ width: "100%" }}
             value={form.payment}
             onChange={(val) => handleChange("payment", val)}
             options={[
-              { label: "Оплачено", value: "paid" },
-              { label: "Частично", value: "partial" },
-              { label: "Долг", value: "debt" },
+              { label: "Paid", value: "paid" },
+              { label: "Partially", value: "partial" },
+              { label: "Debt", value: "debt" },
             ]}
           />
         </Col>
@@ -93,14 +93,14 @@ const BookingFilters = ({ onFilter }) => {
 
       <div className="filters-actions" style={{ marginTop: 16 }}>
         <Button type="primary" onClick={handleApply}>
-          Применить
+          Apply
         </Button>
         <Button
           style={{ marginLeft: 8 }}
           icon={<ReloadOutlined />}
           onClick={handleReset}
         >
-          Сбросить
+          Reset
         </Button>
       </div>
     </div>

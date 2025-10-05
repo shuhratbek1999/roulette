@@ -1,11 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import clsx from "clsx";
-import { Avatar, Dropdown, List } from "antd";
-import { FaChevronDown } from "react-icons/fa";
+import { Avatar, Dropdown } from "antd";
 import "./index.style.scss";
 import { useAuthActions, useAuthDatas } from "../../../auth/JWTAuthProvider";
-
 
 const UserInfo = () => {
   const { logout } = useAuthActions();
@@ -22,45 +19,46 @@ const UserInfo = () => {
     return "?";
   };
 
-  const menu = (
-    <List className="dropdown-list">
-      <List.Item onClick={() => navigate("/main/profile")}>
-        My Profile
-      </List.Item>
-      <List.Item onClick={logout}>Logout</List.Item>
-    </List>
-  );
+  const menu = {
+    items: [
+      {
+        key: "profile",
+        label: "My Profile",
+        onClick: () => navigate("/main/profile"),
+      },
+      {
+        key: "logout",
+        label: "Logout",
+        onClick: logout,
+      },
+    ],
+  };
 
   return (
-    <div className={clsx("cr-user-info", { light: true })}>
-      <Dropdown
-        className="user-profile-dropdown"
-        overlay={menu}
-        trigger={["click"]}
-        placement="bottomRight"
-        overlayStyle={{
-          zIndex: 1052,
-          minWidth: 150,
-        }}
+    <Dropdown
+      className="user-profile-dropdown"
+      menu={menu}
+      trigger={["click"]}
+      placement="bottomRight"
+      overlayStyle={{ zIndex: 1052, minWidth: 150 }}
+    >
+      <a
+        className="cr-user-info-inner ant-dropdown-link"
+        onClick={(e) => e.preventDefault()}
       >
-        <a className="cr-user-info-inner ant-dropdown-link" onClick={(e) => e.preventDefault()}>
-          <Avatar className="cr-user-info-avatar">
-            {getUserAvatar()}
-          </Avatar>
-
-          <span className="cr-user-info-content">
-            <span className="cr-user-name-info">
-              <h3 className={clsx("cr-user-name text-truncate", { light: true })}>
-                {user?.name || user?.phone || "User"}
-              </h3>
-            </span>
-            <span className="cr-user-designation text-truncate">
-              {user?.roleId ? `Role: ${user.roleId}` : "No Role"}
-            </span>
+        <Avatar className="cr-user-info-avatar">{getUserAvatar()}</Avatar>
+        <span className="cr-user-info-content">
+          <span className="cr-user-name-info">
+            <h3 className="cr-user-name text-truncate">
+              {user?.name || user?.phone || "User"}
+            </h3>
           </span>
-        </a>
-      </Dropdown>
-    </div>
+          <span className="cr-user-designation text-truncate">
+            {user?.roleId ? `Role: ${user.roleId}` : "No Role"}
+          </span>
+        </span>
+      </a>
+    </Dropdown>
   );
 };
 
