@@ -1,8 +1,9 @@
 import React from "react";
 import { Button, Popconfirm, Space, Tag } from "antd";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import Delete from "../../../../components/Delete";
 
-const userColumns = ({ onEdit, onDelete }) => [
+const userColumns = ({ onEdit, onDelete,refetch }) => [
   {
     title: "№",
     key: "index",
@@ -19,24 +20,19 @@ const userColumns = ({ onEdit, onDelete }) => [
     key: "login",
   },
   {
-    title: "Password",
-    dataIndex: "password",
-    key: "password",
-  },
-  {
     title: "Role",
     dataIndex: "role",
     key: "role",
   },
   {
     title: "Status",
-    dataIndex: "isActive",
-    key: "isActive",
+    dataIndex: "status",
+    key: "status",
     render: (status) =>
       status ? (
-        <Tag color="green">Active</Tag>
+        <Tag color="green">Available</Tag>
       ) : (
-        <Tag color="red">Inactive</Tag>
+        <Tag color="red">Unavailable</Tag>
       ),
   },
   {
@@ -44,19 +40,14 @@ const userColumns = ({ onEdit, onDelete }) => [
     key: "actions",
     render: (_, record) => (
       <Space>
+        {/* Edit button */}
         <Button
           type="link"
           onClick={() => onEdit(record)}
           icon={<EditOutlined />}
         />
-        <Popconfirm
-          title="Delete this user?"
-          okText="Yes"
-          cancelText="No"
-          onConfirm={() => onDelete(record.id)}
-        >
-          <Button danger type="link" icon={<DeleteOutlined />} />
-        </Popconfirm>
+
+        <Delete id={record.id} url="/users/delete" refetch={refetch}/>
       </Space>
     ),
   },

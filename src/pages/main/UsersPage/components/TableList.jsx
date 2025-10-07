@@ -1,19 +1,30 @@
-import React, { useState, useMemo } from "react";
-import { Table, Input } from "antd";
+import React, { useState } from "react";
+import { Table, Input, message } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import userColumns from "./columns";
+import { usePost } from "../../../../hooks";
+import Get from "../../../../hooks/modules/Get";
+import { useNavigate } from "react-router-dom";
 
-const TableList = ({ users, onEdit, onDelete }) => {
+const TableList = ({ onEdit }) => {
   const [search, setSearch] = useState("");
+  const { mutate: sendRequest, isPending } = usePost();
+  const navigate = useNavigate();
 
-  const filteredData = useMemo(() => {
-    if (!search) return users;
-    return users.filter((u) =>
-      u.name.toLowerCase().includes(search.toLowerCase())
+  const handleDelete = (id, refetch) => {
+    sendRequest(
+      { url: `/users/delete/${id}`, method: "delete" }, 
+      {
+        onSuccess: () => {
+          message.success("User deleted successfully");
+          refetch();
+        },
+        onError: (err) => {
+          message.error(err?.response?.data?.message || "Delete failed");
+        },
+      }
     );
-  }, [search, users]);
-
-  const columns = userColumns({ onEdit, onDelete });
+  };
 
   return (
     <>
@@ -25,13 +36,35 @@ const TableList = ({ users, onEdit, onDelete }) => {
         style={{ marginBottom: 16 }}
       />
 
-      <Table
-        rowKey="id"
-        dataSource={filteredData}
-        columns={columns}
-        pagination={{ pageSize: 5 }}
-        bordered
-      />
+      <Get name="users" url="/users/all" dataKey="result">
+        {({ items, isDataLoading, isDataEmpty, refetch }) => {
+          if (isDataLoading) return <p>Loading...</p>;
+          if (isDataEmpty) return <p>No users found.</p>;
+
+          const filteredData = !search
+            ? items
+            : items.filter((u) =>
+                u.name?.toLowerCase().includes(search.toLowerCase())
+              );
+
+          const columns = userColumns({
+            onEdit: (record) => navigate(`/main/users/edit/${record.id}`),
+            onDelete: (id) => handleDelete(id, refetch),
+            
+          });
+
+          return (
+            <Table
+              rowKey="id"
+              dataSource={items}
+              columns={columns}
+              pagination={{ pageSize: 5 }}
+              bordered
+              loading={isDataLoading || isPending}
+            />
+          );
+        }}
+      </Get>
     </>
   );
 };

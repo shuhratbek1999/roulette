@@ -10,7 +10,7 @@ export async function postData(props) {
    method = 'post',// <- lower-case to match axios: post/put/patch/delete
    config,         // <- keep name consistent (not 'configs')
   } = props || {}
-
+  
   const m = String(method).toLowerCase()
   if (typeof api[m] !== 'function') {
    throw new Error(`Unsupported method: ${method}`)
@@ -22,9 +22,10 @@ export async function postData(props) {
   })
 
   // axios signature: api.patch(url, data, config)
-  const res = await api[m](fullUrl, helper.removeEmptyFields(data), config)
+  const res = await api[m](fullUrl,  data instanceof FormData ? data : helper.removeEmptyFields(data), config)
   return res.data // return just data for convenience
  } catch (error) {
+    
   console.error('postData error:', error)
   throw error
  }

@@ -62,36 +62,31 @@ const JWTAuthProvider = ({ children }) => {
 
       // -------------
       setAuthToken(token);
-      setUserData({
-        user: null,
-        isLoading: false,
-        isAuthenticated: true,
-      });
 
       // Get user -----
-      // try {
-      //   const userRes = await jwtAxios.get("/auth/sign-in");
-      //   setUserData({
-      //     user: userRes?.data?.result?.user || userRes?.data?.data?.user,
-      //     isAuthenticated: true,
-      //     isLoading: false,
-      //   });
+      try {
+        const userRes = await jwtAxios.get("/auth/check-token");
+        setUserData({
+          user: userRes?.data?.result?.user || userRes?.data?.data?.user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
 
-      //   setSiteId(userRes?.data?.result?.user?.site_id);
-      // } catch (err) {
-      //   if (err.response?.status === 401) {
-      //     const newToken = await refreshAccessToken();
-      //     if (!newToken) {
-      //       logout();
-      //     }
-      //   } else {
-      //     setUserData({
-      //       user: null,
-      //       isLoading: false,
-      //       isAuthenticated: false,
-      //     });
-      //   }
-      // }
+        setSiteId(userRes?.data?.result?.user?.site_id);
+      } catch (err) {
+        if (err.response?.status === 401) {
+          const newToken = await refreshAccessToken();
+          if (!newToken) {
+            logout();
+          }
+        } else {
+          setUserData({
+            user: null,
+            isLoading: false,
+            isAuthenticated: false,
+          });
+        }
+      }
     };
 
     getAuthUser();

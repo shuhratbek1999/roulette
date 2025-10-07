@@ -9,12 +9,15 @@ import ReviewPage from "./Reviews";
 import Rooms from "./Rooms";
 import RoomFormPage from "./Rooms/RoomFormPage";
 import RoomsLeads from "./RoomsLeads";
+import ServicesPage from "./ServicesPage";
+import ServicesFormPage from "./ServicesPage/UserFormPage";
 import Settings from "./Settings";
 import UserPage from "./UsersPage";
 import UserFormPage from "./UsersPage/UserFormPage";
 import VacanciesPage from "./Vacancies";
 import VacanciesFormPage from "./Vacancies/VacanciesForm";
 import VacanciesLeads from "./VacanciesLeads";
+import WebsiteLeads from "./WebsiteLeads";
 
 const mainRoutes = [
   {
@@ -101,9 +104,26 @@ const mainRoutes = [
     path: "/main/vacancies/edit/:id",
     element: <VacanciesFormPage />,
   },
+  // Services
+  {
+    path: "/main/services",
+    element: <ServicesPage />,
+  },
+  {
+    path: "/main/services/form",
+    element: <ServicesFormPage />,
+  },
+  {
+    path: "/main/services/edit/:id",
+    element: <ServicesFormPage />,
+  },
   {
     path: "/main/rooms-leads",
     element: <RoomsLeads />,
+  },
+  {
+    path: "/main/leads",
+    element: <WebsiteLeads />,
   },
   {
     path: "/main/settings",

@@ -20,6 +20,12 @@ export const getBookingColumns = (onEdit, onDelete, onPayment) => [
     key: "actions",
     render: (_, record) => (
       <Space>
+        {/* Payment */}
+        <Button
+          type="link"
+          icon={<DollarOutlined />}
+          onClick={() => onPayment(record)}
+        ></Button>
         {/* Edit */}
         <Button
           type="link"
@@ -36,13 +42,6 @@ export const getBookingColumns = (onEdit, onDelete, onPayment) => [
         >
           <Button type="link" danger icon={<DeleteOutlined />} />
         </Popconfirm>
-
-        {/* Payment */}
-        <Button
-          type="link"
-          icon={<DollarOutlined />}
-          onClick={() => onPayment(record)}
-        ></Button>
       </Space>
     ),
   },
@@ -57,9 +56,7 @@ export const paymentColumns = [
     dataIndex: "status",
     key: "status",
     render: (v) => (
-      <Tag color={v === "paid" ? "green" : "red"}>
-        {v.toUpperCase()}
-      </Tag>
+      <Tag color={v === "paid" ? "green" : "red"}>{v.toUpperCase()}</Tag>
     ),
   },
 ];
