@@ -33,6 +33,7 @@ const initialData = [
     duration: 2,
     comment: "Mikrofon kerak bo‘ladi",
     status: "new",
+    
   },
   {
     id: 2,
