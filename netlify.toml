@@ -1,0 +1,5 @@
+[[redirects]]
+  from = "/api/*"
+  to = "http://edu-master-api.w2w.uz/:splat"
+  status = 200
+  force = true
