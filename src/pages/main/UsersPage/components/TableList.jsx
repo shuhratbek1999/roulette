@@ -3,7 +3,7 @@ import { Table, Input, message } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import userColumns from "./columns";
 import { usePost } from "../../../../hooks";
-import Get from "../../../../hooks/modules/get";
+import Get from "../../../../hooks/modules/getModule";
 import { useNavigate } from "react-router-dom";
 
 const TableList = ({ onEdit }) => {
