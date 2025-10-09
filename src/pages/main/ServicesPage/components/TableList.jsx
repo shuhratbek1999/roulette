@@ -19,6 +19,7 @@ const TableList = () => {
           message.success("Service deleted successfully");
           refetch();
         },
+
         onError: (err) => {
           message.error(err?.response?.data?.message || "Delete failed");
         },

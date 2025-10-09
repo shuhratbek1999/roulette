@@ -1,6 +1,5 @@
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import { Button, Popconfirm, Space, Tag } from "antd";
-import { usePost } from "../hooks";
 import { api } from "../services";
 
 export default function Delete({

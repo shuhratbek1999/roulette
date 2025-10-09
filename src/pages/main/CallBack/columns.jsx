@@ -1,4 +1,3 @@
-// src/components/LeadsColumns.jsx
 import React from "react";
 import { Tag, Button, Popconfirm, Space, Select } from "antd";
 import { DeleteOutlined } from "@ant-design/icons";
@@ -12,7 +11,7 @@ export const statusOptions = [
   { value: "rejected", label: "Rad etildi", color: "red" },
 ];
 
-const LeadsColumns = ({ handleStatusChange, handleDelete }) => {
+const useColumns = ({ handleStatusChange, handleDelete }) => {
   return [
     {
       title: "№",
@@ -94,4 +93,4 @@ const LeadsColumns = ({ handleStatusChange, handleDelete }) => {
   ];
 };
 
-export default LeadsColumns;
+export default useColumns;

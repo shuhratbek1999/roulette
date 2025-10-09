@@ -17,7 +17,7 @@ import UserFormPage from "./UsersPage/UserFormPage";
 import VacanciesPage from "./Vacancies";
 import VacanciesFormPage from "./Vacancies/VacanciesForm";
 import VacanciesLeads from "./VacanciesLeads";
-import WebsiteLeads from "./WebsiteLeads";
+import CallBack from "./CallBack";
 
 const mainRoutes = [
   {
@@ -122,8 +122,8 @@ const mainRoutes = [
     element: <RoomsLeads />,
   },
   {
-    path: "/main/leads",
-    element: <WebsiteLeads />,
+    path: "/main/callback",
+    element: <CallBack />,
   },
   {
     path: "/main/settings",

@@ -349,7 +349,7 @@ const menuItems = [
     messageId: "Rooms Leads",
   },
   {
-    key: "webLeads",
+    key: "callback",
     icon: (
       <svg
         width="20"
@@ -371,8 +371,8 @@ const menuItems = [
         />
       </svg>
     ),
-    link: "/main/leads",
-    messageId: "Website Leads",
+    link: "/main/callback",
+    messageId: "Call Back",
   },
   {
     key: "services",

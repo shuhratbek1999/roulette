@@ -3,7 +3,7 @@ import { Button, Popconfirm, Space, Tag } from "antd";
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import Delete from "../../../../components/Delete";
 
-const userColumns = ({ onEdit, onDelete,refetch }) => [
+const reviewsColumns = ({ onEdit, onDelete,refetch }) => [
   {
     title: "№",
     key: "index",
@@ -53,4 +53,4 @@ const userColumns = ({ onEdit, onDelete,refetch }) => [
   },
 ];
 
-export default userColumns;
+export default reviewsColumns;

@@ -2,8 +2,6 @@ import React, { useState } from "react";
 import {
   Table,
   Tag,
-  Button,
-  Popconfirm,
   Space,
   Input,
   Select,
@@ -14,7 +12,10 @@ import {
   Col,
 } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
-import LeadsColumns, { statusOptions } from "./columns";
+import useColumns, { statusOptions } from "./columns";
+import { usePost } from "../../../hooks";
+import Get from "../../../hooks/modules/getModule";
+import { useNavigate } from "react-router-dom";
 
 const { Title } = Typography;
 const { Option } = Select;
@@ -24,41 +25,26 @@ const initialData = [
     id: 1,
     name: "Ali Valiyev",
     phone: "+998 90 123 45 67",
-    company: "IT Company",
-    date: "2025-10-10",
-    startTime: "10:00",
-    endTime: "12:00",
-    roomType: "Konferensiya zali",
-    participants: 15,
-    duration: 2,
-    comment: "Mikrofon kerak bo‘ladi",
+    comment: "Mikrofon kerak",
     status: "new",
   },
   {
     id: 2,
     name: "Dilnoza Karimova",
     phone: "+998 91 222 33 44",
-    company: "Marketing Pro",
-    date: "2025-10-12",
-    startTime: "14:00",
-    endTime: "16:00",
-    roomType: "Seminar zali",
-    participants: 25,
-    duration: 2,
     comment: "Projektor kerak",
     status: "approved",
   },
 ];
 
-const WebsiteLeads = () => {
+const CallBack = () => {
   const [rows, setRows] = useState(initialData);
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState(null);
+  const [search, setSearch] = useState("");
+  const { mutate: sendRequest, isPending } = usePost();
+  const navigate = useNavigate();
 
-  const handleDelete = (id) => {
-    setRows((prev) => prev.filter((r) => r.id !== id));
-    message.success("Lead deleted!");
-  };
 
   const handleStatusChange = (id, newStatus) => {
     setRows((prev) =>
@@ -67,14 +53,21 @@ const WebsiteLeads = () => {
     message.success("Status updated!");
   };
 
-  const filteredData = rows.filter((r) => {
-    const matchesSearch =
-      r.name.toLowerCase().includes(searchText.toLowerCase()) ||
-      r.company.toLowerCase().includes(searchText.toLowerCase()) ||
-      r.phone.toLowerCase().includes(searchText.toLowerCase());
-    const matchesStatus = statusFilter ? r.status === statusFilter : true;
-    return matchesSearch && matchesStatus;
-  });
+    const handleDelete = (id, refetch) => {
+      sendRequest(
+        { url: `/callbacks/${id}`, method: "delete" },
+        {
+          onSuccess: () => {
+            message.success("Callback deleted successfully");
+            refetch();
+          },
+  
+          onError: (err) => {
+            message.error(err?.response?.data?.message || "Delete failed");
+          },
+        }
+      );
+    };
 
   return (
     <Card
@@ -91,7 +84,7 @@ const WebsiteLeads = () => {
       >
         <Col>
           <Title level={3} style={{ margin: 0 }}>
-            Rooms Leads
+            Call Back
           </Title>
         </Col>
         <Col>
@@ -127,18 +120,41 @@ const WebsiteLeads = () => {
         </Col>
       </Row>
 
-      <Table
-        rowKey="id"
-        dataSource={filteredData}
-        columns={LeadsColumns({ handleStatusChange, handleDelete })}
-        pagination={{ pageSize: 5 }}
-        scroll={{ x: "900px" }}
-        bordered
-        size="middle"
-        style={{ borderRadius: 12 }}
-      />
+      <Get name="callbacks" url="/callbacks" dataKey="result">
+        {({ items, isDataLoading, isDataEmpty, refetch }) => {
+          if (isDataLoading) return <p>Loading...</p>;
+          if (isDataEmpty) return <p>No Callbacks found.</p>;
+
+          const filteredData = !search
+            ? items
+            : items.filter(
+                (u) =>
+                  u.name_uz?.toLowerCase().includes(search.toLowerCase()) ||
+                  u.name_ru?.toLowerCase().includes(search.toLowerCase()) ||
+                  u.name_en?.toLowerCase().includes(search.toLowerCase())
+              );
+
+          const columns = useColumns({
+            onDelete: (id) => handleDelete(id, refetch),
+            refetch,
+          });
+
+          return (
+            <Table
+              rowKey="id"
+              dataSource={filteredData}
+              columns={columns({ handleStatusChange })}
+              pagination={{ pageSize: 5 }}
+              scroll={{ x: "900px" }}
+              bordered
+              loading={isDataLoading || isPending}
+              style={{ borderRadius: 12 }}
+            />
+          );
+        }}
+      </Get>
     </Card>
   );
 };
 
-export default WebsiteLeads;
+export default CallBack;
