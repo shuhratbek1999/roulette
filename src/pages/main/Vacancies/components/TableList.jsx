@@ -2,8 +2,9 @@ import React, { useMemo, useState } from "react";
 import { Table } from "antd";
 import TableToolbar from "./TableToolbar";
 import getTableColumns from "./columns";
+import Get from "../../../../hooks/modules/getModule";
 
-const TableList = ({ vacancies, onEdit, onDelete }) => {
+const TableList = ({ onEdit, onDelete }) => {
   const allColumns = getTableColumns({ onEdit, onDelete });
 
   const [searchText, setSearchText] = useState("");
@@ -15,15 +16,6 @@ const TableList = ({ vacancies, onEdit, onDelete }) => {
     visibleColumns.includes(col.key)
   );
 
-  const filteredData = useMemo(() => {
-    if (!searchText) return vacancies;
-    return vacancies.filter((vac) =>
-      Object.values(vac.title || {}).some((val) =>
-        val?.toLowerCase().includes(searchText.toLowerCase())
-      )
-    );
-  }, [searchText, vacancies]);
-
   return (
     <>
       <TableToolbar
@@ -34,14 +26,35 @@ const TableList = ({ vacancies, onEdit, onDelete }) => {
         setVisibleColumns={setVisibleColumns}
       />
 
-      <Table
-        rowKey="id"
-        dataSource={filteredData}
-        columns={filteredColumns}
-        pagination={{ pageSize: 5 }}
-        scroll={{ x: "1250px" }} 
-        bordered
-      />
+      <Get name="vacancies" url="/vacancies" dataKey="result">
+        {({ items = [], isDataLoading, isDataEmpty, refetch }) => {
+          const filteredData = useMemo(() => {
+            if (!searchText) return items;
+            return items.filter(
+              (item) =>
+                item.name_uz?.toLowerCase().includes(searchText.toLowerCase()) ||
+                item.name_ru?.toLowerCase().includes(searchText.toLowerCase()) ||
+                item.name_en?.toLowerCase().includes(searchText.toLowerCase())
+            );
+          }, [searchText, items]);
+
+          if (isDataLoading) return <p>Loading...</p>;
+          if (isDataEmpty) return <p>No vacancies found.</p>;
+
+          return (
+            <Table
+              rowKey="id"
+              dataSource={filteredData}
+              columns={filteredColumns}
+              pagination={{ pageSize: 5 }}
+              bordered
+              scroll={{ x: "1200px" }}
+              refetch={refetch}
+              loading={isDataLoading}
+            />
+          );
+        }}
+      </Get>
     </>
   );
 };

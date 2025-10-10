@@ -1,96 +1,77 @@
 import React from "react";
-import { Tag, Button, Popconfirm, Space, Select } from "antd";
-import { DeleteOutlined } from "@ant-design/icons";
+import { Tag, Select } from "antd";
+import Delete from "../../../components/Delete";
 
 const { Option } = Select;
 
 export const statusOptions = [
-  { value: "new", label: "Yangi", color: "blue" },
-  { value: "pending", label: "Kutilmoqda", color: "orange" },
-  { value: "approved", label: "Tasdiqlandi", color: "green" },
-  { value: "rejected", label: "Rad etildi", color: "red" },
+  { value: "new", label: "New", color: "blue" },
+  { value: "called", label: "Called", color: "green" },
+  { value: "rejected", label: "Rejected", color: "red" },
+  { value: "waiting", label: "Waiting", color: "orange" },
 ];
 
-const useColumns = ({ handleStatusChange, handleDelete }) => {
-  return [
-    {
-      title: "№",
-      key: "index",
-      render: (_, __, index) => index + 1,
-      width: 60,
-    },
-    {
-      title: "Name",
-      dataIndex: "name",
-      key: "name",
-    },
-    {
-      title: "Phone",
-      dataIndex: "phone",
-      key: "phone",
-      width: 150,
-    },
-    {
-      title: "Comment",
-      dataIndex: "comment",
-      key: "comment",
-      ellipsis: true,
-    },
-    {
-      title: "Status",
-      dataIndex: "status",
-      key: "status",
-      render: (value, record) => {
-        const current = statusOptions.find((s) => s.value === value);
-        return (
-          <Select
-            value={value}
-            bordered={false}
-            suffixIcon={null}
-            style={{
-              width: "100%",
-              boxShadow: "none",
-              background: "transparent",
-            }}
-            dropdownStyle={{ borderRadius: 8 }}
-            onChange={(newStatus) => handleStatusChange(record.id, newStatus)}
-          >
-            {statusOptions.map((s) => (
-              <Option key={s.value} value={s.value}>
-                <Tag
-                  color={s.color}
-                  style={{
-                    fontSize: 13,
-                    padding: "2px 6px",
-                    borderRadius: 6,
-                  }}
-                >
-                  {s.label}
-                </Tag>
-              </Option>
-            ))}
-          </Select>
-        );
-      },
-    },
-    {
-      title: "Actions",
-      key: "actions",
-      width: 100,
-      render: (_, record) => (
-        <Space>
-          <Popconfirm
-            title="Haqiqatan ham o‘chirmoqchimisiz?"
-            okText="Ha"
-            cancelText="Yo‘q"
-            onConfirm={() => handleDelete(record.id)}
-          >
-            <Button danger icon={<DeleteOutlined />} size="small" />
-          </Popconfirm>
-        </Space>
-      ),
-    },
-  ];
-};
+const useColumns = ({ handleStatusChange, refetch }) => [
+  {
+    title: "№",
+    key: "index",
+    render: (_, __, index) => index + 1,
+    width: 60,
+  },
+  {
+    title: "Ism",
+    dataIndex: "name",
+    key: "name",
+    width: 200,
+  },
+  {
+    title: "Telefon",
+    dataIndex: "phone",
+    key: "phone",
+    width: 250,
+  },
+  {
+    title: "Xabar",
+    dataIndex: "message",
+    key: "message",
+    width: 400,
+    ellipsis: true,
+  },
+  {
+    title: "Holat",
+    dataIndex: "status",
+    key: "status",
+    width: 150,
+    render: (value, record) => (
+      <Select
+        value={value}
+        bordered={false}
+        suffixIcon={null}
+        style={{ width: "100%" }}
+        dropdownStyle={{ borderRadius: 8 }}
+        onChange={(newStatus) => handleStatusChange(record.id, newStatus)}
+      >
+        {statusOptions.map((s) => (
+          <Option key={s.value} value={s.value}>
+            <Tag
+              color={s.color}
+              style={{ fontSize: 13, padding: "2px 6px", borderRadius: 6 }}
+            >
+              {s.label}
+            </Tag>
+          </Option>
+        ))}
+      </Select>
+    ),
+  },
+  {
+    title: "Actions",
+    key: "actions",
+    width: 100,
+    render: (_, record) => (
+      <Delete id={record.id} url="/callbacks" refetch={refetch} />
+    ),
+  },
+];
 
 export default useColumns;

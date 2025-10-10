@@ -6,27 +6,11 @@ import { useNavigate, useLocation } from "react-router-dom";
 const VacanciesPage = () => {
   const [vacancies, setVacancies] = useState([]);
   const navigate = useNavigate();
-  const location = useLocation();
-  useEffect(() => {
-    if (location.state?.newVacancies) {
-      const { newVacancies, isEditing } = location.state;
-
-      setVacancies((prev) => {
-        if (isEditing) {
-          return prev.map((b) => (b.id === newVacancies.id ? newVacancies : b));
-        } else {
-          const exists = prev.some((b) => b.id === newVacancies.id);
-          return exists ? prev : [...prev, newVacancies];
-        }
-      });
-
-      navigate("/main/vacancies", { replace: true });
-    }
-  }, [location.state, navigate]);
 
   const handleDelete = (id) => {
-    setVacancies((prev) => prev.filter((b) => b.id !== id));
-    message.success("Vacancies successfully deleted!");
+    setVacancies(vacancies.filter((u) => u.id !== id));
+    message.success("Deleted successfully");
+    refetch?.();
   };
 
   return (
@@ -55,6 +39,7 @@ const VacanciesPage = () => {
             })
           }
           onDelete={handleDelete}
+          refetch={refetch}
         />
       </Card>
     </div>

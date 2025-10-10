@@ -11,22 +11,6 @@ const TableList = () => {
   const { mutate: sendRequest, isPending } = usePost();
   const navigate = useNavigate();
 
-  const handleDelete = (id, refetch) => {
-    sendRequest(
-      { url: `/services/delete/${id}`, method: "delete" },
-      {
-        onSuccess: () => {
-          message.success("Service deleted successfully");
-          refetch();
-        },
-
-        onError: (err) => {
-          message.error(err?.response?.data?.message || "Delete failed");
-        },
-      }
-    );
-  };
-
   return (
     <>
       <Input
@@ -53,7 +37,6 @@ const TableList = () => {
 
           const columns = useColumns({
             onEdit: (record) => navigate(`/main/services/edit/${record.id}`),
-            onDelete: (id) => handleDelete(id, refetch),
             refetch,
           });
 

@@ -19,15 +19,29 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
   useEffect(() => {
     if (editingVacancy) {
       form.setFieldsValue({
-        title: editingVacancy.title,
-        description: editingVacancy.description,
-        workTime: editingVacancy.workTime,
+        name: {
+          uz: editingVacancy.name_uz,
+          ru: editingVacancy.name_ru,
+          en: editingVacancy.name_en,
+        },
+        description: {
+          uz: editingVacancy.description_uz,
+          ru: editingVacancy.description_ru,
+          en: editingVacancy.description_en,
+        },
+        work_days: {
+          uz: editingVacancy.work_days_uz,
+          ru: editingVacancy.work_days_ru,
+          en: editingVacancy.work_days_en,
+        },
+        work_times: editingVacancy.work_times,
         price: editingVacancy.price,
-        image: [
+        preview: [
           {
             uid: "-1",
-            url: editingVacancy.image,
             name: "image.png",
+            status: "done",
+            url: `${import.meta.env.VITE_API_URL}${editingVacancy.preview}`,
           },
         ],
       });
@@ -37,23 +51,38 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
   }, [editingVacancy, form]);
 
   const handleFinish = async (values) => {
+    const formData = new FormData();
+
+    // Faylni qo‘shish
+    const file = values.preview?.[0]?.originFileObj;
+    if (file) formData.append("preview", file);
+
+    // Qolgan ma'lumotlar
+    formData.append("name_uz", values.name?.uz || "");
+    formData.append("name_ru", values.name?.ru || "");
+    formData.append("name_en", values.name?.en || "");
+
+    formData.append("description_uz", values.description?.uz || "");
+    formData.append("description_ru", values.description?.ru || "");
+    formData.append("description_en", values.description?.en || "");
+
+    formData.append("work_days_uz", values.work_days?.uz || "");
+    formData.append("work_days_ru", values.work_days?.ru || "");
+    formData.append("work_days_en", values.work_days?.en || "");
+
+    formData.append("work_times", values.work_times || "");
+    formData.append("price", values.price || "");
+
     mutate(
       {
-        url: isEdit ? `/vacancies/update/${id}` : "/vacancies/create",
-        method: isEdit ? "PUT" : "POST",
-        data: values,
+        url: isEdit ? `/vacancies/${id}` : "/vacancies",
+        method: isEdit ? "PATCH" : "POST",
+        data: formData,
       },
       {
         onSuccess: (data) => {
-          const newVacancy = {
-            ...values,
-            id: editingVacancy ? editingVacancy.id : Date.now(),
-            date: editingVacancy
-              ? editingVacancy.date
-              : new Date().toLocaleDateString(),
-            image: values.image?.[0]?.url || values.image?.[0]?.thumbUrl,
-          };
-          onSave(newVacancy, !!editingVacancy);
+          message.success("Vacancy saved successfully!");
+          onSave?.(data.result, !!editingVacancy);
           navigate("/main/vacancies");
         },
         onError: () => {
@@ -77,33 +106,27 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
             setActiveTab(lang);
           }
           form.scrollToField(firstError.name);
-          message.error(
-            `"${field}" fill in the field (${lang?.toUpperCase() || ""})!`
-          );
+          message.error(`"${field}" fill in the field (${lang?.toUpperCase() || ""})!`);
         }
       }}
     >
       {/* Image upload */}
       <Form.Item
-        name="image"
+        name="preview"
         label="Vacancy photo"
         valuePropName="fileList"
-        getValueFromEvent={(e) => e.fileList}
-        rules={
-          editingVacancy
-            ? []
-            : [{ required: true, message: "Upload a picture!" }]
-        }
+        getValueFromEvent={(e) => e?.fileList}
+        rules={[
+          {
+            required: !editingVacancy,
+            message: "Upload a picture!",
+          },
+        ]}
       >
         <Upload
           listType="picture-card"
           beforeUpload={(file) => {
-            const allowedTypes = [
-              "image/png",
-              "image/jpeg",
-              "image/jpg",
-              "image/webp",
-            ];
+            const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
             if (!allowedTypes.includes(file.type)) {
               message.error("Faqat PNG, JPG yoki WEBP format!");
               return Upload.LIST_IGNORE;
@@ -119,26 +142,21 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         </Upload>
       </Form.Item>
 
-      {/* Work Time */}
-      <Form.Item
-        name="workTime"
-        label="Working hours (For example: Пн - Сб 09:00 - 18:00)"
-        rules={[{ required: true, message: "Working hours required.!" }]}
-      >
-        <Input placeholder="Пн - Сб 09:00 - 18:00" />
-      </Form.Item>
-
       {/* Price */}
       <Form.Item
         name="price"
         label="Price"
-        rules={[{ required: true, message: "Price is required.!" }]}
+        rules={[{ required: true, message: "Price is required!" }]}
       >
-        <InputNumber
-          min={0}
-          style={{ width: "100%" }}
-          placeholder="For example: 2 000 000"
-        />
+        <Input placeholder="For example: от 12 млн. сум" />
+      </Form.Item>
+
+      <Form.Item
+        name="work_times"
+        label="Work Times"
+        rules={[{ required: true, message: "Work Times is required!" }]}
+      >
+        <Input placeholder="For example: 09:00 - 18:00" />
       </Form.Item>
 
       {/* Multilang Tabs */}
@@ -147,19 +165,26 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
           <TabPane tab={lang.toUpperCase()} key={lang} forceRender>
             <Form.Item
               style={{ marginBottom: 20 }}
-              name={["title", lang]}
-              label={`Title (${lang.toUpperCase()})`}
-              rules={[{ required: true, message: `Title (${lang}) required!` }]}
+              name={["name", lang]}
+              label={`Name (${lang.toUpperCase()})`}
+              rules={[{ required: true, message: `Name (${lang}) required!` }]}
             >
-              <Input placeholder={`Title in ${lang.toUpperCase()}`} />
+              <Input placeholder={`Name in ${lang.toUpperCase()}`} />
+            </Form.Item>
+
+            <Form.Item
+              style={{ marginBottom: 20 }}
+              name={["work_days", lang]}
+              label={`Work Days (${lang.toUpperCase()})`}
+              rules={[{ required: true, message: `Work Days (${lang}) required!` }]}
+            >
+              <Input placeholder={`Пн - Сб (${lang.toUpperCase()})`} />
             </Form.Item>
 
             <Form.Item
               name={["description", lang]}
               label={`Description (${lang.toUpperCase()})`}
-              rules={[
-                { required: true, message: `Description (${lang}) required!` },
-              ]}
+              rules={[{ required: true, message: `Description (${lang}) required!` }]}
               valuePropName="value"
               getValueFromEvent={(content) => content}
             >

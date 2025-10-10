@@ -35,7 +35,7 @@ const Get = ({
     isDataLoading: isLoading && items.length === 0,
     isDataEmpty: !isLoading && items.length === 0,
     isDataSuccess: !isLoading && items.length > 0,
-    queryOption: data, // keeping your original shape
+    queryOption: data,
     ...data,
   });
 };

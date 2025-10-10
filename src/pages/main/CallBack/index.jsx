@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Table,
   Tag,
@@ -20,54 +20,32 @@ import { useNavigate } from "react-router-dom";
 const { Title } = Typography;
 const { Option } = Select;
 
-const initialData = [
-  {
-    id: 1,
-    name: "Ali Valiyev",
-    phone: "+998 90 123 45 67",
-    comment: "Mikrofon kerak",
-    status: "new",
-  },
-  {
-    id: 2,
-    name: "Dilnoza Karimova",
-    phone: "+998 91 222 33 44",
-    comment: "Projektor kerak",
-    status: "approved",
-  },
-];
-
 const CallBack = () => {
-  const [rows, setRows] = useState(initialData);
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState(null);
-  const [search, setSearch] = useState("");
   const { mutate: sendRequest, isPending } = usePost();
+  const [rows, setRows] = useState([]);
   const navigate = useNavigate();
 
-
-  const handleStatusChange = (id, newStatus) => {
-    setRows((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, status: newStatus } : r))
+  // Status change
+  const handleStatusChange = (id, newStatus, refetch) => {
+    sendRequest(
+      {
+        url: `/callbacks/${id}`,
+        method: "patch",
+        data: { status: newStatus },
+      },
+      {
+        onSuccess: () => {
+          message.success("Status muvaffaqiyatli yangilandi");
+          refetch();
+        },
+        onError: () => {
+          message.error("Statusni yangilashda xatolik");
+        },
+      }
     );
-    message.success("Status updated!");
   };
-
-    const handleDelete = (id, refetch) => {
-      sendRequest(
-        { url: `/callbacks/${id}`, method: "delete" },
-        {
-          onSuccess: () => {
-            message.success("Callback deleted successfully");
-            refetch();
-          },
-  
-          onError: (err) => {
-            message.error(err?.response?.data?.message || "Delete failed");
-          },
-        }
-      );
-    };
 
   return (
     <Card
@@ -90,7 +68,7 @@ const CallBack = () => {
         <Col>
           <Space>
             <Input
-              placeholder="Search..."
+              placeholder="Qidirish..."
               prefix={<SearchOutlined />}
               allowClear
               value={searchText}
@@ -120,22 +98,24 @@ const CallBack = () => {
         </Col>
       </Row>
 
+      {/*  GET /callbacks */}
       <Get name="callbacks" url="/callbacks" dataKey="result">
-        {({ items, isDataLoading, isDataEmpty, refetch }) => {
-          if (isDataLoading) return <p>Loading...</p>;
-          if (isDataEmpty) return <p>No Callbacks found.</p>;
+        {({ items, isDataLoading, refetch }) => {
+          useEffect(() => {
+            setRows(items);
+          }, [items]);
 
-          const filteredData = !search
-            ? items
-            : items.filter(
-                (u) =>
-                  u.name_uz?.toLowerCase().includes(search.toLowerCase()) ||
-                  u.name_ru?.toLowerCase().includes(search.toLowerCase()) ||
-                  u.name_en?.toLowerCase().includes(search.toLowerCase())
-              );
+          // Filtering
+          const filteredData = rows.filter((u) => {
+            const byName = u.name
+              ?.toLowerCase()
+              .includes(searchText.toLowerCase());
+            const byStatus = statusFilter ? u.status === statusFilter : true;
+            return byName && byStatus;
+          });
 
           const columns = useColumns({
-            onDelete: (id) => handleDelete(id, refetch),
+            handleStatusChange: (id, status) => handleStatusChange(id, status, refetch),
             refetch,
           });
 
@@ -143,7 +123,7 @@ const CallBack = () => {
             <Table
               rowKey="id"
               dataSource={filteredData}
-              columns={columns({ handleStatusChange })}
+              columns={columns}
               pagination={{ pageSize: 5 }}
               scroll={{ x: "900px" }}
               bordered
