@@ -70,7 +70,7 @@ const getTableColumns = ({ onEdit, onDelete, refetch }) => [
     key: "work_times",
   },
   {
-    title: "Salary",
+    title: "Price",
     dataIndex: "price",
     key: "price",
   },

@@ -6,6 +6,7 @@ const jwtAxios = axios.create({
   headers: {
     "Content-Type": "application/json",
     "ngrok-skip-browser-warning": "69420",
+    Authorization: `Bearer ${localStorage.getItem("token")}`
   },
 });
 

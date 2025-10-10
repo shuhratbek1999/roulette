@@ -3,12 +3,13 @@ import { Card, Button } from "antd";
 import FormWrap from "./components/FormWrap";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
-const BlogFormPage = ({ blogs, setBlogs }) => {
+const BlogFormPage = ({ blogs, setBlogs, refetch }) => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { state: editingBlog } = useLocation();
 
-  const handleSave = (newBlog, isEditing) => {
+   const handleSave = (newBlog, isEditing) => {
+    refetch?.();
     navigate("/main/blogs", { state: { newBlog, isEditing } });
   };
 

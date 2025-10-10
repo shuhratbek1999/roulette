@@ -10,17 +10,20 @@ const getTableColumns = ({ onEdit, onDelete }) => [
   },
   {
     title: "Image",
-    dataIndex: "image",
-    key: "image",
-    render: (text) => (
-      <Image
-        src={text}
-        alt="blog"
-        width={80}
-        height={60}
-        style={{ objectFit: "cover", borderRadius: 4 }}
-      />
-    ),
+    dataIndex: "preview",
+    key: "preview",
+    render: (preview) =>
+      preview ? (
+        <Image
+          src={`${import.meta.env.VITE_API_URL}${preview}`}
+          alt="service preview"
+          width={40}
+          height={40}
+          style={{ objectFit: "cover", borderRadius: 8 }}
+        />
+      ) : (
+        <Tag color="red">No Image</Tag>
+      ),
   },
   // Title
   {

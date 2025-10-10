@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Card, Button, message } from "antd";
 import VacanciesList from "./components/TableList";
 import { useNavigate, useLocation } from "react-router-dom";
+import Get from "../../../hooks/modules/getModule";
 
 const VacanciesPage = () => {
   const [vacancies, setVacancies] = useState([]);
@@ -31,16 +32,24 @@ const VacanciesPage = () => {
           </Button>
         }
       >
-        <VacanciesList
-          vacancies={vacancies}
-          onEdit={(vacancies) =>
-            navigate(`/main/vacancies/edit/${vacancies.id}`, {
-              state: vacancies,
-            })
-          }
-          onDelete={handleDelete}
-          refetch={refetch}
-        />
+        <Get name="vacancies" url="/vacancies" dataKey="result">
+          {({ items = [], isDataLoading, isDataEmpty, refetch }) => (
+            <VacanciesList
+              vacancies={items}
+              onEdit={
+                (vacancy) =>
+                  navigate(`/main/vacancies/edit/${vacancy.id}`, {
+                    state: vacancy,
+                  }) 
+              }
+              onDelete={(id) => {
+                message.success("Deleted successfully");
+                refetch?.();
+              }}
+              refetch={refetch}
+            />
+          )}
+        </Get>
       </Card>
     </div>
   );

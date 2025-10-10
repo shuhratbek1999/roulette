@@ -3,23 +3,24 @@ import { Card, Button } from "antd";
 import FormWrap from "./components/FormWrap";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
-const VacanciesFormPage = ({ vacancies, setvacancies }) => {
+const VacanciesFormPage = ({ vacancies, setvacancies, refetch }) => {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { state: editingBlog } = useLocation();
+  const { state: editingVacancy } = useLocation();
 
-  const handleSave = (newBlog, isEditing) => {
-    navigate("/main/vacancies", { state: { newBlog, isEditing } });
+  const handleSave = (newVacancy, isEditing) => {
+    refetch?.();
+    navigate("/main/vacancies", { state: { newVacancy, isEditing } });
   };
 
   return (
     <Card
-      title={id ? "Edit Blog" : "Add a New Blog"}
+      title={id ? "Edit Vacancy" : "Add a New Vacancy"}
       extra={<Button onClick={() => navigate("/main/vacancies")}>Back</Button>}
     >
       <FormWrap
         onSave={handleSave}
-        editingBlog={editingBlog}
+        editingVacancy={editingVacancy}
         onCancelEdit={() => navigate("/main/vacancies")}
       />
     </Card>

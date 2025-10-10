@@ -36,14 +36,16 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         },
         work_times: editingVacancy.work_times,
         price: editingVacancy.price,
-        preview: [
-          {
-            uid: "-1",
-            name: "image.png",
-            status: "done",
-            url: `${import.meta.env.VITE_API_URL}${editingVacancy.preview}`,
-          },
-        ],
+        preview: editingVacancy.preview
+          ? [
+              {
+                uid: "-1",
+                name: "image.png",
+                status: "done",
+                url: `${import.meta.env.VITE_API_URL}${editingVacancy.preview}`,
+              },
+            ]
+          : [],
       });
     } else {
       form.resetFields();
@@ -54,30 +56,47 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
     const formData = new FormData();
 
     // Faylni qo‘shish
-    const file = values.preview?.[0]?.originFileObj;
-    if (file) formData.append("preview", file);
+    // const file = values.preview?.[0]?.originFileObj;
+    // if (file) formData.append("preview", file);
 
-    // Qolgan ma'lumotlar
-    formData.append("name_uz", values.name?.uz || "");
-    formData.append("name_ru", values.name?.ru || "");
-    formData.append("name_en", values.name?.en || "");
+    // // Qolgan ma'lumotlar
+    // formData.append("name_uz", values.name?.uz || "");
+    // formData.append("name_ru", values.name?.ru || "");
+    // formData.append("name_en", values.name?.en || "");
 
-    formData.append("description_uz", values.description?.uz || "");
-    formData.append("description_ru", values.description?.ru || "");
-    formData.append("description_en", values.description?.en || "");
+    // formData.append("description_uz", values.description?.uz || "");
+    // formData.append("description_ru", values.description?.ru || "");
+    // formData.append("description_en", values.description?.en || "");
 
-    formData.append("work_days_uz", values.work_days?.uz || "");
-    formData.append("work_days_ru", values.work_days?.ru || "");
-    formData.append("work_days_en", values.work_days?.en || "");
+    // formData.append("work_days_uz", values.work_days?.uz || "");
+    // formData.append("work_days_ru", values.work_days?.ru || "");
+    // formData.append("work_days_en", values.work_days?.en || "");
 
-    formData.append("work_times", values.work_times || "");
-    formData.append("price", values.price || "");
+    // formData.append("work_times", values.work_times || "");
+    // formData.append("price", values.price || "");
+
+    Object.entries(values).forEach(([key, value]) => {
+      if (!value) return;
+
+      if (key === "preview" && value[0]?.originFileObj) {
+        formData.append(key, value[0].originFileObj);
+      }
+      else if (["name", "description", "work_days"].includes(key)) {
+        ["uz", "ru", "en"].forEach((lang) => {
+          formData.append(`${key}_${lang}`, value[lang] || "");
+        });
+      }
+      else {
+        formData.append(key, value);
+      }
+    });
 
     mutate(
       {
         url: isEdit ? `/vacancies/${id}` : "/vacancies",
         method: isEdit ? "PATCH" : "POST",
         data: formData,
+        config: { headers: { "Content-Type": "multipart/form-data" } },
       },
       {
         onSuccess: (data) => {
@@ -106,7 +125,9 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
             setActiveTab(lang);
           }
           form.scrollToField(firstError.name);
-          message.error(`"${field}" fill in the field (${lang?.toUpperCase() || ""})!`);
+          message.error(
+            `"${field}" fill in the field (${lang?.toUpperCase() || ""})!`
+          );
         }
       }}
     >
@@ -126,7 +147,12 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         <Upload
           listType="picture-card"
           beforeUpload={(file) => {
-            const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
+            const allowedTypes = [
+              "image/png",
+              "image/jpeg",
+              "image/jpg",
+              "image/webp",
+            ];
             if (!allowedTypes.includes(file.type)) {
               message.error("Faqat PNG, JPG yoki WEBP format!");
               return Upload.LIST_IGNORE;
@@ -176,7 +202,9 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
               style={{ marginBottom: 20 }}
               name={["work_days", lang]}
               label={`Work Days (${lang.toUpperCase()})`}
-              rules={[{ required: true, message: `Work Days (${lang}) required!` }]}
+              rules={[
+                { required: true, message: `Work Days (${lang}) required!` },
+              ]}
             >
               <Input placeholder={`Пн - Сб (${lang.toUpperCase()})`} />
             </Form.Item>
@@ -184,7 +212,9 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
             <Form.Item
               name={["description", lang]}
               label={`Description (${lang.toUpperCase()})`}
-              rules={[{ required: true, message: `Description (${lang}) required!` }]}
+              rules={[
+                { required: true, message: `Description (${lang}) required!` },
+              ]}
               valuePropName="value"
               getValueFromEvent={(content) => content}
             >
