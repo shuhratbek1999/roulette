@@ -1,8 +1,6 @@
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
-import { Space, Button, Image } from "antd";
+import { Space, Button, Image, Tag } from "antd";
 import Delete from "../../../../components/Delete";
-
-const BASE_URL = "https://edu-master-api.w2w.uz";
 
 const getTableColumns = ({ onEdit, onDelete, refetch }) => [
   {
@@ -17,18 +15,14 @@ const getTableColumns = ({ onEdit, onDelete, refetch }) => [
     render: (preview) =>
       preview ? (
         <Image
-          src={
-            typeof preview === "string"
-              ? `${import.meta.env.VITE_API_URL}${preview}`
-              : preview.url || ""
-          }
-          alt="vacancy"
-          width={60}
+          src={`${import.meta.env.VITE_API_URL}${preview}`}
+          alt="service preview"
+          width={100}
           height={60}
-          style={{ objectFit: "cover", borderRadius: 6 }}
+          style={{ objectFit: "cover", borderRadius: 8 }}
         />
       ) : (
-        "-"
+        <Tag color="red">No Image</Tag>
       ),
   },
   {

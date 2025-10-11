@@ -53,40 +53,19 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
   }, [editingVacancy, form]);
 
   const handleFinish = async (values) => {
+
     const formData = new FormData();
-
-    // Faylni qo‘shish
-    // const file = values.preview?.[0]?.originFileObj;
-    // if (file) formData.append("preview", file);
-
-    // // Qolgan ma'lumotlar
-    // formData.append("name_uz", values.name?.uz || "");
-    // formData.append("name_ru", values.name?.ru || "");
-    // formData.append("name_en", values.name?.en || "");
-
-    // formData.append("description_uz", values.description?.uz || "");
-    // formData.append("description_ru", values.description?.ru || "");
-    // formData.append("description_en", values.description?.en || "");
-
-    // formData.append("work_days_uz", values.work_days?.uz || "");
-    // formData.append("work_days_ru", values.work_days?.ru || "");
-    // formData.append("work_days_en", values.work_days?.en || "");
-
-    // formData.append("work_times", values.work_times || "");
-    // formData.append("price", values.price || "");
 
     Object.entries(values).forEach(([key, value]) => {
       if (!value) return;
 
       if (key === "preview" && value[0]?.originFileObj) {
         formData.append(key, value[0].originFileObj);
-      }
-      else if (["name", "description", "work_days"].includes(key)) {
+      } else if (["name", "description", "work_days"].includes(key)) {
         ["uz", "ru", "en"].forEach((lang) => {
           formData.append(`${key}_${lang}`, value[lang] || "");
         });
-      }
-      else {
+      } else {
         formData.append(key, value);
       }
     });
@@ -98,6 +77,12 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         data: formData,
         config: { headers: { "Content-Type": "multipart/form-data" } },
       },
+      // {
+      //   url: isEdit ? `/vacancies/${id}` : "/vacancies",
+      //   method: isEdit ? "PATCH" : "POST",
+      //   data: formData,
+      //   config: { headers: { "Content-Type": "multipart/form-data" } },
+      // },
       {
         onSuccess: (data) => {
           message.success("Vacancy saved successfully!");

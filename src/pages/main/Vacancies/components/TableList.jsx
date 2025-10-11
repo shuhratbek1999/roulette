@@ -5,7 +5,7 @@ import getTableColumns from "./columns";
 import Get from "../../../../hooks/modules/getModule";
 
 const TableList = ({ onEdit, onDelete, refetch }) => {
-  const allColumns = getTableColumns({ onEdit, onDelete, refetch }); // refetch uzatish
+  const allColumns = getTableColumns({ onEdit, onDelete, refetch }); 
 
   const [searchText, setSearchText] = useState("");
   const [visibleColumns, setVisibleColumns] = useState(

@@ -1,8 +1,9 @@
 import React from "react";
-import { Button, Popconfirm, Image } from "antd";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { Button, Image, Space } from "antd";
+import { EditOutlined } from "@ant-design/icons";
+import Delete from "../../../../components/Delete";
 
-const getTableColumns = ({ onEdit, onDelete }) => [
+const getTableColumns = ({ onEdit, onDelete, refetch }) => [
   {
     title: "№",
     key: "index",
@@ -17,51 +18,38 @@ const getTableColumns = ({ onEdit, onDelete }) => [
         <Image
           src={`${import.meta.env.VITE_API_URL}${preview}`}
           alt="service preview"
-          width={40}
-          height={40}
+          width={100}
+          height={60}
           style={{ objectFit: "cover", borderRadius: 8 }}
         />
       ) : (
         <Tag color="red">No Image</Tag>
       ),
   },
-  // Title
+  // Name
   {
-    title: "Title (UZ)",
-    dataIndex: ["title", "uz"],
-    key: "titleUz",
+    title: "Name (UZ)",
+    dataIndex: ["name_uz"],
+    key: "name_uz",
+    width: "300px",
   },
   {
-    title: "Title (RU)",
-    dataIndex: ["title", "ru"],
-    key: "titleRu",
+    title: "Name (RU)",
+    dataIndex: ["name_ru"],
+    key: "name_ru",
+    width: "300px",
   },
   {
-    title: "Title (EN)",
-    dataIndex: ["title", "en"],
-    key: "titleEn",
+    title: "Name (EN)",
+    dataIndex: ["name_en"],
+    key: "name_en",
+    width: "300px",
   },
-  // Description
+  // Content
   {
-    title: "Description (UZ)",
-    dataIndex: ["description", "uz"],
-    key: "descriptionUz",
-  },
-  {
-    title: "Description (RU)",
-    dataIndex: ["description", "ru"],
-    key: "descriptionRu",
-  },
-  {
-    title: "Description (EN)",
-    dataIndex: ["description", "en"],
-    key: "descriptionEn",
-  },
-  // Body
-  {
-    title: "Body (UZ)",
-    dataIndex: ["body", "uz"],
-    key: "bodyUz",
+    title: "Content (UZ)",
+    dataIndex: ["content_uz"],
+    key: "content_uz",
     render: (text) => (
       <div
         style={{
@@ -70,14 +58,16 @@ const getTableColumns = ({ onEdit, onDelete }) => [
           overflow: "hidden",
           textOverflow: "ellipsis",
         }}
-        dangerouslySetInnerHTML={{ __html: text }}
-      />
+        title={text?.replace(/<[^>]+>/g, "")}
+      >
+        {text?.replace(/<[^>]+>/g, "")}
+      </div>
     ),
   },
   {
-    title: "Body (RU)",
-    dataIndex: ["body", "ru"],
-    key: "bodyRu",
+    title: "Content (RU)",
+    dataIndex: ["content_ru"],
+    key: "content_ru",
     render: (text) => (
       <div
         style={{
@@ -86,14 +76,16 @@ const getTableColumns = ({ onEdit, onDelete }) => [
           overflow: "hidden",
           textOverflow: "ellipsis",
         }}
-        dangerouslySetInnerHTML={{ __html: text }}
-      />
+        title={text?.replace(/<[^>]+>/g, "")}
+      >
+        {text?.replace(/<[^>]+>/g, "")}
+      </div>
     ),
   },
   {
-    title: "Body (EN)",
-    dataIndex: ["body", "en"],
-    key: "bodyEn",
+    title: "Content (EN)",
+    dataIndex: ["content_en"],
+    key: "content_en",
     render: (text) => (
       <div
         style={{
@@ -102,34 +94,39 @@ const getTableColumns = ({ onEdit, onDelete }) => [
           overflow: "hidden",
           textOverflow: "ellipsis",
         }}
-        dangerouslySetInnerHTML={{ __html: text }}
-      />
+        title={text?.replace(/<[^>]+>/g, "")}
+      >
+        {text?.replace(/<[^>]+>/g, "")}
+      </div>
     ),
   },
   {
     title: "Date",
-    dataIndex: "date",
-    key: "date",
+    dataIndex: "createdAt",
+    key: "createdAt",
+    width: "350px",
+    whiteSpace: "nowrap",
+    render: (date) => {
+      if (!date) return "-";
+      const d = new Date(date);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    },
   },
   {
     title: "Actions",
     key: "actions",
     render: (_, record) => (
-      <div style={{ display: "flex" }}>
-        <Button type="link" onClick={() => onEdit(record)}>
-          <EditOutlined />
-        </Button>
-        <Popconfirm
-          title="Do you want to delete this blog??"
-          okText="Yes"
-          cancelText="No"
-          onConfirm={() => onDelete(record.id)}
-        >
-          <Button danger type="link">
-            <DeleteOutlined />
-          </Button>
-        </Popconfirm>
-      </div>
+      <Space>
+        <Button
+          type="link"
+          onClick={() => onEdit(record)}
+          icon={<EditOutlined />}
+        />
+        <Delete id={record.id} url="/blogs" refetch={refetch} />
+      </Space>
     ),
   },
 ];

@@ -42,10 +42,6 @@ const VacanciesPage = () => {
                     state: vacancy,
                   }) 
               }
-              onDelete={(id) => {
-                message.success("Deleted successfully");
-                refetch?.();
-              }}
               refetch={refetch}
             />
           )}

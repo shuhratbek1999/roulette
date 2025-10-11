@@ -18,6 +18,7 @@ import VacanciesPage from "./Vacancies";
 import VacanciesFormPage from "./Vacancies/VacanciesForm";
 import VacanciesLeads from "./VacanciesLeads";
 import CallBack from "./CallBack";
+import PartnersFormPage from "./Partners/PartnersFormPage";
 
 const mainRoutes = [
   {
@@ -79,9 +80,18 @@ const mainRoutes = [
     path: "/main/blogs/edit/:id",
     element: <BlogFormPage />,
   },
+  // Partners
   {
     path: "/main/partners",
     element: <PartnersPage />,
+  },
+  {
+    path: "/main/partners/form",
+    element: <PartnersFormPage />,
+  },
+  {
+    path: "/main/partners/edit/:id",
+    element: <PartnersFormPage />,
   },
   {
     path: "/main/reviews",

@@ -39,7 +39,7 @@ async function getAll({ queryKey, signal }) {
  * @param {object} [params={}] - Optional URL parameters.
  * @param {object} [queryOptions={}] - Optional useQuery options.
  */
-function useGetAll({ name, url, params = {}, queryOptions = {} }) {
+function useGet({ name, url, params = {}, queryOptions = {} }) {
   const safeParams = sanitizeParams(params);
 
   return useQuery({
@@ -55,4 +55,4 @@ function useGetAll({ name, url, params = {}, queryOptions = {} }) {
   });
 }
 
-export default useGetAll;
+export default useGet;
