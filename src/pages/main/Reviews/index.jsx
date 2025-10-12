@@ -12,7 +12,7 @@ const ReviewPage = () => {
   const { mutate, isPending } = usePost();
   const queryClient = useQueryClient();
 
-  // ✅ YouTube link validatsiya
+  // YouTube link validation
   const isValidYouTubeLink = (link) => {
     if (!link) return false;
     return (
@@ -22,7 +22,7 @@ const ReviewPage = () => {
     );
   };
 
-  // ✅ Modal yuborish
+  // Modal send
   const handleSubmit = (link) => {
     if (!link?.trim()) {
       return message.warning("Please enter a YouTube link");

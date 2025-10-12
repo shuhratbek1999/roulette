@@ -10,8 +10,16 @@ const TableList = ({ blogs, onEdit, onDelete, refetch }) => {
   const [search, setSearch] = useState("");
   const { mutate: sendRequest, isPending } = usePost();
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
 
-  const allColumns = getTableColumns({ onEdit, onDelete, refetch });
+  const allColumns = getTableColumns({
+    onEdit,
+    onDelete,
+    refetch,
+    currentPage,
+    pageSize,
+  });
 
   const [searchText, setSearchText] = useState("");
   const [visibleColumns, setVisibleColumns] = useState(
@@ -56,10 +64,18 @@ const TableList = ({ blogs, onEdit, onDelete, refetch }) => {
               rowKey="id"
               dataSource={filteredData}
               columns={filteredColumns}
-              pagination={{ pageSize: 5 }}
               bordered
               scroll={{ x: "1200px" }}
               loading={isDataLoading || isPending}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
             />
           );
         }}

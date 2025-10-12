@@ -1,6 +1,7 @@
 import React from "react";
 import { Tag, Select } from "antd";
 import Delete from "../../../components/Delete";
+import dayjs from "dayjs";
 
 const { Option } = Select;
 
@@ -35,7 +36,7 @@ const useColumns = ({ handleStatusChange, refetch }) => [
     title: "Phone",
     dataIndex: "phone",
     key: "phone",
-    width: 140,
+    width: 180,
   },
   {
     title: "City",
@@ -52,8 +53,8 @@ const useColumns = ({ handleStatusChange, refetch }) => [
   },
   {
     title: "Files",
-    dataIndex: "files",
-    key: "files",
+    dataIndex: `files`,
+    key: `files`,
     width: 150,
     render: (files) =>
       files && files.length > 0 ? (
@@ -61,12 +62,12 @@ const useColumns = ({ handleStatusChange, refetch }) => [
           {files.map((f, idx) => (
             <a
               key={idx}
-              href={f.link}
+              href={`${import.meta.env.VITE_API_URL}${f.link}`}
               target="_blank"
               rel="noreferrer"
               style={{ color: "#1677ff" }}
             >
-              {f.name}
+              {idx + 1}. {f.type}
             </a>
           ))}
         </div>
@@ -75,11 +76,10 @@ const useColumns = ({ handleStatusChange, refetch }) => [
       ),
   },
   {
-    title: "Date",
+    title: "Created At",
     dataIndex: "createdAt",
     key: "createdAt",
-    render: (value) => new Date(value).toLocaleString(),
-    width: 160,
+    render: (date) => dayjs(date).format("YYYY-MM-DD HH:mm"),
   },
   {
     title: "Status",

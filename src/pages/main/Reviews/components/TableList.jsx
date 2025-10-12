@@ -6,6 +6,8 @@ import Get from "../../../../hooks/modules/getModule";
 
 const TableList = ({ onEdit }) => {
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   return (
     <>
@@ -30,6 +32,8 @@ const TableList = ({ onEdit }) => {
           const columns = reviewsColumns({
             onEdit,
             refetch,
+            currentPage,
+            pageSize,
           });
 
           return (
@@ -37,7 +41,15 @@ const TableList = ({ onEdit }) => {
               rowKey="id"
               dataSource={filteredData}
               columns={columns}
-              pagination={{ pageSize: 5 }}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
               bordered
               loading={isDataLoading}
             />

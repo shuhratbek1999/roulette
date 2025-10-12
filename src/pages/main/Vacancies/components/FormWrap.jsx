@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Form, Input, Button, Upload, Tabs, message, InputNumber } from "antd";
+import { Form, Input, Button, Upload, Tabs, message, TimePicker } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { usePost } from "../../../../hooks";
 import { useParams, useNavigate } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import dayjs from "dayjs";
 
 const { TabPane } = Tabs;
 
@@ -34,7 +35,9 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
           ru: editingVacancy.work_days_ru,
           en: editingVacancy.work_days_en,
         },
-        work_times: editingVacancy.work_times,
+        work_times: editingVacancy.work_times
+          ? editingVacancy.work_times.split(" - ").map((t) => dayjs(t, "HH:mm"))
+          : [],
         price: editingVacancy.price,
         preview: editingVacancy.preview
           ? [
@@ -52,14 +55,17 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
     }
   }, [editingVacancy, form]);
 
-  const handleFinish = async (values) => {
-
+  const handleFinish = (values) => {
     const formData = new FormData();
 
     Object.entries(values).forEach(([key, value]) => {
       if (!value) return;
 
-      if (key === "preview" && value[0]?.originFileObj) {
+      if (key === "work_times" && Array.isArray(value)) {
+        const start = value[0]?.format("HH:mm") || "";
+        const end = value[1]?.format("HH:mm") || "";
+        formData.append(key, `${start} - ${end}`);
+      } else if (key === "preview" && value[0]?.originFileObj) {
         formData.append(key, value[0].originFileObj);
       } else if (["name", "description", "work_days"].includes(key)) {
         ["uz", "ru", "en"].forEach((lang) => {
@@ -77,12 +83,6 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         data: formData,
         config: { headers: { "Content-Type": "multipart/form-data" } },
       },
-      // {
-      //   url: isEdit ? `/vacancies/${id}` : "/vacancies",
-      //   method: isEdit ? "PATCH" : "POST",
-      //   data: formData,
-      //   config: { headers: { "Content-Type": "multipart/form-data" } },
-      // },
       {
         onSuccess: (data) => {
           message.success("Vacancy saved successfully!");
@@ -106,9 +106,7 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         if (errorFields.length) {
           const firstError = errorFields[0];
           const [field, lang] = firstError.name;
-          if (lang) {
-            setActiveTab(lang);
-          }
+          if (lang) setActiveTab(lang);
           form.scrollToField(firstError.name);
           message.error(
             `"${field}" fill in the field (${lang?.toUpperCase() || ""})!`
@@ -122,12 +120,7 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         label="Vacancy photo"
         valuePropName="fileList"
         getValueFromEvent={(e) => e?.fileList}
-        rules={[
-          {
-            required: !editingVacancy,
-            message: "Upload a picture!",
-          },
-        ]}
+        rules={[{ required: !editingVacancy, message: "Upload a picture!" }]}
       >
         <Upload
           listType="picture-card"
@@ -162,12 +155,18 @@ const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
         <Input placeholder="For example: от 12 млн. сум" />
       </Form.Item>
 
+      {/* Work times */}
       <Form.Item
         name="work_times"
         label="Work Times"
         rules={[{ required: true, message: "Work Times is required!" }]}
       >
-        <Input placeholder="For example: 09:00 - 18:00" />
+        <TimePicker.RangePicker
+          className="pill-picker"
+          placeholder={["Start Time", "End Time"]}
+          format="HH:mm"
+          value={form.getFieldValue("work_times") || []}
+        />
       </Form.Item>
 
       {/* Multilang Tabs */}

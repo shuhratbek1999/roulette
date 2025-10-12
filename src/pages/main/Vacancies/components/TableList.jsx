@@ -5,7 +5,10 @@ import getTableColumns from "./columns";
 import Get from "../../../../hooks/modules/getModule";
 
 const TableList = ({ onEdit, onDelete, refetch }) => {
-  const allColumns = getTableColumns({ onEdit, onDelete, refetch }); 
+const [currentPage, setCurrentPage] = useState(1);
+const [pageSize, setPageSize] = useState(10);
+
+const allColumns = getTableColumns({ onEdit, onDelete, refetch, currentPage, pageSize });
 
   const [searchText, setSearchText] = useState("");
   const [visibleColumns, setVisibleColumns] = useState(
@@ -50,7 +53,15 @@ const TableList = ({ onEdit, onDelete, refetch }) => {
               rowKey="id"
               dataSource={filteredData}
               columns={filteredColumns}
-              pagination={{ pageSize: 5 }}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
               bordered
               scroll={{ x: "1200px" }}
               loading={isDataLoading}

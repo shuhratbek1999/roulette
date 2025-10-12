@@ -10,10 +10,12 @@ const TableList = ({ onEdit }) => {
   const [search, setSearch] = useState("");
   const { mutate: sendRequest, isPending } = usePost();
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const handleDelete = (id, refetch) => {
     sendRequest(
-      { url: `/users/delete/${id}`, method: "delete" }, 
+      { url: `/users/delete/${id}`, method: "delete" },
       {
         onSuccess: () => {
           message.success("User deleted successfully");
@@ -50,7 +52,8 @@ const TableList = ({ onEdit }) => {
           const columns = userColumns({
             onEdit: (record) => navigate(`/main/users/edit/${record.id}`),
             onDelete: (id) => handleDelete(id, refetch),
-            
+            currentPage,
+            pageSize,
           });
 
           return (
@@ -58,9 +61,17 @@ const TableList = ({ onEdit }) => {
               rowKey="id"
               dataSource={items}
               columns={columns}
-              pagination={{ pageSize: 5 }}
               bordered
               loading={isDataLoading || isPending}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
             />
           );
         }}

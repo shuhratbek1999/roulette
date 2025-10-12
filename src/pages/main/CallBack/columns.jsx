@@ -11,11 +11,11 @@ export const statusOptions = [
   { value: "waiting", label: "Waiting", color: "orange" },
 ];
 
-const useColumns = ({ handleStatusChange, refetch }) => [
+const useColumns = ({ handleStatusChange, refetch, currentPage, pageSize }) => [
   {
     title: "№",
     key: "index",
-    render: (_, __, index) => index + 1,
+    render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
     width: 60,
   },
   {

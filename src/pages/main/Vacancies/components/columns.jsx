@@ -2,11 +2,11 @@ import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { Space, Button, Image, Tag } from "antd";
 import Delete from "../../../../components/Delete";
 
-const getTableColumns = ({ onEdit, onDelete, refetch }) => [
+const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "№",
     key: "index",
-    render: (_, __, index) => index + 1,
+    render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
   },
   {
     title: "Image",
@@ -126,7 +126,14 @@ const getTableColumns = ({ onEdit, onDelete, refetch }) => [
     title: "Created At",
     dataIndex: "createdAt",
     key: "createdAt",
-    render: (date) => new Date(date).toLocaleString(),
+     render: (date) => {
+      if (!date) return "-";
+      const d = new Date(date);
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    },
   },
   {
     title: "Actions",

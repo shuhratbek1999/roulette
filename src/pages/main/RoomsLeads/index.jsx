@@ -55,8 +55,11 @@ const RoomsLeads = () => {
         padding: "10px",
       }}
     >
-      {/* === Header qismi (Title + Filterlar) === */}
-      <Row justify="space-between" align="middle" style={{ marginBottom: "30px" }}>
+      <Row
+        justify="space-between"
+        align="middle"
+        style={{ marginBottom: "30px" }}
+      >
         <Col>
           <Title level={3} style={{ margin: 0 }}>
             Rooms Leads
@@ -97,6 +100,54 @@ const RoomsLeads = () => {
 
       {/* === GET /leads data === */}
       <Get name="leads" url="/leads" dataKey="result">
+        {({ items, isDataLoading, refetch }) => {
+          console.log("📦 items:", items);
+
+          const rows = Array.isArray(items)
+            ? items
+            : Array.isArray(items?.result)
+            ? items.result
+            : [];
+
+          const filteredData = rows.filter((u) => {
+            const byName = u.name
+              ?.toLowerCase()
+              .includes(searchText.toLowerCase());
+            const byCompany = u.company_name
+              ?.toLowerCase()
+              .includes(searchText.toLowerCase());
+            const byPhone = u.phone
+              ?.toLowerCase()
+              .includes(searchText.toLowerCase());
+            const byType = u.Type?.name
+              ?.toLowerCase()
+              .includes(searchText.toLowerCase());
+            const byStatus = statusFilter ? u.status === statusFilter : true;
+            return (byName || byCompany || byPhone || byType) && byStatus;
+          });
+
+          const columns = useColumns({
+            handleStatusChange: (id, status) =>
+              handleStatusChange(id, status, refetch),
+            refetch,
+          });
+
+          return (
+            <Table
+              rowKey="id"
+              dataSource={filteredData}
+              columns={columns}
+              pagination={{ pageSize: 5 }}
+              scroll={{ x: "1300px" }}
+              bordered
+              loading={isDataLoading || isPending}
+              style={{ borderRadius: 12 }}
+            />
+          );
+        }}
+      </Get>
+
+      {/* <Get name="leads" url="/leads" dataKey="result">
         {({ items, isDataLoading, refetch }) => {
           useEffect(() => {
             if (Array.isArray(items)) {
@@ -141,7 +192,7 @@ const RoomsLeads = () => {
             />
           );
         }}
-      </Get>
+      </Get> */}
     </Card>
   );
 };

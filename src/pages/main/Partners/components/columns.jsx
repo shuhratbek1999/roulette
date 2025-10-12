@@ -3,11 +3,11 @@ import { Button, Space, Tag, Image } from "antd";
 import { EditOutlined } from "@ant-design/icons";
 import Delete from "../../../../components/Delete";
 
-const useColumns = ({ onEdit, onDelete, refetch }) => [
+const useColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "№",
     key: "index",
-    render: (_, __, index) => index + 1,
+    render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
     width: 100
   },
   {

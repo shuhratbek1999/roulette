@@ -3,11 +3,11 @@ import { Button, Space } from "antd";
 import { EditOutlined, YoutubeOutlined } from "@ant-design/icons";
 import Delete from "../../../../components/Delete";
 
-const reviewsColumns = ({ onEdit, refetch }) => [
+const reviewsColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "№",
     key: "index",
-    render: (_, __, index) => index + 1,
+    render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
   },
   {
     title: "YouTube Link",

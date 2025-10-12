@@ -26,6 +26,8 @@ const CallBack = () => {
   const { mutate: sendRequest, isPending } = usePost();
   const [rows, setRows] = useState([]);
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   // Status change
   const handleStatusChange = (id, newStatus, refetch) => {
@@ -101,6 +103,8 @@ const CallBack = () => {
       {/*  GET /callbacks */}
       <Get name="callbacks" url="/callbacks" dataKey="result">
         {({ items, isDataLoading, refetch }) => {
+          console.log("📦 items:", items);
+
           useEffect(() => {
             setRows(items);
           }, [items]);
@@ -115,8 +119,10 @@ const CallBack = () => {
           });
 
           const columns = useColumns({
-            handleStatusChange: (id, status) => handleStatusChange(id, status, refetch),
+            handleStatusChange: (id, status) => handleStatusChange(id, status, refetch, ),
             refetch,
+            currentPage, 
+            pageSize
           });
 
           return (
@@ -124,7 +130,15 @@ const CallBack = () => {
               rowKey="id"
               dataSource={filteredData}
               columns={columns}
-              pagination={{ pageSize: 5 }}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
               scroll={{ x: "900px" }}
               bordered
               loading={isDataLoading || isPending}
