@@ -1,4 +1,4 @@
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { EditOutlined } from "@ant-design/icons";
 import { Space, Button, Image, Tag } from "antd";
 import Delete from "../../../../components/Delete";
 

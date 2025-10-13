@@ -10,11 +10,11 @@ import dayjs from "dayjs";
 const { TabPane } = Tabs;
 
 const FormWrap = ({ onSave, editingVacancy, onCancelEdit }) => {
+  const [form] = Form.useForm();
   const { id } = useParams();
   const navigate = useNavigate();
   const [isEdit] = useState(Boolean(id));
   const { mutate, isPending } = usePost();
-  const [form] = Form.useForm();
   const [activeTab, setActiveTab] = useState("uz");
 
   useEffect(() => {

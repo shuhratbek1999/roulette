@@ -5,7 +5,7 @@ import { SearchOutlined, DownOutlined } from "@ant-design/icons";
 const TableToolbar = ({
   searchText,
   setSearchText,
-  allColumns,
+  columns,
   visibleColumns,
   setVisibleColumns,
 }) => {
@@ -20,7 +20,7 @@ const TableToolbar = ({
         boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
       }}
     >
-      {allColumns.map((col) => (
+      {columns.map((col) => (
         <div key={col.key} style={{ marginBottom: 4 }}>
           <Checkbox
             checked={visibleColumns.includes(col.key)}

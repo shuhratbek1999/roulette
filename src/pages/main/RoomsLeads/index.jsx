@@ -26,6 +26,8 @@ const RoomsLeads = () => {
   const [rows, setRows] = useState([]);
   const { mutate: sendRequest, isPending } = usePost();
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   // Status change
   const handleStatusChange = (id, newStatus, refetch) => {
@@ -101,7 +103,7 @@ const RoomsLeads = () => {
       {/* === GET /leads data === */}
       <Get name="leads" url="/leads" dataKey="result">
         {({ items, isDataLoading, refetch }) => {
-          console.log("📦 items:", items);
+          console.log("items:", items);
 
           const rows = Array.isArray(items)
             ? items
@@ -130,6 +132,8 @@ const RoomsLeads = () => {
             handleStatusChange: (id, status) =>
               handleStatusChange(id, status, refetch),
             refetch,
+            currentPage,
+            pageSize,
           });
 
           return (
@@ -137,7 +141,15 @@ const RoomsLeads = () => {
               rowKey="id"
               dataSource={filteredData}
               columns={columns}
-              pagination={{ pageSize: 5 }}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
               scroll={{ x: "1300px" }}
               bordered
               loading={isDataLoading || isPending}
@@ -146,53 +158,6 @@ const RoomsLeads = () => {
           );
         }}
       </Get>
-
-      {/* <Get name="leads" url="/leads" dataKey="result">
-        {({ items, isDataLoading, refetch }) => {
-          useEffect(() => {
-            if (Array.isArray(items)) {
-              setRows(items);
-            } else {
-              setRows([]);
-            }
-          }, [items]);
-
-          const filteredData = Array.isArray(rows)
-            ? rows.filter((u) => {
-                const byName = u.name
-                  ?.toLowerCase()
-                  .includes(searchText.toLowerCase());
-                const byCompany = u.company
-                  ?.toLowerCase()
-                  .includes(searchText.toLowerCase());
-                const byPhone = u.phone
-                  ?.toLowerCase()
-                  .includes(searchText.toLowerCase());
-                const byStatus = statusFilter ? u.status === statusFilter : true;
-                return (byName || byCompany || byPhone) && byStatus;
-              })
-            : [];
-
-          const columns = useColumns({
-            handleStatusChange: (id, status) =>
-              handleStatusChange(id, status, refetch),
-            refetch,
-          });
-
-          return (
-            <Table
-              rowKey="id"
-              dataSource={filteredData}
-              columns={columns}
-              pagination={{ pageSize: 5 }}
-              scroll={{ x: "1300px" }}
-              bordered
-              loading={isDataLoading || isPending}
-              style={{ borderRadius: 12 }}
-            />
-          );
-        }}
-      </Get> */}
     </Card>
   );
 };

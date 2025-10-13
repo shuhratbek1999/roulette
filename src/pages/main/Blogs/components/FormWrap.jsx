@@ -24,7 +24,7 @@ const FormWrap = ({ onSave, editingBlog, onCancelEdit }) => {
   const navigate = useNavigate();
   const [isEdit] = useState(Boolean(id));
   const { mutate, isPending } = usePost();
-  const queryClient = useQueryClient(); // ✅ bu joy muhim
+  const queryClient = useQueryClient();
   const [form] = Form.useForm();
   const [activeTab, setActiveTab] = useState("uz");
   const location = useLocation();
@@ -94,7 +94,7 @@ const FormWrap = ({ onSave, editingBlog, onCancelEdit }) => {
     mutate(
       {
         url: isEdit ? `/blogs/${id}` : "/blogs",
-        method: isEdit ? "PATCH" : "POST", // ✅ PATCH ishlatilmoqda
+        method: isEdit ? "PATCH" : "POST",
         data: formData,
         config: { headers: { "Content-Type": "multipart/form-data" } },
       },

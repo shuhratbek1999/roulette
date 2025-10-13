@@ -5,10 +5,16 @@ import getTableColumns from "./columns";
 import Get from "../../../../hooks/modules/getModule";
 
 const TableList = ({ onEdit, onDelete, refetch }) => {
-const [currentPage, setCurrentPage] = useState(1);
-const [pageSize, setPageSize] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
-const allColumns = getTableColumns({ onEdit, onDelete, refetch, currentPage, pageSize });
+  const allColumns = getTableColumns({
+    onEdit,
+    onDelete,
+    refetch,
+    currentPage,
+    pageSize,
+  });
 
   const [searchText, setSearchText] = useState("");
   const [visibleColumns, setVisibleColumns] = useState(

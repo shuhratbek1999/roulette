@@ -1,85 +1,134 @@
-import { Button, Popconfirm, Image } from "antd";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { Button, Image, Tag, Space } from "antd";
+import { EditOutlined } from "@ant-design/icons";
+import Delete from "../../../../components/Delete";
 
-const getTableColumns = (onEdit, onDelete) => [
+const getTableColumns = (onEdit, refetch, currentPage, pageSize) => [
   {
     title: "№",
     key: "index",
     dataIndex: "index",
-    render: (_, __, index) => index + 1,
+    // render: (_, __, index) => index + 1,
+    render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
+    width: 60,
   },
   {
-    title: "Image",
-    dataIndex: "image",
-    key: "image",
-    render: (text) => (
-      <Image
-        src={text}
-        alt="hall"
-        width={80}
-        height={60}
-        style={{ objectFit: "contain", borderRadius: 4 }}
-      />
-    ),
+    title: "Preview",
+    dataIndex: "preview",
+    key: "preview",
+    width: 140,
+    render: (preview) =>
+      preview ? (
+        <Image
+          src={`${import.meta.env.VITE_API_URL}${preview}`}
+          alt="service preview"
+          width={100}
+          height={60}
+          style={{ objectFit: "cover", borderRadius: 8 }}
+        />
+      ) : (
+        <Tag color="red">No Image</Tag>
+      ),
   },
   {
-    title: "Title (UZ)",
-    dataIndex: ["title", "uz"],
-    key: "titleUz",
-  },
-  {
-    title: "Title (RU)",
-    dataIndex: ["title", "ru"],
-    key: "titleRu",
-  },
-  {
-    title: "Title (EN)",
-    dataIndex: ["title", "en"],
-    key: "titleEn",
+    title: "Name",
+    dataIndex: "name",
+    key: "name",
+    render: (text) => text || "-",
+    width: 220,
   },
   {
     title: "People",
-    dataIndex: "capacity",
     key: "capacity",
-    render: (text) => `${text}`,
+    width: 150,
+    render: (_, record) =>
+      `${record.capacity_min ?? 0} - ${record.capacity_max ?? 0} kishi`,
   },
   {
-    title: "Size",
-    dataIndex: "size",
-    key: "size",
-    render: (text) => `${text} м2`,
+    title: "Prices",
+    key: "prices",
+    width: 220,
+    render: (_, record) => (
+      <>
+        <div>
+          Soatlik: {record.hourly_price ? `${record.hourly_price} so'm` : "-"}
+        </div>
+        <div>
+          Kunlik: {record.daily_price ? `${record.daily_price} so'm` : "-"}
+        </div>
+      </>
+    ),
   },
   {
-    title: "Price",
-    dataIndex: "price",
-    key: "price",
-    render: (price) => (price ? `${price} so'm` : "-"),
+    title: "Square (m²)",
+    dataIndex: "square",
+    key: "square",
+    width: 120,
+    render: (val) => (val ? `${val} m²` : "-"),
+  },
+  {
+    title: "Room Type",
+    dataIndex: "room_type",
+    key: "room_type",
+    width: 150,
+    render: (type) => type?.name || "-",
   },
   {
     title: "Building",
-    dataIndex: "building",
-    key: "building",
-    render: (building) => building?.name || "-",
+    dataIndex: "Building",
+    key: "Building",
+    width: 150,
+    render: (Building) => Building?.name || "-",
+  },
+  {
+    title: "Services",
+    dataIndex: "Services",
+    key: "Services",
+    width: 190,
+    render: (Services) => (
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
+        {Services && Services.length
+          ? Services.map((s) => (
+              <Tag key={s.id} color="blue">
+                {s.name_uz || s.name}
+              </Tag>
+            ))
+          : "-"}
+      </div>
+    ),
+  },
+  {
+    title: "Virtualization",
+    dataIndex: "virtualization_link",
+    key: "virtualization_link",
+    width: 150,
+    render: (link) =>
+      link ? (
+        <a href={link} target="_blank" rel="noopener noreferrer">
+          See Link
+        </a>
+      ) : (
+        "-"
+      ),
   },
   {
     title: "Actions",
     key: "actions",
+    fixed: "right",
+    width: 100,
     render: (_, record) => (
-      <>
-        <Button type="link" onClick={() => onEdit(record)}>
-          <EditOutlined />
-        </Button>
-        <Popconfirm
-          title="Ushbu zalni o‘chirishni xohlaysizmi?"
-          okText="Ha"
-          cancelText="Yo‘q"
-          onConfirm={() => onDelete(record.id)}
-        >
-          <Button danger type="link">
-            <DeleteOutlined />
-          </Button>
-        </Popconfirm>
-      </>
+      <Space>
+        <Button
+          type="link"
+          onClick={() => onEdit(record)}
+          icon={<EditOutlined />}
+        />
+        <Delete
+          id={record.id}
+          url="/rooms"
+          refetch={refetch}
+          title="Delete"
+        />
+      </Space>
     ),
   },
 ];

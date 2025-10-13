@@ -2,33 +2,10 @@ import React, { useState, useEffect } from "react";
 import { Card, Button, message } from "antd";
 import CardList from "./components/CardsList";
 import { useNavigate, useLocation } from "react-router-dom";
+import Get from "../../../hooks/modules/getModule";
 
 const Rooms = () => {
-  const [halls, setHalls] = useState([]);
   const navigate = useNavigate();
-  const location = useLocation();
-
-  useEffect(() => {
-    if (location.state?.newHall) {
-      const { newHall, isEditing } = location.state;
-
-      setHalls((prev) => {
-        if (isEditing) {
-          return prev.map((h) => (h.id === newHall.id ? newHall : h));
-        } else {
-          const exists = prev.some((h) => h.id === newHall.id);
-          return exists ? prev : [...prev, newHall];
-        }
-      });
-
-      navigate("/main/rooms", { replace: true });
-    }
-  }, [location.state, navigate]);
-
-  const handleDelete = (id) => {
-    setHalls((prev) => prev.filter((h) => h.id !== id));
-    message.success("Hall successfully deleted!");
-  };
 
   return (
     <div>
@@ -45,13 +22,19 @@ const Rooms = () => {
           </Button>
         }
       >
-        <CardList
-          halls={halls}
-          onEdit={(hall) =>
-            navigate(`/main/rooms/edit/${hall.id}`, { state: hall })
-          }
-          onDelete={handleDelete}
-        />
+        <Get name="rooms" url="/rooms" dataKey="result">
+          {({ items = [], isDataLoading, refetch }) => (
+            <CardList
+              rooms={items}
+              onEdit={(room) =>
+                navigate(`/main/rooms/edit/${room.id}`, {
+                  state: { room },
+                })
+              }
+              refetch={refetch}
+            />
+          )}
+        </Get>
       </Card>
     </div>
   );

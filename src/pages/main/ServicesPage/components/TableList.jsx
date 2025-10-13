@@ -10,6 +10,8 @@ const TableList = () => {
   const [search, setSearch] = useState("");
   const { mutate: sendRequest, isPending } = usePost();
   const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   return (
     <>
@@ -38,6 +40,8 @@ const TableList = () => {
           const columns = useColumns({
             onEdit: (record) => navigate(`/main/services/edit/${record.id}`),
             refetch,
+            currentPage,
+            pageSize,
           });
 
           return (
@@ -45,7 +49,16 @@ const TableList = () => {
               rowKey="id"
               dataSource={filteredData}
               columns={columns}
-              pagination={{ pageSize: 5 }}
+              pagination={{
+                current: currentPage,
+                pageSize,
+                total: filteredData.length,
+
+                onChange: (page, size) => {
+                  setCurrentPage(page);
+                  setPageSize(size);
+                },
+              }}
               bordered
               loading={isDataLoading || isPending}
             />
