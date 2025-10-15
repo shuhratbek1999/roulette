@@ -8,7 +8,7 @@ const RoomFormPage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { state } = useLocation();
-  const editingRoom = state?.room; // Edit orqali kelgan room ma'lumoti
+  const editingRoom = state?.room; 
 
   const { mutate: sendRequest, isPending } = usePost();
 
@@ -20,12 +20,16 @@ const RoomFormPage = () => {
       if (values.preview?.[0]?.originFileObj) {
         formData.append("preview", values.preview[0].originFileObj);
       }
+      if (values.gallery?.[0]?.originFileObj) {
+        formData.append("gallery", values.gallery[0].originFileObj);
+      }
 
       // Agar gallery mavjud bo‘lsa
       if (values.gallery?.length) {
         values.gallery.forEach((file) => {
           formData.append("gallery", file.originFileObj);
         });
+        console.log(values.gallery);
       }
 
       // Oddiy ma’lumotlar
