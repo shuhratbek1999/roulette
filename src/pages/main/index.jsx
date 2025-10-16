@@ -2,7 +2,7 @@ import BlogsPage from "./Blogs";
 import BlogFormPage from "./Blogs/BlogFormPage";
 import Booking from "./Booking";
 import BookingFormPage from "./Booking/BookingFormPage";
-import Companies from "./Companies";
+import Companies from "./Clients";
 import Dashboard from "./Dashboard";
 import PartnersPage from "./Partners";
 import ReviewPage from "./Reviews";
@@ -21,6 +21,7 @@ import CallBack from "./CallBack";
 import PartnersFormPage from "./Partners/PartnersFormPage";
 import CasesPage from "./Cases";
 import RoomTypePage from "./RoomType";
+import Clients from "./Clients";
 
 const mainRoutes = [
   {
@@ -66,8 +67,8 @@ const mainRoutes = [
     element: <BookingFormPage />,
   },
   {
-    path: "/main/companies",
-    element: <Companies />,
+    path: "/main/clients",
+    element: <Clients />,
   },
   // Blog page
   {

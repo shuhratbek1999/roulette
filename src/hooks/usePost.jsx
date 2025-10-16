@@ -9,7 +9,7 @@ export async function postData(props) {
       params,
       method = 'post',
       config = {},
-      requiresToken = false, // ✅ token opsiyasi
+      requiresToken = false, 
     } = props || {}
 
     const m = String(method).toLowerCase()
@@ -22,7 +22,6 @@ export async function postData(props) {
       extra: { ...(params?.extra || {}) },
     })
 
-    // ✅ Token qo‘shish
     if (requiresToken) {
       const token = localStorage.getItem('token')
       if (token) {
@@ -46,7 +45,6 @@ export async function postData(props) {
   }
 }
 
-// ✅ Default export — shart!
 const usePost = () => useMutation({ mutationFn: postData })
 export default usePost
 

@@ -136,7 +136,7 @@ const menuItems = [
     messageId: "Booking",
   },
   {
-    key: "Companies",
+    key: "Clients",
     icon: (
       <svg
         fill="#FFF"
@@ -158,8 +158,8 @@ const menuItems = [
         </g>
       </svg>
     ),
-    link: "/main/companies",
-    messageId: "Companies",
+    link: "/main/clients",
+    messageId: "Clients",
   },
   {
     key: "Blogs",

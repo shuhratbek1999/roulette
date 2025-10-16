@@ -104,7 +104,7 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     title: "Date",
     dataIndex: "createdAt",
     key: "createdAt",
-    width: "350px",
+    width: 250,
     whiteSpace: "nowrap",
     render: (date) => {
       if (!date) return "-";

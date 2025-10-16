@@ -2,7 +2,8 @@ import axios from "axios";
 import storage from "../storage";
 import { API_URL } from "../../shared/env.js";
 
-const api = axios.create({
+
+export const api = axios.create({
   baseURL: API_URL,
   timeout: 60000
 });

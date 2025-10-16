@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Form,
   Input,
@@ -18,51 +18,104 @@ import {
 import { ArrowLeftOutlined, SaveOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import dayjs from "dayjs";
-import {
-  computeDurationHours,
-  RU_WEEKDAYS,
-  ROOMS,
-  PAYMENT_METHODS,
-} from "./components/helpers";
+import axios from "axios";
+import { API_URL } from "../../../shared/env";
+import { computeDurationHours, PAYMENT_METHODS } from "./components/helpers";
+import usePost from "../../../hooks/usePost";
 
 const { Title } = Typography;
 
 const BookingFormPage = ({ onSave, editing }) => {
   const [form] = Form.useForm();
   const navigate = useNavigate();
+  const { mutate } = usePost();
+  const [rooms, setRooms] = useState([]);
+  const [clients, setClients] = useState([]);
+  const [selectedClientId, setSelectedClientId] = useState(null);
 
+  // fetching data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const [roomsRes, clientsRes] = await Promise.all([
+          axios.get(`${API_URL}/rooms`, {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+          axios.get(`${API_URL}/clients/get`, {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+        ]);
+
+        setRooms(roomsRes.data?.result || []);
+        setClients(clientsRes.data?.result || []);
+      } catch (err) {
+        console.error("API Error:", err);
+        message.error("Ma'lumotlarni yuklashda xatolik!");
+      }
+    };
+    fetchData();
+  }, []);
+
+  // editing data
   useEffect(() => {
     if (editing) {
       form.setFieldsValue({
         ...editing,
-        date: dayjs(editing.date),
-        timeStart: dayjs(editing.start),
-        timeEnd: dayjs(editing.end),
+        date: dayjs(editing.start_datetime),
+        timeStart: dayjs(editing.start_datetime),
+        timeEnd: dayjs(editing.end_datetime),
+        room_id: editing.room_id,
+        client_id: editing.client_id,
       });
+      setSelectedClientId(editing.client_id);
     }
   }, [editing, form]);
 
+  // Submit
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
       const durationH = computeDurationHours(values.timeStart, values.timeEnd);
-      const balance = Number(values.total) - Number(values.prepay || 0);
-      const weekday = RU_WEEKDAYS[dayjs(values.date).day()];
 
-      const bookingData = {
-        ...values,
-        id: editing ? editing.id : Date.now(),
-        date: dayjs(values.date).format("YYYY-MM-DD"),
-        weekday,
-        start: dayjs(values.timeStart).format("YYYY-MM-DD HH:mm"),
-        end: dayjs(values.timeEnd).format("YYYY-MM-DD HH:mm"),
-        duration: durationH,
-        balance: balance < 0 ? 0 : balance,
+      const formData = {
+        start_datetime: values.timeStart.valueOf(),
+        end_datetime: values.timeEnd.valueOf(),
+        duration: durationH * 3600000,
+        participants_count: values.participants,
+        price: values.total,
+        pre_payment: values.prepay,
+        remainder: values.total - values.prepay,
+        room_id: values.room_id,
+        client_id: values.client_id || null,
+        comment: values.comment || "",
+        payment_method: values.paymentMethod,
+        company: values.company,
+        client: values.client,
+        phone: values.phone,
       };
 
-      onSave(bookingData, editing);
-      message.success(
-        editing ? "Бронирование обновлено" : "Новое бронирование добавлено"
+      mutate(
+        {
+          url: editing
+            ? `/reservations/update/${editing.id}`
+            : "/reservations/create",
+          method: editing ? "PATCH" : "POST",
+          data: formData,
+        },
+        {
+          onSuccess: (data) => {
+            message.success(editing ? "Booking updated!" : "Booking added!");
+            onSave?.(data.result, !!editing);
+            navigate("/main/booking");
+          },
+          onError: (err) => {
+            console.error(" Mutate error:", err);
+            message.error(
+              err.response?.data?.message || "Yuborishda xatolik yuz berdi!"
+            );
+          },
+        }
       );
     } catch (err) {
       console.log("Validation error:", err);
@@ -70,167 +123,174 @@ const BookingFormPage = ({ onSave, editing }) => {
   };
 
   return (
-    <div>
-      <Card
-        style={{
-          borderRadius: 16,
-          boxShadow: "0 8px 30px rgba(0,0,0,0.05)",
-          padding: 20,
-        }}
-      >
-        <Title level={3} style={{ marginBottom: 20 }}>
-          {editing ? "Edit booking" : "New booking"}
-        </Title>
+    <Card
+      style={{
+        borderRadius: 16,
+        boxShadow: "0 8px 30px rgba(0,0,0,0.05)",
+        padding: 20,
+      }}
+    >
+      <Title level={3} style={{ marginBottom: 20 }}>
+        {editing ? "Edit booking" : "New booking"}
+      </Title>
 
-        <Form form={form} layout="vertical">
-          <Row gutter={[16, 16]}>
-            <Col span={8}>
-              <Form.Item
-                name="company"
-                label="Company"
-                rules={[{ required: true, message: "Enter company name" }]}
-              >
-                <Input placeholder="Enter the company name" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item
-                name="client"
-                label="Client"
-                rules={[{ required: true, message: "Enter client name" }]}
-              >
-                <Input placeholder="F.I.O" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item
-                name="phone"
-                label="Telephone"
-                rules={[{ required: true, message: "Enter phone number" }]}
-              >
-                <Input placeholder="+998 90 123 45 67" />
-              </Form.Item>
-            </Col>
+      <Form form={form} layout="vertical">
+        <Row gutter={[16, 16]}>
+          <Col span={8}>
+            <Form.Item name="client_id" label="Client (choose from list)">
+              <Select
+                placeholder="Select client"
+                options={clients.map((b) => ({
+                  label: b.name,
+                  value: b.id,
+                }))}
+                onChange={(value) => setSelectedClientId(value)}
+                allowClear
+              />
+            </Form.Item>
+          </Col>
 
-            <Col span={8}>
-              <Form.Item name="date" label="Date" rules={[{ required: true }]}>
-                <DatePicker className="w-full" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item
-                name="timeStart"
-                label="Start time"
-                rules={[{ required: true }]}
-              >
-                <TimePicker className="w-full" format="HH:mm" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item
-                name="timeEnd"
-                label="End time"
-                rules={[{ required: true }]}
-              >
-                <TimePicker className="w-full" format="HH:mm" />
-              </Form.Item>
-            </Col>
+          {!selectedClientId && (
+            <>
+              <Col span={8}>
+                <Form.Item
+                  name="company"
+                  label="Company"
+                  rules={[{ required: true, message: "Enter company name" }]}
+                >
+                  <Input placeholder="Enter company name" />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="client"
+                  label="Client"
+                  rules={[{ required: true, message: "Enter client name" }]}
+                >
+                  <Input placeholder="F.I.O" />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="phone"
+                  label="Telephone"
+                  rules={[{ required: true, message: "Enter phone number" }]}
+                >
+                  <Input placeholder="+998 90 123 45 67" />
+                </Form.Item>
+              </Col>
+            </>
+          )}
 
-            <Col span={8}>
-              <Form.Item name="room" label="Hall" rules={[{ required: true }]}>
-                <Select options={ROOMS} showSearch optionFilterProp="label" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item
-                name="participants"
-                label="Number of people"
-                rules={[{ required: true }]}
-              >
-                <InputNumber min={1} className="w-full" />
-              </Form.Item>
-            </Col>
-            <Col span={8}>
-              <Form.Item
-                name="status"
-                label="Status"
-                rules={[{ required: true }]}
-              >
-                <Select
-                  options={[
-                    { value: "new", label: "Новый" },
-                    { value: "active", label: "Активный" },
-                    { value: "arxiv", label: "Архив" },
-                  ]}
-                />
-              </Form.Item>
-            </Col>
+          <Col span={8}>
+            <Form.Item name="date" label="Date" rules={[{ required: true }]}>
+              <DatePicker className="w-full" />
+            </Form.Item>
+          </Col>
+          <Col span={8}>
+            <Form.Item
+              name="timeStart"
+              label="Start time"
+              rules={[{ required: true }]}
+            >
+              <TimePicker className="w-full" format="HH:mm" />
+            </Form.Item>
+          </Col>
+          <Col span={8}>
+            <Form.Item
+              name="timeEnd"
+              label="End time"
+              rules={[{ required: true }]}
+            >
+              <TimePicker className="w-full" format="HH:mm" />
+            </Form.Item>
+          </Col>
 
-            <Col span={12}>
-              <Form.Item
-                name="total"
-                label="Total price"
-                rules={[{ required: true }]}
-              >
-                <InputNumber min={0} step={10000} className="w-full" />
-              </Form.Item>
-            </Col>
-            <Col span={12}>
-              <Form.Item
-                name="prepay"
-                label="Prepayment"
-                rules={[{ required: true }]}
-              >
-                <InputNumber min={0} step={10000} className="w-full" />
-              </Form.Item>
-            </Col>
+          <Col span={8}>
+            <Form.Item name="room_id" label="Room" rules={[{ required: true }]}>
+              <Select
+                placeholder="Select room"
+                options={rooms.map((r) => ({ label: r.name, value: r.id }))}
+                showSearch
+              />
+            </Form.Item>
+          </Col>
 
-            <Col span={24}>
-              <Form.Item
-                name="paymentMethod"
-                label="Payment method"
-                rules={[{ required: true }]}
-              >
-                <Radio.Group className="w-full">
-                  <Space wrap>
-                    {PAYMENT_METHODS.map((m) => (
-                      <Radio.Button key={m} value={m}>
-                        {m}
-                      </Radio.Button>
-                    ))}
-                  </Space>
-                </Radio.Group>
-              </Form.Item>
-            </Col>
+          <Col span={8}>
+            <Form.Item
+              name="participants"
+              label="Number of people"
+              rules={[{ required: true }]}
+            >
+              <InputNumber min={1} className="w-full" />
+            </Form.Item>
+          </Col>
 
-            <Col span={24}>
-              <Form.Item name="comment" label="Comment">
-                <Input.TextArea rows={3} placeholder="Enter your message..." />
-              </Form.Item>
-            </Col>
-          </Row>
-        </Form>
+          <Col span={8}>
+            <Form.Item
+              name="total"
+              label="Total price"
+              rules={[{ required: true }]}
+            >
+              <InputNumber min={0} step={10000} className="w-full" />
+            </Form.Item>
+          </Col>
 
-        <Space style={{ marginTop: 24, justifyContent: "end" }}>
-          <Button
-            size="large"
-            icon={<ArrowLeftOutlined />}
-            onClick={() => navigate("/main/booking")}
-          >
-            Back
-          </Button>
+          <Col span={8}>
+            <Form.Item
+              name="prepay"
+              label="Prepayment"
+              rules={[{ required: true }]}
+            >
+              <InputNumber min={0} step={10000} className="w-full" />
+            </Form.Item>
+          </Col>
 
-          <Button
-            type="primary"
-            size="large"
-            icon={<SaveOutlined />}
-            onClick={handleSubmit}
-          >
-            {editing ? "Edit Booking" : "Add Booking"}
-          </Button>
-        </Space>
-      </Card>
-    </div>
+          <Col span={24}>
+            <Form.Item
+              name="paymentMethod"
+              label="Payment method"
+              rules={[{ required: true }]}
+            >
+              <Radio.Group className="w-full">
+                <Space wrap>
+                  {PAYMENT_METHODS.map((m) => (
+                    <Radio.Button key={m} value={m}>
+                      {m}
+                    </Radio.Button>
+                  ))}
+                </Space>
+              </Radio.Group>
+            </Form.Item>
+          </Col>
+
+          <Col span={24}>
+            <Form.Item name="comment" label="Comment">
+              <Input.TextArea rows={3} placeholder="Enter your message..." />
+            </Form.Item>
+          </Col>
+        </Row>
+      </Form>
+
+      <Space style={{ marginTop: 24, justifyContent: "end" }}>
+        <Button
+          size="large"
+          icon={<ArrowLeftOutlined />}
+          onClick={() => navigate("/main/booking")}
+        >
+          Back
+        </Button>
+
+        <Button
+          type="primary"
+          size="large"
+          icon={<SaveOutlined />}
+          onClick={handleSubmit}
+        >
+          {editing ? "Edit Booking" : "Add Booking"}
+        </Button>
+      </Space>
+    </Card>
   );
 };
 

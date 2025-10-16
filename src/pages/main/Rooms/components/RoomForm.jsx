@@ -35,14 +35,12 @@ const RoomForm = ({ onSave }) => {
   const [buildings, setBuildings] = useState([]);
   const [services, setServices] = useState([]);
 
-  // 🧩 HTML teglarni tozalash helper
   const stripHtml = (html) => {
     const temp = document.createElement("div");
     temp.innerHTML = html;
     return temp.textContent || temp.innerText || "";
   };
 
-  // 🔹 Select data olish
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -62,7 +60,6 @@ const RoomForm = ({ onSave }) => {
     fetchData();
   }, []);
 
-  // 🔹 Edit form uchun ma’lumotlarni set qilish
   useEffect(() => {
     if (editingRoom) {
       const initialValues = {
@@ -110,7 +107,6 @@ const RoomForm = ({ onSave }) => {
     }
   }, [editingRoom, form]);
 
-  // 🔹 Upload file limit va format
   const uploadProps = {
     beforeUpload: (file) => {
       const allowed = ["image/png", "image/jpeg", "image/jpg", "image/webp"];
@@ -122,7 +118,7 @@ const RoomForm = ({ onSave }) => {
     },
   };
 
-  // 🔹 Submit
+  // Submit
   const onFinish = async (values) => {
     // --- Description validation ---
     const langs = ["uz", "ru", "en"];
@@ -152,7 +148,6 @@ const RoomForm = ({ onSave }) => {
       }
     }
 
-    // --- ✅ Gallery (edit/create bir xil formatda) ---
     if (values.gallery?.length) {
       for (const file of values.gallery) {
         if (file.originFileObj) {
@@ -166,7 +161,6 @@ const RoomForm = ({ onSave }) => {
       }
     }
 
-    // --- Oddiy qiymatlar ---
     formData.append("name", values.name || "");
     formData.append("capacity_min", values.capacity_min || "");
     formData.append("capacity_max", values.capacity_max || "");
