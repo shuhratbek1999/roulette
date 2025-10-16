@@ -33,12 +33,13 @@ const BookingFormPage = ({ onSave, editing }) => {
   const [clients, setClients] = useState([]);
   const [selectedClientId, setSelectedClientId] = useState(null);
 
-  // fetching data
+  // Get data
   useEffect(() => {
     const fetchData = async () => {
       try {
         const token = localStorage.getItem("token");
-        const [roomsRes, clientsRes] = await Promise.all([
+
+        const results = await Promise.allSettled([
           axios.get(`${API_URL}/rooms`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
@@ -47,17 +48,37 @@ const BookingFormPage = ({ onSave, editing }) => {
           }),
         ]);
 
-        setRooms(roomsRes.data?.result || []);
-        setClients(clientsRes.data?.result || []);
+        // Rooms
+        if (results[0].status === "fulfilled") {
+          const roomsData = results[0].value?.data?.result || [];
+          const filteredRooms = roomsData.filter((r) => r && r.id && r.name);
+          setRooms(filteredRooms);
+        } else {
+          console.warn("Rooms ma'lumotlari yuklanmadi:", results[0].reason);
+          setRooms([]);
+        }
+
+        // Clients
+        if (results[1].status === "fulfilled") {
+          const clientsData = results[1].value?.data?.result || [];
+          const filteredClients = clientsData.filter(
+            (c) => c && c.id && c.name
+          );
+          setClients(filteredClients);
+        } else {
+          console.warn("Clients ma'lumotlari yuklanmadi:", results[1].reason);
+          setClients([]);
+        }
       } catch (err) {
-        console.error("API Error:", err);
+        console.error("Fetch error:", err);
         message.error("Ma'lumotlarni yuklashda xatolik!");
       }
     };
+
     fetchData();
   }, []);
 
-  // editing data
+  // Eddit
   useEffect(() => {
     if (editing) {
       form.setFieldsValue({
@@ -72,7 +93,6 @@ const BookingFormPage = ({ onSave, editing }) => {
     }
   }, [editing, form]);
 
-  // Submit
   const handleSubmit = async () => {
     try {
       const values = await form.validateFields();
@@ -110,7 +130,7 @@ const BookingFormPage = ({ onSave, editing }) => {
             navigate("/main/booking");
           },
           onError: (err) => {
-            console.error(" Mutate error:", err);
+            console.error("Mutate error:", err);
             message.error(
               err.response?.data?.message || "Yuborishda xatolik yuz berdi!"
             );
@@ -136,6 +156,7 @@ const BookingFormPage = ({ onSave, editing }) => {
 
       <Form form={form} layout="vertical">
         <Row gutter={[16, 16]}>
+          {/* Clients */}
           <Col span={8}>
             <Form.Item name="client_id" label="Client (choose from list)">
               <Select
@@ -150,6 +171,7 @@ const BookingFormPage = ({ onSave, editing }) => {
             </Form.Item>
           </Col>
 
+          {/* Faqat yangi client bo‘lsa */}
           {!selectedClientId && (
             <>
               <Col span={8}>
@@ -182,12 +204,13 @@ const BookingFormPage = ({ onSave, editing }) => {
             </>
           )}
 
-          <Col span={8}>
+          {/* Date va vaqt */}
+          {/* <Col span={8}>
             <Form.Item name="date" label="Date" rules={[{ required: true }]}>
               <DatePicker className="w-full" />
             </Form.Item>
-          </Col>
-          <Col span={8}>
+          </Col> */}
+          {/* <Col span={8}>
             <Form.Item
               name="timeStart"
               label="Start time"
@@ -204,8 +227,41 @@ const BookingFormPage = ({ onSave, editing }) => {
             >
               <TimePicker className="w-full" format="HH:mm" />
             </Form.Item>
+          </Col> */}
+
+          <Col span={8}>
+            <Form.Item
+              name="timeStart"
+              label="Start date & time"
+              rules={[
+                { required: true, message: "Select start date and time" },
+              ]}
+            >
+              <DatePicker
+                className="w-full"
+                format="YYYY-MM-DD HH:mm"
+                showTime={{ format: "HH:mm" }}
+                placeholder="Select start date & time"
+              />
+            </Form.Item>
           </Col>
 
+          <Col span={8}>
+            <Form.Item
+              name="timeEnd"
+              label="End date & time"
+              rules={[{ required: true, message: "Select end date and time" }]}
+            >
+              <DatePicker
+                className="w-full"
+                format="YYYY-MM-DD HH:mm"
+                showTime={{ format: "HH:mm" }}
+                placeholder="Select end date & time"
+              />
+            </Form.Item>
+          </Col>
+
+          {/* Xonalar */}
           <Col span={8}>
             <Form.Item name="room_id" label="Room" rules={[{ required: true }]}>
               <Select
@@ -216,6 +272,7 @@ const BookingFormPage = ({ onSave, editing }) => {
             </Form.Item>
           </Col>
 
+          {/* Qolgan inputlar */}
           <Col span={8}>
             <Form.Item
               name="participants"

@@ -1,57 +1,60 @@
 import React from "react";
-import { Row, Col, Card, Statistic } from "antd";
-import { ArrowUpOutlined, ArrowDownOutlined } from "@ant-design/icons";
+import { Card, Statistic, Row, Col } from "antd";
+import {
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  BankOutlined,
+  DollarOutlined,
+  TeamOutlined,
+  CalendarOutlined,
+} from "@ant-design/icons";
 
-const stats = {
-  bookingsToday: 12,
-  companies: 45,
-  revenue: 12000000, // so'm
-  debts: 5,
-};
+export default function StatsCards({ bookings, companies, revenue, debts }) {
+  const cards = [
+    {
+      title: "Bugungi bronlar",
+      value: bookings,
+      color: "#1677ff",
+      icon: <CalendarOutlined />,
+    },
+    {
+      title: "Kompaniyalar",
+      value: companies,
+      color: "#52c41a",
+      icon: <TeamOutlined />,
+    },
+    {
+      title: "Umumiy daromad",
+      value: revenue,
+      suffix: " so‘m",
+      color: "#faad14",
+      icon: <DollarOutlined />,
+    },
+    {
+      title: "Qarzdorlar",
+      value: debts,
+      color: "#ff4d4f",
+      icon: <BankOutlined />,
+    },
+  ];
 
-export default function StatsCards() {
   return (
-    <Row gutter={16}>
-      <Col span={6}>
-        <Card>
-          <Statistic
-            title="Сегодняшние бронирования"
-            value={stats.bookingsToday}
-            valueStyle={{ color: "#3f8600" }}
-            prefix={<ArrowUpOutlined />}
-          />
-        </Card>
-      </Col>
-      <Col span={6}>
-        <Card>
-          <Statistic
-            title="Компании"
-            value={stats.companies}
-            valueStyle={{ color: "#1890ff" }}
-          />
-        </Card>
-      </Col>
-      <Col span={6}>
-        <Card>
-          <Statistic
-            title="Общий доход"
-            value={stats.revenue}
-            precision={0}
-            suffix=" so'm"
-            valueStyle={{ color: "#faad14" }}
-          />
-        </Card>
-      </Col>
-      <Col span={6}>
-        <Card>
-          <Statistic
-            title="Должники"
-            value={stats.debts}
-            valueStyle={{ color: "#ff4d4f" }}
-            prefix={<ArrowDownOutlined />}
-          />
-        </Card>
-      </Col>
+    <Row gutter={[20, 20]} style={{ width: "100%", margin: "0px" }}>
+      {cards.map((item, index) => (
+        <Col xs={24} sm={12} lg={6} key={index} style={{ width: "100%", margin: "0px" }}>
+          <Card className="stats-card" style={{ width: "100%" }}>
+            <div className="stats-card__icon" style={{ color: item.color }}>
+              {item.icon}
+              {item.title}
+            </div>
+            <Statistic
+              value={item.value}
+              suffix={item.suffix}
+              valueStyle={{ color: item.color }}
+            />
+          </Card>
+        </Col>
+      ))}
     </Row>
   );
 }

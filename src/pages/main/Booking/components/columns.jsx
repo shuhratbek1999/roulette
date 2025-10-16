@@ -7,7 +7,7 @@ import {
   DollarOutlined,
   InfoCircleOutlined,
 } from "@ant-design/icons";
-import Delete from "../../../../components/Delete";
+import DeleteArr from "../../../../components/DeleteArr";
 
 const { Option } = Select;
 
@@ -113,7 +113,6 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     key: "actions",
     render: (_, record) => (
       <Space>
-        {/* 💰 To‘lov tugmasi */}
         <Tooltip title="Payment">
           <Button
             type="link"
@@ -129,7 +128,7 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
             icon={<EditOutlined />}
           />
         </Tooltip>
-        <Delete
+        <DeleteArr
           id={record.id}
           url="/reservations/delete"
           refetch={refetch}
