@@ -50,7 +50,7 @@ const menuItems = [
     ),
     path: "/main/dashboard",
     messageId: "Dashboard",
-    hasPermission: [RoleTypes.superadmin, RoleTypes.sales_manager],
+    hasPermission: [RoleTypes.superadmin, RoleTypes.sales_manager, RoleTypes.service_manager],
     element: <Dashboard />,
     inSidebar: true,
   },
