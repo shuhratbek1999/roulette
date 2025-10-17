@@ -33,7 +33,7 @@ const ServicesPage = () => {
       <TableList
         services={services}
         onEdit={(service) =>
-          navigate(`/main/services/${service.id}/edit`, { state: service })
+          navigate(`/main/services//edit/${service.id}`, { state: service })
         }
         onDelete={handleDelete}
       />

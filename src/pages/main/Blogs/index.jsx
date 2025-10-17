@@ -16,7 +16,7 @@ const BlogsPage = () => {
       }}
       title="List of blogs"
       extra={
-        <Button type="primary" onClick={() => navigate("/main/blogs/new")}>
+        <Button type="primary" onClick={() => navigate("/main/blog/form")}>
           Add New Blog
         </Button>
       }
@@ -26,7 +26,7 @@ const BlogsPage = () => {
           <BlogList
             blogs={items}
             onEdit={(blog) =>
-              navigate(`/main/blogs/edit/${blog.id}`, {
+              navigate(`/main/blog/edit/${blog.id}`, {
                 state: { blog },
               })
             }
