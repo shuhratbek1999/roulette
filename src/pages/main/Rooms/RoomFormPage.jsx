@@ -16,7 +16,6 @@ const RoomFormPage = () => {
     try {
       const formData = new FormData();
 
-      // Agar rasm yuklangan bo‘lsa
       if (values.preview?.[0]?.originFileObj) {
         formData.append("preview", values.preview[0].originFileObj);
       }
@@ -24,7 +23,6 @@ const RoomFormPage = () => {
         formData.append("gallery", values.gallery[0].originFileObj);
       }
 
-      // Agar gallery mavjud bo‘lsa
       if (values.gallery?.length) {
         values.gallery.forEach((file) => {
           formData.append("gallery", file.originFileObj);

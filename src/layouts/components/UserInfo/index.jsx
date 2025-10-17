@@ -54,7 +54,7 @@ const UserInfo = () => {
             </h3>
           </span>
           <span className="cr-user-designation text-truncate">
-            {user?.roleId ? `Role: ${user.roleId}` : "No Role"}
+            {user?.role ? `${user.role}` : "No Role"}
           </span>
         </span>
       </a>

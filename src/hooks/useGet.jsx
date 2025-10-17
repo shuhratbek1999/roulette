@@ -41,8 +41,7 @@ async function getAll({ queryKey, signal }) {
  */
 function useGet({ name, url, params = {}, queryOptions = {} }) {
   const safeParams = sanitizeParams(params);
-
-  return useQuery({
+  const result = useQuery({
     queryKey: [name, { url, params: safeParams }],
     queryFn: getAll,
     // Sensible defaults, can be overridden by queryOptions
@@ -53,6 +52,7 @@ function useGet({ name, url, params = {}, queryOptions = {} }) {
     // Merge user-provided options to allow overriding defaults
     ...queryOptions,
   });
+  return result;
 }
 
 export default useGet;

@@ -66,12 +66,12 @@ const JWTAuthProvider = ({ children }) => {
       // Get user -----
       try {
         const userRes = await jwtAxios.get("/auth/check-token");
+        const uData = localStorage.getItem("user");
         setUserData({
-          user: userRes?.data?.result?.user || userRes?.data?.data?.user,
+          user: uData ? JSON.parse(uData) : null,
           isAuthenticated: true,
           isLoading: false,
         });
-
         setSiteId(userRes?.data?.result?.user?.site_id);
       } catch (err) {
         if (err.response?.status === 401) {
@@ -111,6 +111,7 @@ const JWTAuthProvider = ({ children }) => {
       localStorage.setItem("refresh_token", refresh_token);
       if (user?.role) {
         localStorage.setItem("role", user.role);
+        localStorage.setItem("user", JSON.stringify(user));
       }
 
       setUserData({
@@ -143,6 +144,7 @@ const JWTAuthProvider = ({ children }) => {
     localStorage.removeItem("token");
     localStorage.removeItem("refresh_token");
     localStorage.removeItem("role");
+    localStorage.removeItem("user");
 
     setUserData({
       user: null,

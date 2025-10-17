@@ -1,10 +1,12 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Table } from "antd";
 import TableToolbar from "./TableToolbar";
 import getTableColumns from "./columns";
 import { usePost } from "../../../../hooks";
 import Get from "../../../../hooks/modules/getModule";
 import { useNavigate } from "react-router-dom";
+import { api } from "../../../../services";
+import { set } from "date-fns";
 
 const CardList = ({ onEdit, onDelete, refetch }) => {
   const navigate = useNavigate();
@@ -12,6 +14,29 @@ const CardList = ({ onEdit, onDelete, refetch }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [searchText, setSearchText] = useState("");
+  const [items, setItems] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isEmpty, setIsEmpty] = useState(true);
+  const [total, setTotal] = useState(0);
+
+  const fetchRooms = async () => {
+    try {
+      setIsLoading(true);
+      const res = await api.get("/rooms");
+      if (res.data.status) {
+        setItems(res.data.result || []);
+        setIsEmpty(res.data.result.length === 0);
+        setIsLoading(false);
+      }
+    } catch (err) {
+      console.error("Rooms fetch error:", err);
+      message.error("Room ma'lumotlarini yuklashda xatolik!");
+    }
+  }
+
+  useEffect(() => {
+    fetchRooms();
+  }, [])
 
   const columns = getTableColumns(
     (record) =>
@@ -60,14 +85,15 @@ const CardList = ({ onEdit, onDelete, refetch }) => {
         visibleColumns={visibleColumns}
         setVisibleColumns={setVisibleColumns}
       />
-
-      <Get name="rooms" url="/rooms" dataKey="result">
-        {({ items = [], isDataLoading, isDataEmpty, refetch }) => {
-          const filteredData = useMemo(() => {
+      {isLoading ? <p>Loading...</p> : <></>}
+      {isEmpty ? <p>No rooms found.</p> : <></>}
+      <Table
+              rowKey="id"
+              dataSource={useMemo(() => {
             if (!searchText) return items;
             return items.filter(
-              (item) =>
-                item.description_uz
+              (item) => {
+                const result = item.description_uz
                   ?.toLowerCase()
                   .includes(searchText.toLowerCase()) ||
                 item.description_ru
@@ -75,34 +101,25 @@ const CardList = ({ onEdit, onDelete, refetch }) => {
                   .includes(searchText.toLowerCase()) ||
                 item.description_en
                   ?.toLowerCase()
-                  .includes(searchText.toLowerCase())
+                  .includes(searchText.toLowerCase());
+                  setTotal(result.length);
+              }
             );
-          }, [searchText, items]);
-
-          if (isDataLoading) return <p>Loading...</p>;
-          if (isDataEmpty) return <p>No rooms found.</p>;
-
-          return (
-            <Table
-              rowKey="id"
-              dataSource={filteredData}
+          }, [searchText, items])}
               columns={filteredColumns}
               bordered
               scroll={{ x: "1400px" }}
-              loading={isDataLoading || isPending}
+              loading={isLoading || isPending}
               pagination={{
                 current: currentPage,
                 pageSize,
-                total: filteredData.length,
+                total: total,
                 onChange: (page, size) => {
                   setCurrentPage(page);
                   setPageSize(size);
                 },
               }}
             />
-          );
-        }}
-      </Get>
     </>
   );
 };

@@ -22,19 +22,18 @@ const Rooms = () => {
           </Button>
         }
       >
-        <Get name="rooms" url="/rooms" dataKey="result">
-          {({ items = [], isDataLoading, refetch }) => (
-            <CardList
-              rooms={items}
+        <CardList
               onEdit={(room) =>
                 navigate(`/main/rooms/edit/${room.id}`, {
                   state: { room },
                 })
               }
-              refetch={refetch}
             />
+        {/* <Get name="rooms" url="/rooms" dataKey="result">
+          {({ items = [], isDataLoading, refetch }) => (
+            
           )}
-        </Get>
+        </Get> */}
       </Card>
     </div>
   );
