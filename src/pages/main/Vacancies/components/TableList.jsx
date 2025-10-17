@@ -69,7 +69,7 @@ const TableList = ({ onEdit, onDelete, refetch }) => {
                 },
               }}
               bordered
-              scroll={{ x: "1200px" }}
+              scroll={{ x: "1100px" }}
               loading={isDataLoading}
             />
           );

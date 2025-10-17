@@ -8,6 +8,7 @@ const BookingFilters = ({ onFilter, rooms }) => {
   const [form, setForm] = React.useState({
     search: "",
     dateRange: [],
+    date_range: [],
     room: null,
     status: null,
     payment: null,
@@ -25,6 +26,7 @@ const BookingFilters = ({ onFilter, rooms }) => {
     const reset = {
       search: "",
       dateRange: [],
+      date_range: [],
       room: null,
       status: null,
       payment: null,
@@ -47,7 +49,12 @@ const BookingFilters = ({ onFilter, rooms }) => {
         <Col xs={24} sm={12} md={6}>
           <RangePicker
             style={{ width: "100%" }}
-            onChange={(val) => handleChange("dateRange", val)}
+            onChange={(val) => {
+              const startDate = new Date(val[0].$d.toString()).getTime();
+        const endDate = new Date(val[1].$d.toString()).getTime();
+        handleChange("dateRange", val);
+        handleChange("date_range", [startDate, endDate]);
+            }}
             value={form.dateRange}
           />
         </Col>
@@ -70,7 +77,6 @@ const BookingFilters = ({ onFilter, rooms }) => {
             value={form.status}
             onChange={(val) => handleChange("status", val)}
             options={[
-              { label: "New", value: "new" },
               { label: "Active", value: "active" },
               { label: "Archive", value: "archive" },
             ]}

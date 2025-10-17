@@ -1,56 +1,72 @@
-import React from "react";
-import { Table, Typography, Button, Space, Tag } from "antd";
-import { PlusOutlined } from "@ant-design/icons";
+
+import React, { useEffect, useState } from "react";
+import { Table, Typography, Tag, Button, Form } from "antd";
+import Get from "../../../../hooks/modules/getModule";
+import PaymentModal from "./PaymentModal";
 
 const { Title } = Typography;
 
-const PaymentHistory = () => {
-  const dataSource = [
-    { key: "1", date: "2025-09-01", amount: 500000, method: "online" },
-    { key: "2", date: "2025-09-03", amount: 500000, method: "transfer" },
-    { key: "3", date: "2025-09-05", amount: 200000, method: "cash" },
-    { key: "4", date: "2025-09-07", amount: 300000, method: "transfer" },
-  ];
+const PaymentHistory = ({ book, refetch }) => {
+
+  useEffect(() => {
+    console.log(refetch);
+  }, []);
 
   const columns = [
     {
       title: "#",
-      dataIndex: "key",
-      key: "key",
+      key: "index",
       width: 60,
       align: "center",
       render: (_, __, index) => index + 1,
     },
     {
       title: "Date",
-      dataIndex: "date",
-      key: "date",
+      dataIndex: "createdAt",
+      key: "createdAt",
       align: "center",
-      render: (text) => <Tag color="blue">{text}</Tag>,
+      width: 120,
+      render: (text) => (
+        <Tag color="blue">{new Date(text).toLocaleDateString("uz-UZ")}</Tag>
+      ),
     },
     {
       title: "Amount",
       dataIndex: "amount",
       key: "amount",
-      align: "right",
+      align: "center",
       render: (text) => (
         <strong>
-          {text.toLocaleString("uz-UZ")} <span style={{ color: "#999" }}>so‘m</span>
+          {text.toLocaleString("uz-UZ")}{" "}
+          <span style={{ color: "#999" }}>so‘m</span>
         </strong>
       ),
     },
     {
       title: "Method",
-      dataIndex: "method",
-      key: "method",
+      dataIndex: "transaction_method",
+      key: "transaction_method",
       align: "center",
       render: (method) => {
         const colors = {
           online: "green",
-          cash: "green",
-          transfer: "green",
+          cash: "gold",
+          transaction: "blue",
         };
         return <Tag color={colors[method] || "default"}>{method}</Tag>;
+      },
+    },
+    {
+      title: "Type",
+      dataIndex: "transaction_type",
+      key: "transaction_type",
+      align: "center",
+      render: (type) => {
+        const colors = {
+          payment: "green",
+          withdraw: "gold",
+        };
+        return <Tag color={colors[type] || "default"}>{type}</Tag>;
       },
     },
   ];
@@ -61,25 +77,25 @@ const PaymentHistory = () => {
         background: "#fff",
         borderRadius: 12,
         padding: 24,
-        maxWidth: 700
+        maxWidth: 800,
       }}
     >
       <Title level={5} style={{ marginBottom: 16 }}>
-        Payment history of the booking
+        Payment History
       </Title>
 
-      <Table
-        dataSource={dataSource}
-        columns={columns}
-        pagination={false}
-        bordered
-        size="small"
-        style={{ marginBottom: 16 }}
-      />
-
-      <Button type="dashed" icon={<PlusOutlined />}>
-        Add Payment
-      </Button>
+      <>
+        <Table
+          rowKey="id"
+          dataSource={book.Transactions}
+          columns={columns}
+          bordered
+          size="small"
+          pagination={{
+            pageSize: 10,
+          }}
+        />
+      </>
     </div>
   );
 };

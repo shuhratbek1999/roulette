@@ -68,6 +68,7 @@ const useColumns = ({ handleStatusChange, refetch, currentPage, pageSize }) => [
     title: "Actions",
     key: "actions",
     width: 100,
+    fixed: "right",
     render: (_, record) => (
       <Delete id={record.id} url="/callbacks" refetch={refetch} />
     ),

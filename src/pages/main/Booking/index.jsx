@@ -1,17 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
-import { Card, Button, message } from "antd";
+import { Card, Button, message, Form } from "antd";
 import { PlusOutlined, DeleteOutlined, SendOutlined } from "@ant-design/icons";
-
-import StatsCards from "./components/StatsCards";
+import axios from "axios";
 import BookingFilters from "./components/BookingFilters";
 import BookingsTable from "./components/BookingsTable";
 import BookingFormPage from "./BookingFormPage";
 import PaymentModal from "./components/PaymentModal";
 
 import "./index.style.scss";
-import axios from "axios";
-import { api } from "../../../services/api"; 
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 const Booking = () => {
@@ -22,6 +20,9 @@ const Booking = () => {
   const [filters, setFilters] = useState({});
   const [rooms, setRooms] = useState([]);
   const [refetchKey, setRefetchKey] = useState(0);
+  const [paymentModal, setPaymentModal] = useState(false);
+  const [currentBooking, setCurrentBooking] = useState(null);
+  const [form] = Form.useForm();
   const refetch = () => setRefetchKey((k) => k + 1);
 
   useEffect(() => {
@@ -42,12 +43,8 @@ const Booking = () => {
 
   const handleFilterChange = (newFilters) => {
     setFilters(newFilters);
-    setRefetchKey((k) => k + 1);
+    refetch();
   };
-
-  const [paymentModal, setPaymentModal] = useState(false);
-  const [currentBooking, setCurrentBooking] = useState(null);
-  const [form] = PaymentModal.useForm?.() || [];
 
   const handleAdd = () => {
     setEditing(null);
@@ -61,12 +58,10 @@ const Booking = () => {
 
   const handleDelete = async (ids) => {
     try {
-      const payload = Array.isArray(ids) ? ids : [ids];
-      await api.delete(`/reservations/delete/${JSON.stringify(ids)}`, {
-        // params: { ids: payload.join(",") },
-      });
-      message.success("Tanlangan rezervatsiyalar o‘chirildi!");
-      setRefetchKey((k) => k + 1);
+      // const payload = Array.isArray(ids) ? ids : [ids];
+      // await api.delete(`/reservations/delete/${JSON.stringify(payload)}`);
+      // message.success("Rezervatsiyalar o‘chirildi!");
+      // refetch();
     } catch (err) {
       console.error(err);
       message.error("O‘chirishda xatolik!");
@@ -75,16 +70,8 @@ const Booking = () => {
 
   const handleBulkDelete = async () => {
     if (!selectedRowKeys.length) return;
-
-    try {
-      await api.delete(`/reservations/delete/${JSON.stringify(selectedRowKeys)}`, {});
-      message.success("Tanlangan rezervatsiyalar o‘chirildi!");
-      setRefetchKey((k) => k + 1);
-      setSelectedRowKeys([]);
-    } catch (err) {
-      console.error(err);
-      message.error("O‘chirishda xatolik!");
-    }
+    await handleDelete(selectedRowKeys);
+    setSelectedRowKeys([]);
   };
 
   const handleSendTelegram = () => {
@@ -93,38 +80,38 @@ const Booking = () => {
 
   const openPaymentModal = (record) => {
     setCurrentBooking(record);
+    form.resetFields();
     setPaymentModal(true);
-    form?.resetFields();
   };
 
-  const handlePaymentSubmit = () => {
-    form.validateFields().then((values) => {
-      setRows((prev) =>
-        prev.map((r) =>
-          r.id === currentBooking.id
-            ? {
-                ...r,
-                prepay: r.prepay + values.amount,
-                balance: r.total - (r.prepay + values.amount),
-                paymentMethod: values.method,
-                lastPaymentDate: values.date.format("YYYY-MM-DD"),
-                paymentHistory: [
-                  ...(r.paymentHistory || []),
-                  {
-                    id: Date.now(),
-                    date: values.date.format("YYYY-MM-DD"),
-                    amount: values.amount,
-                    status: "paid",
-                    method: values.method,
-                  },
-                ],
-              }
-            : r
-        )
+  const handlePaymentSubmit = async () => {
+    try {
+      const values = await form.validateFields();
+
+      const payload = {
+        amount: values.amount,
+        transaction_method: values.method,
+      };
+
+      const token = localStorage.getItem("token");
+      await axios.post(
+        `${API_URL}/reservations/payment/${currentBooking?.id}`,
+        payload,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
       );
+
+      message.success("To‘lov muvaffaqiyatli yuborildi!");
       setPaymentModal(false);
-      message.success("Add payment!");
-    });
+      form.resetFields();
+      refetch();
+    } catch (error) {
+      console.error("Payment error:", error);
+      message.error(
+        error.response?.data?.message || "To‘lov yuborishda xatolik yuz berdi!"
+      );
+    }
   };
 
   return (
@@ -134,10 +121,6 @@ const Booking = () => {
           index
           element={
             <div className="bookings-page">
-              {/* <Card style={{ marginBottom: 20 }}>
-                <StatsCards rows={rows} />
-              </Card> */}
-
               <Card style={{ marginBottom: 20 }}>
                 <BookingFilters onFilter={handleFilterChange} rooms={rooms} />
               </Card>
@@ -151,6 +134,7 @@ const Booking = () => {
                   >
                     New booking
                   </Button>
+
                   <Button
                     danger
                     disabled={!selectedRowKeys.length}
@@ -159,6 +143,7 @@ const Booking = () => {
                   >
                     Delete selected
                   </Button>
+
                   <Button
                     disabled={!selectedRowKeys.length}
                     icon={<SendOutlined />}
@@ -172,10 +157,13 @@ const Booking = () => {
                   selectedRowKeys={selectedRowKeys}
                   setSelectedRowKeys={setSelectedRowKeys}
                   onEdit={handleEdit}
-                  onDelete={handleDelete}
+                  onDelete={refetch}
                   onPayment={openPaymentModal}
                   filters={filters}
-                  refetch={refetch}
+                  paymentModal={paymentModal}
+                  setPaymentModal={setPaymentModal}
+                  currentBooking={currentBooking}
+                  // refetch={refetch}
                   refetchKey={refetchKey}
                 />
               </Card>
@@ -183,10 +171,10 @@ const Booking = () => {
           }
         />
 
-        <Route path="form" element={<BookingFormPage onSave={() => {}} />} />
+        <Route path="form" element={<BookingFormPage onSave={refetch} />} />
         <Route
           path="edit/:id"
-          element={<BookingFormPage onSave={() => {}} editing={editing} />}
+          element={<BookingFormPage onSave={refetch} editing={editing} />}
         />
       </Routes>
 

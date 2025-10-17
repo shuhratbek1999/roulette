@@ -7,12 +7,14 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "№",
     key: "index",
+    width: 80,
     render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
   },
   {
     title: "Image",
     dataIndex: "preview",
     key: "preview",
+    width: 140,
     render: (preview) =>
       preview ? (
         <Image
@@ -31,29 +33,29 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     title: "Name (UZ)",
     dataIndex: ["name_uz"],
     key: "name_uz",
-    width: "300px",
+    width: 150,
   },
   {
     title: "Name (RU)",
     dataIndex: ["name_ru"],
     key: "name_ru",
-    width: "300px",
+    width: 150,
   },
   {
     title: "Name (EN)",
     dataIndex: ["name_en"],
     key: "name_en",
-    width: "300px",
+    width: 150,
   },
   // Content
   {
     title: "Content (UZ)",
     dataIndex: ["content_uz"],
     key: "content_uz",
+    width: 150,
     render: (text) => (
       <div
         style={{
-          maxWidth: 250,
           whiteSpace: "nowrap",
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -68,6 +70,7 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     title: "Content (RU)",
     dataIndex: ["content_ru"],
     key: "content_ru",
+    width: 150,
     render: (text) => (
       <div
         style={{
@@ -86,6 +89,7 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     title: "Content (EN)",
     dataIndex: ["content_en"],
     key: "content_en",
+    width: 150,
     render: (text) => (
       <div
         style={{
@@ -104,7 +108,7 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     title: "Date",
     dataIndex: "createdAt",
     key: "createdAt",
-    width: 250,
+    width: 120,
     whiteSpace: "nowrap",
     render: (date) => {
       if (!date) return "-";
@@ -118,6 +122,8 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "Actions",
     key: "actions",
+    fixed: "right",
+    width: 150,
     render: (_, record) => (
       <Space>
         <Button

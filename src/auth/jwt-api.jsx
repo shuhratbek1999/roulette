@@ -2,7 +2,7 @@ import axios from "axios";
 import { API_URL } from './../shared/env';
 
 const jwtAxios = axios.create({
-  baseURL: `${API_URL}`, //YOUR_API_URL HERE
+  baseURL: `${API_URL}`,
   headers: {
     "Content-Type": "application/json",
     "ngrok-skip-browser-warning": "69420",

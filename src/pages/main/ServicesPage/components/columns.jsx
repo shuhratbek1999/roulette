@@ -44,6 +44,8 @@ const useColumns = ({ onEdit, onDelete, refetch }) => [
   {
     title: "Actions",
     key: "actions",
+    fixed: "right",
+    fixed: "right",
     render: (_, record) => (
       <Space>
         <Button

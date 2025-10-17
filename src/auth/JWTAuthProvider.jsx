@@ -75,6 +75,7 @@ const JWTAuthProvider = ({ children }) => {
         setSiteId(userRes?.data?.result?.user?.site_id);
       } catch (err) {
         if (err.response?.status === 401) {
+          console.error("Check token xatosi:", err);
           const newToken = await refreshAccessToken();
           if (!newToken) {
             logout();
@@ -93,7 +94,7 @@ const JWTAuthProvider = ({ children }) => {
   }, []);
 
   // Login
-  const signInUser = async ({ login, password, rememberMe }) => {
+  const signInUser = async ({ login, password }) => {
     setUserData((prev) => ({ ...prev, isLoading: true }));
 
     try {
@@ -108,6 +109,9 @@ const JWTAuthProvider = ({ children }) => {
       setAuthToken(access_token);
       localStorage.setItem("token", access_token);
       localStorage.setItem("refresh_token", refresh_token);
+      if (user?.role) {
+        localStorage.setItem("role", user.role);
+      }
 
       setUserData({
         user,
@@ -138,6 +142,7 @@ const JWTAuthProvider = ({ children }) => {
 
     localStorage.removeItem("token");
     localStorage.removeItem("refresh_token");
+    localStorage.removeItem("role");
 
     setUserData({
       user: null,
@@ -150,14 +155,29 @@ const JWTAuthProvider = ({ children }) => {
   // refetchProfile
   const refetchProfile = async () => {
     try {
-      const userRes = await jwtAxios.get("/auth/sign-in");
+      // const userRes = await jwtAxios.get("/auth/sign-in");
 
-      setSiteId(userRes?.data?.result?.user?.site_id);
-      setUserData({
-        user: userRes?.data?.result?.user,
-        isAuthenticated: true,
-        isLoading: false,
-      });
+      // setSiteId(userRes?.data?.result?.user?.site_id);
+      // setUserData({
+      //   user: userRes?.data?.result?.user,
+      //   isAuthenticated: true,
+      //   isLoading: false,
+      // });
+      // localStorage.setItem("role", user.role || "");
+
+      const userRes = await jwtAxios.get("/auth/sign-in");
+      const user = userRes?.data?.result?.user;
+
+      if (user) {
+        setSiteId(user.site_id);
+        setUserData({
+          user,
+          isAuthenticated: true,
+          isLoading: false,
+        });
+        localStorage.setItem("role", user.role || "");
+      }
+
 
       return userRes;
     } catch (error) {

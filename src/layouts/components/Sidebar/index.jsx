@@ -15,14 +15,19 @@ const Sidebar = () => {
   return (
     <Sider trigger={null} collapsible collapsed={collapsed}>
       <div className="menu-wrap">
-        {menuItems.map((item) => (
-          <Menu key={item.key}>
-            <NavLink to={item.link} activeClassName="menuTab active">
-              {item.icon}
-              <span>{item.messageId}</span>
-            </NavLink>
-          </Menu>
-        ))}
+        {menuItems.map(
+          (item) =>
+            item.inSidebar &&
+            (!item?.hasPermission?.length ||
+              item?.hasPermission?.includes(localStorage.getItem("role"))) && (
+              <Menu key={item.key}>
+                <NavLink to={item.path} activeClassName="menuTab active">
+                  {item.icon}
+                  <span>{item.messageId}</span>
+                </NavLink>
+              </Menu>
+            )
+        )}
       </div>
       <UserInfo />
     </Sider>

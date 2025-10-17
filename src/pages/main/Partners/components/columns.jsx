@@ -37,6 +37,7 @@ const useColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     title: "Actions",
     key: "actions",
     width: 150,
+    fixed: "right",
     render: (_, record) => (
       <Space>
         <Button

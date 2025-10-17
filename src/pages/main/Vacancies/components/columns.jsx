@@ -6,6 +6,7 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "№",
     key: "index",
+    width: 80,
     render: (_, __, index) => index + 1 + (currentPage - 1) * pageSize,
   },
   {
@@ -138,6 +139,7 @@ const getTableColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "Actions",
     key: "actions",
+    fixed: "right",
     render: (_, record) => (
       <Space>
         <Button

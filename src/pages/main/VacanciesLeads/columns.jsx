@@ -113,6 +113,7 @@ const useColumns = ({ handleStatusChange, refetch }) => [
     title: "Actions",
     key: "actions",
     width: 100,
+    fixed: "right",
     render: (_, record) => (
       <Delete id={record.id} url="/vacancy-leads" refetch={refetch} />
     ),

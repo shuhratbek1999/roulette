@@ -85,7 +85,7 @@ const getTableColumns = (onEdit, refetch, currentPage, pageSize) => [
     key: "Services",
     width: 190,
     render: (Services) => (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "5px" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", height: "50px", overflow: "hidden", textOverflow: "ellipsis" }}>
         {Services && Services.length
           ? Services.map((s) => (
               <Tag key={s.id} color="blue">

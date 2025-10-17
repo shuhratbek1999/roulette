@@ -98,8 +98,8 @@ const RoomForm = ({ onSave }) => {
           uid: `gallery-${i}`,
           name: `image-${i}.jpg`,
           status: "done",
-          url: `${API_URL}${img.image || img}`,
-          response: img.image || img,
+          url: `${API_URL}${img.link || img}`,
+          response: img.link || img,
         }));
       }
 
@@ -178,7 +178,9 @@ const RoomForm = ({ onSave }) => {
     });
 
     if (Array.isArray(values.services_ids) && values.services_ids.length > 0) {
-      formData.append("services_ids", values.services_ids.join(","));
+      for (const serviceId of values.services_ids) {
+        formData.append("services_ids", serviceId);
+      }
     }
 
     // --- Debug uchun ---

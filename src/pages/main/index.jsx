@@ -2,7 +2,7 @@ import BlogsPage from "./Blogs";
 import BlogFormPage from "./Blogs/BlogFormPage";
 import Booking from "./Booking";
 import BookingFormPage from "./Booking/BookingFormPage";
-import Companies from "./Clients";
+// import Companies from "./Clients";
 import Dashboard from "./Dashboard";
 import PartnersPage from "./Partners";
 import ReviewPage from "./Reviews";
@@ -22,6 +22,7 @@ import PartnersFormPage from "./Partners/PartnersFormPage";
 import CasesPage from "./Cases";
 import RoomTypePage from "./RoomType";
 import Clients from "./Clients";
+import LogsPage from "./LogsPage";
 
 const mainRoutes = [
   {
@@ -104,10 +105,10 @@ const mainRoutes = [
     path: "/main/cases",
     element: <CasesPage />,
   },
-  {
-    path: "/main/room-types",
-    element: <RoomTypePage />,
-  },
+  // {
+  //   path: "/main/room-types",
+  //   element: <RoomTypePage />,
+  // },
   // Vacancies
   {
     path: "/main/vacancies",
@@ -146,9 +147,13 @@ const mainRoutes = [
     path: "/main/callback",
     element: <CallBack />,
   },
+  // {
+  //   path: "/main/settings",
+  //   element: <Settings />,
+  // },
   {
-    path: "/main/settings",
-    element: <Settings />,
+    path: "/main/logs",
+    element: <LogsPage />,
   },
 ];
 

@@ -26,6 +26,7 @@ const reviewsColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
   {
     title: "Actions",
     key: "actions",
+    fixed: "right",
     render: (_, record) => (
       <Space>
         <Button
