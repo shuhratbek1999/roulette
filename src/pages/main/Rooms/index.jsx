@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Card, Button, message } from "antd";
 import CardList from "./components/CardsList";
 import { useNavigate, useLocation } from "react-router-dom";
-import Get from "../../../hooks/modules/getModule";
 
 const Rooms = () => {
   const navigate = useNavigate();
@@ -23,17 +22,12 @@ const Rooms = () => {
         }
       >
         <CardList
-              onEdit={(room) =>
-                navigate(`/main/rooms/edit/${room.id}`, {
-                  state: { room },
-                })
-              }
-            />
-        {/* <Get name="rooms" url="/rooms" dataKey="result">
-          {({ items = [], isDataLoading, refetch }) => (
-            
-          )}
-        </Get> */}
+          onEdit={(room) =>
+            navigate(`/main/rooms/edit/${room.id}`, {
+              state: { room },
+            })
+          }
+        />
       </Card>
     </div>
   );
