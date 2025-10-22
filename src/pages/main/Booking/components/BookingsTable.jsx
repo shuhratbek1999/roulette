@@ -22,7 +22,7 @@ const BookingsTable = ({
   const [rooms, setRooms] = useState({});
   const [clients, setClients] = useState({});
   const [loading, setLoading] = useState(true);
-  const [expandedRowKeys, setExpandedRowKeys] = useState([]); // 🔥 faqat bitta ochilsin
+  const [expandedRowKeys, setExpandedRowKeys] = useState([]);
   const [form] = Form.useForm();
   const fetchData = async () => {
     setLoading(true);

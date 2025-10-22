@@ -9,6 +9,7 @@ import BookingFormPage from "./BookingFormPage";
 import PaymentModal from "./components/PaymentModal";
 
 import "./index.style.scss";
+import { api } from "../../../services";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -58,10 +59,10 @@ const Booking = () => {
 
   const handleDelete = async (ids) => {
     try {
-      // const payload = Array.isArray(ids) ? ids : [ids];
-      // await api.delete(`/reservations/delete/${JSON.stringify(payload)}`);
-      // message.success("Rezervatsiyalar o‘chirildi!");
-      // refetch();
+      const payload = Array.isArray(ids) ? ids : [ids];
+      await api.delete(`/reservations/delete/${JSON.stringify(payload)}`);
+      message.success("Rezervatsiyalar o‘chirildi!");
+      refetch();
     } catch (err) {
       console.error(err);
       message.error("O‘chirishda xatolik!");
@@ -74,8 +75,27 @@ const Booking = () => {
     setSelectedRowKeys([]);
   };
 
-  const handleSendTelegram = () => {
-    message.info("Sent to Telegram (mock)");
+  const handleSendTelegram = async () => {
+    if (!selectedRowKeys.length) {
+      return message.warning("Hech bo‘lmasa bitta rezervatsiyani tanlang!");
+    }
+    try {
+      const token = localStorage.getItem("token");
+
+      const payload = {
+        booking_ids: selectedRowKeys,
+      };
+      await axios.post(`${API_URL}/reservations/send-to-tg`, payload, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      message.success("Tanlangan bookinglar Telegram’ga yuborildi!");
+    } catch (error) {
+      console.error("Telegram yuborishda xatolik:", error);
+      message.error(
+        error.response?.data?.message ||
+          "Telegram’ga yuborishda xatolik yuz berdi!"
+      );
+    }
   };
 
   const openPaymentModal = (record) => {
