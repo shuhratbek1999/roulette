@@ -1,0 +1,35 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  NODE_ENV: production
+
+cache:
+  paths:
+    - node_modules/
+
+build_app:
+  stage: build
+  image: node:22
+  script:
+    - echo "VITE_API_URL=$VITE_API_URL" > .env
+    - echo "VITE_ENV=production" >> .env
+    - npm ci --include=dev
+    - npm run build
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 hour
+
+deploy_to_vps:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client rsync
+  script:
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST "mkdir -p $TARGET_DIR"
+    - rsync -avz --delete dist/ $SSH_USER@$SSH_HOST:$TARGET_DIR
