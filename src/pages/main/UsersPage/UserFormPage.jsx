@@ -155,7 +155,7 @@ const UserFormPage = () => {
             placeholder="Select status"
             options={[
               { value: "available", label: "Available" },
-              { value: "unavailable", label: "Unavailable" },
+              { value: "blocked", label: "Blocked" },
             ]}
           />
         </Form.Item>

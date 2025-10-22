@@ -29,10 +29,10 @@ const reviewsColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
     dataIndex: "status",
     key: "status",
     render: (status) =>
-      status ? (
+      status === "available" ? (
         <Tag color="green">Available</Tag>
       ) : (
-        <Tag color="red">Unavailable</Tag>
+        <Tag color="red">Blocked</Tag>
       ),
   },
   {
@@ -48,7 +48,7 @@ const reviewsColumns = ({ onEdit, refetch, currentPage, pageSize }) => [
           icon={<EditOutlined />}
         />
 
-        <Delete id={record.id} url="/users/delete" refetch={refetch}/>
+        <Delete id={record.id} url="/users/delete" refetch={refetch} />
       </Space>
     ),
   },
