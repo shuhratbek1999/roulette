@@ -31,9 +31,6 @@ api.interceptors.response.use(
       error.response.status === 401 &&
       window.location.pathname !== "/"
     ) {
-    //   storage.remove("token");
-    //   storage.remove("refresh_token");
-    //   window.location.href = "/";
     }
     return Promise.reject(error);
   }

@@ -1,5 +1,5 @@
 [[redirects]]
   from = "/api/*"
-  to = "https://edu-master-api.w2w.uz/:splat"
+  to = "https://api.edumasterevent.uz/:splat"
   status = 200
   force = true

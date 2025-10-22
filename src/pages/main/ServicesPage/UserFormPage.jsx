@@ -71,7 +71,7 @@ const ServicesFormPage = () => {
         "Content-Type": "multipart/form-data",
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
-      baseURL: "https://edu-master-api.w2w.uz",
+      baseURL: "https://api.edumasterevent.uz",
     };
 
     mutation.mutate(
