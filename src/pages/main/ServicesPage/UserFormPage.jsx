@@ -4,6 +4,7 @@ import { PlusOutlined } from "@ant-design/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGet, usePost } from "../../../hooks";
 import { useQueryClient } from "@tanstack/react-query";
+import { API_URL } from "../../../shared/env";
 
 const ServicesFormPage = () => {
   const { id } = useParams();
@@ -71,7 +72,7 @@ const ServicesFormPage = () => {
         "Content-Type": "multipart/form-data",
         Authorization: `Bearer ${localStorage.getItem("token")}`,
       },
-      baseURL: "https://api.edumasterevent.uz",
+      baseURL: API_URL,
     };
 
     mutation.mutate(
