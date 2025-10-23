@@ -1,0 +1,14 @@
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+  background-position: center;
+  background-size: cover;
+}
+.loading img {
+  width: clamp(100px, 50vw, 200px);
+  margin-bottom: 30px;
+}/*# sourceMappingURL=index.module.css.map */

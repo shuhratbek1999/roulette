@@ -17,6 +17,7 @@ export default function RevenueBarChart({ barData }) {
     date: item.date,
     revenue: item.income,
   }));
+  
 
   return (
     <Card

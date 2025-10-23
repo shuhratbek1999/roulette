@@ -1,0 +1,73 @@
+aside {
+  width: 240px !important;
+  min-width: 240px !important;
+  background: #001638 !important;
+  padding: 24px 16px 24px 16px;
+  overflow: auto;
+}
+aside::-webkit-scrollbar {
+  display: none;
+}
+aside .menu-wrap {
+  position: relative;
+  overflow: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+aside .ant-layout-sider-children {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+aside .ant-layout-sider-children a {
+  padding: 10px 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #FFF;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px; /* 137.5% */
+  border-radius: 8px;
+  transition: 0.3s ease all;
+}
+aside .ant-layout-sider-children a.active, aside .ant-layout-sider-children a:hover {
+  background: radial-gradient(99.35% 140.93% at 0% -40.93%, #FFCF9F 0%, #FF8001 100%);
+}
+aside .ant-layout-sider-children .cr-user-info-inner {
+  margin-top: auto;
+  padding: 0;
+  background: radial-gradient(99.35% 140.93% at 0% -40.93%, #FFCF9F 0%, #FF8001 100%);
+  padding: 10px 12px;
+  border-radius: 8px;
+  min-height: 50px;
+}
+aside .ant-layout-sider-children .cr-user-info-inner a {
+  padding: 0 !important;
+  color: #FFF !important;
+}
+aside .ant-layout-sider-children .cr-user-info-inner a:hover {
+  background: transparent !important;
+}
+aside .ant-layout-sider-children .cr-user-info-inner .cr-user-name {
+  color: #FFF;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 100%;
+}
+aside .ant-layout-sider-children .cr-user-info-inner .cr-user-designation {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 100%;
+}
+aside .ant-layout-sider-children .cr-user-info-inner .cr-user-info-content {
+  margin: 0;
+}
+aside .ant-layout-sider-children .cr-user-info-inner .cr-user-info-avatar {
+  background: white;
+  color: #000;
+}/*# sourceMappingURL=index.style.css.map */
