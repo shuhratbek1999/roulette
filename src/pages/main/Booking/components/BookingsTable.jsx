@@ -4,6 +4,7 @@ import { getBookingColumns } from "./columns";
 import { api } from "../../../../services/api";
 import PaymentHistory from "./PayHistory";
 import PaymentModal from "./PaymentModal";
+import dayjs from "dayjs";
 import { Form } from "antd";
 
 const BookingsTable = ({

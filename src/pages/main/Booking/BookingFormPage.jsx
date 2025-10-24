@@ -67,9 +67,9 @@ const BookingFormPage = ({ onSave }) => {
         });
         const data = res.data?.result;
         if (data) {
-          const findedData = data.find(val => {
-            return val.id === id
-          })
+          const findedData = data.find((val) => {
+            return val.id === id;
+          });
           form.setFieldsValue({
             client_id: findedData.client_id,
             company: findedData.company_name,
@@ -173,6 +173,13 @@ const BookingFormPage = ({ onSave }) => {
                 }))}
                 onChange={(value) => setSelectedClientId(value)}
                 allowClear
+                showSearch
+                filterOption={(input, option) =>
+                  (option?.label ?? "")
+                    .toLowerCase()
+                    .includes(input.toLowerCase())
+                }
+                optionFilterProp="label"
               />
             </Form.Item>
           </Col>
@@ -220,6 +227,14 @@ const BookingFormPage = ({ onSave }) => {
                 className="w-full"
                 format="YYYY-MM-DD HH:mm"
                 showTime={{ format: "HH:mm" }}
+                disabledDate={(current) => {
+                  // O'tgan kunlar disabled
+                  return current && current < dayjs().startOf("day");
+                }}
+                onChange={() => {
+                  // timeEnd ni tozalash (agar timeStart o'zgarsa)
+                  form.setFieldsValue({ timeEnd: null });
+                }}
               />
             </Form.Item>
           </Col>
@@ -234,11 +249,49 @@ const BookingFormPage = ({ onSave }) => {
                 className="w-full"
                 format="YYYY-MM-DD HH:mm"
                 showTime={{ format: "HH:mm" }}
+                disabledDate={(current) => {
+                  const startDate = form.getFieldValue("timeStart");
+                  if (!startDate) {
+                    // Agar timeStart tanlanmagan bo'lsa, o'tgan kunlar disabled
+                    return current && current < dayjs().startOf("day");
+                  }
+                  return current && current < dayjs(startDate).startOf("day");
+                }}
+                disabledTime={(current) => {
+                  const startDate = form.getFieldValue("timeStart");
+                  if (!startDate || !current) return {};
+
+                  // Agar bir xil kun tanlangan bo'lsa
+                  if (current.isSame(startDate, "day")) {
+                    const startHour = startDate.hour();
+                    const startMinute = startDate.minute();
+
+                    return {
+                      disabledHours: () => {
+                        const hours = [];
+                        for (let i = 0; i < startHour; i++) {
+                          hours.push(i);
+                        }
+                        return hours;
+                      },
+                      disabledMinutes: (selectedHour) => {
+                        if (selectedHour === startHour) {
+                          const minutes = [];
+                          for (let i = 0; i <= startMinute; i++) {
+                            minutes.push(i);
+                          }
+                          return minutes;
+                        }
+                        return [];
+                      },
+                    };
+                  }
+                  return {};
+                }}
               />
             </Form.Item>
           </Col>
 
-          {/* Xonalar */}
           <Col span={8}>
             <Form.Item
               name="room_id"
@@ -253,7 +306,6 @@ const BookingFormPage = ({ onSave }) => {
             </Form.Item>
           </Col>
 
-          {/* Qolgan inputlar */}
           <Col span={8}>
             <Form.Item
               name="participants"
@@ -270,7 +322,17 @@ const BookingFormPage = ({ onSave }) => {
               label="Total price"
               rules={[{ required: true }]}
             >
-              <InputNumber min={0} step={10000} className="w-full" formatter={(value) => parseInt(value.replace(/[^0-9]/g, "") || 0).toLocaleString("en-US")} parser={(val) => val.replace(/[^0-9]/g, "")} />
+              <InputNumber
+                min={0}
+                step={10000}
+                className="w-full"
+                formatter={(value) =>
+                  parseInt(value.replace(/[^0-9]/g, "") || 0).toLocaleString(
+                    "en-US"
+                  )
+                }
+                parser={(val) => val.replace(/[^0-9]/g, "")}
+              />
             </Form.Item>
           </Col>
 
@@ -280,7 +342,17 @@ const BookingFormPage = ({ onSave }) => {
               label="Prepayment"
               rules={[{ required: true }]}
             >
-              <InputNumber min={0} step={10000} className="w-full" formatter={(value) => parseInt(value.replace(/[^0-9]/g, "") || 0).toLocaleString("en-US")} parser={(val) => val.replace(/[^0-9]/g, "")} />
+              <InputNumber
+                min={0}
+                step={10000}
+                className="w-full"
+                formatter={(value) =>
+                  parseInt(value.replace(/[^0-9]/g, "") || 0).toLocaleString(
+                    "en-US"
+                  )
+                }
+                parser={(val) => val.replace(/[^0-9]/g, "")}
+              />
             </Form.Item>
           </Col>
 

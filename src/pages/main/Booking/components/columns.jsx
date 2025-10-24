@@ -1,22 +1,8 @@
 import React from "react";
-import { Button, Space, Popconfirm, Tag, Select, Tooltip } from "antd";
+import { Tag, Tooltip, Space, Button } from "antd";
+import { DollarOutlined, EditOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
-import {
-  EditOutlined,
-  DeleteOutlined,
-  DollarOutlined,
-  InfoCircleOutlined,
-} from "@ant-design/icons";
 import DeleteArr from "../../../../components/DeleteArr";
-
-const { Option } = Select;
-
-export const statusOptions = [
-  { value: "new", label: "New", color: "blue" },
-  { value: "active", label: "Active", color: "green" },
-  { value: "archived", label: "Archived", color: "orange" },
-];
-
 
 export const getBookingColumns = (onEdit, refetch, onPayment) => [
   {
@@ -26,52 +12,103 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     key: "index",
     render: (_, __, i) => i + 1,
   },
-  { title: "Client", dataIndex: "client_name", key: "client_name" },
-  { title: "Company", dataIndex: "company_name", key: "company_name" },
-  { title: "Room", dataIndex: "room_name", key: "room_name" },
+  { title: "Client", dataIndex: "client_name", key: "client_name", width: 200 },
+  {
+    title: "Company",
+    dataIndex: "company_name",
+    key: "company_name",
+    width: 200,
+  },
+  { title: "Room", dataIndex: "room_name", key: "room_name", width: 200 },
   {
     title: "Start Date",
     dataIndex: "start_datetime",
     key: "start_datetime",
     render: (val) => new Date(val).toLocaleString(),
+    width: 200,
   },
   {
     title: "End Date",
     dataIndex: "end_datetime",
     key: "end_datetime",
     render: (val) => new Date(val).toLocaleString(),
+    width: 200,
   },
   {
-    title: "Participants",
+    title: "Week Days",
+    key: "weekDays",
+    width: 250,
+    render: (_, record) => {
+      const startDate = dayjs(record.start_datetime);
+      const endDate = dayjs(record.end_datetime);
+
+      const weekDays = {
+        0: "Yakshanba",
+        1: "Dushanba",
+        2: "Seshanba",
+        3: "Chorshanba",
+        4: "Payshanba",
+        5: "Juma",
+        6: "Shanba",
+      };
+
+      const startDay = weekDays[startDate.day()];
+      const endDay = weekDays[endDate.day()];
+
+      return startDate.isSame(endDate, "day")
+        ? startDay
+        : `${startDay} - ${endDay}`;
+    },
+  },
+  {
+    title: "Duration",
+    dataIndex: "duration",
+    key: "duration",
+    width: 150,
+    render: (val) => {
+      if (!val) return "0 hours";
+      const hours = Math.floor(val / (1000 * 60 * 60));
+      const days = Math.floor(hours / 24);
+      const remainingHours = hours % 24;
+
+      return days > 0
+        ? `${days} day - ${remainingHours} hours`
+        : `${hours} hours`;
+    },
+  },
+  {
+    title: "People",
     dataIndex: "participants_count",
     key: "participants_count",
     width: 130,
+    render: (v) => (v ? v.toLocaleString() + " kishi" : "-"),
   },
   {
     title: "Price",
     dataIndex: "price",
     key: "price",
     width: 200,
-    render: (v) => v?.toLocaleString() + " UZS",
+    render: (v) => (v ? v.toLocaleString() + " UZS" : "-"),
   },
   {
     title: "Prepayment",
     dataIndex: "pre_payment",
     key: "pre_payment",
     width: 200,
-    render: (v) => v?.toLocaleString() + " UZS",
+    render: (v) => (v ? v.toLocaleString() + " UZS" : "-"),
   },
   {
     title: "Remainder",
     dataIndex: "remainder",
     key: "remainder",
     width: 200,
-    render: (v) => v?.toLocaleString() + " UZS",
+    render: (v) => (v ? v.toLocaleString() + " UZS" : "-"),
   },
   {
     title: "Comment",
     dataIndex: ["comment"],
     key: "comment",
+    width: 200,
     render: (text) => (
       <div
         style={{
@@ -93,18 +130,17 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     width: 100,
     render: (value) => (
       <Tag
-        style={{ fontSize: 13, padding: "2px 6px", borderRadius: 6, color: "green" }}
+        style={{
+          fontSize: 13,
+          padding: "2px 6px",
+          borderRadius: 6,
+          color: "green",
+        }}
       >
         {value}
       </Tag>
     ),
   },
-  // {
-  //   title: "Created At",
-  //   dataIndex: "createdAt",
-  //   key: "createdAt",
-  //   render: (val) => new Date(val).toLocaleDateString(),
-  // },
   {
     title: "Actions",
     key: "actions",
@@ -131,7 +167,6 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
           id={record.id}
           url="/reservations/delete"
           refetch={refetch}
-          title="Delete"
         />
       </Space>
     ),
