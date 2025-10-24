@@ -87,6 +87,7 @@ const useColumns = ({ handleStatusChange, refetch, currentPage, pageSize }) => [
         title={text?.replace(/<[^>]+>/g, "")}
       >
         {text?.replace(/<[^>]+>/g, "")}
+        
       </div>
     ),
   },
