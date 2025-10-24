@@ -75,6 +75,20 @@ const useColumns = ({ handleStatusChange, refetch, currentPage, pageSize }) => [
     dataIndex: "comment",
     key: "comment",
     ellipsis: true,
+    width: 200,
+    render: (text) => (
+      <div
+        style={{
+          maxWidth: 250,
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+        title={text?.replace(/<[^>]+>/g, "")}
+      >
+        {text?.replace(/<[^>]+>/g, "")}
+      </div>
+    ),
   },
   {
     title: "Status",
