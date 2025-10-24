@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { Card, Button, message } from "antd";
+import { Card, Button } from "antd";
 import CardList from "./components/CardsList";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Rooms = () => {
   const navigate = useNavigate();
@@ -14,10 +13,10 @@ const Rooms = () => {
           boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
           padding: "10px 0",
         }}
-        title="List of Halls"
+        title="List of Rooms"
         extra={
           <Button type="primary" onClick={() => navigate("/main/rooms/form")}>
-            Add New Hall
+            Add New Room
           </Button>
         }
       >

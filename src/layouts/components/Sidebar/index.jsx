@@ -1,16 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Layout, Menu } from "antd";
 import { NavLink } from "react-router-dom";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import UserInfo from "../UserInfo";
 import menuItems from "../../../pages/menuItems";
 import "./index.style.scss";
 const { Sider } = Layout;
 
 const Sidebar = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed] = useState(false);
 
   return (
     <Sider trigger={null} collapsible collapsed={collapsed}>

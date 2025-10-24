@@ -11,13 +11,13 @@ const TableList = ({ onEdit }) => {
 
   return (
     <>
-      <Input
-        placeholder="Search room type..."
-        prefix={<SearchOutlined />}
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        style={{ marginBottom: 16 }}
-      />
+      {/*<Input*/}
+      {/*  placeholder="Search Hall..."*/}
+      {/*  prefix={<SearchOutlined />}*/}
+      {/*  value={search}*/}
+      {/*  onChange={(e) => setSearch(e.target.value)}*/}
+      {/*  style={{ marginBottom: 16 }}*/}
+      {/*/>*/}
 
       <Get name="room-types" url="/room-types" dataKey="result">
         {({ items, isDataLoading, refetch }) => {

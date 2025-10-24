@@ -12,8 +12,7 @@ function useRouteGenerator(routes) {
             ));
           }
           return <Route {...route} key={route.url}></Route>;
-        } 
-  
+        }
       })}
     </Routes>
   );

@@ -162,26 +162,26 @@ const RoomForm = ({ onSave }) => {
     }
 
     formData.append("name", values.name || "");
-    formData.append("capacity_min", values.capacity_min || "");
-    formData.append("capacity_max", values.capacity_max || "");
-    formData.append("hourly_price", values.hourly_price || "");
-    formData.append("daily_price", values.daily_price || "");
-    formData.append("square", values.square || "");
-    formData.append("virtualization_link", values.virtualization_link || "");
+    // formData.append("capacity_min", values.capacity_min || "");
+    // formData.append("capacity_max", values.capacity_max || "");
+    // formData.append("hourly_price", values.hourly_price || "");
+    // formData.append("daily_price", values.daily_price || "");
+    // formData.append("square", values.square || "");
+    // formData.append("virtualization_link", values.virtualization_link || "");
     formData.append("room_type_id", values.room_type_id || "");
     formData.append("building_id", values.building_id || "");
 
-    langs.forEach((lang) => {
-      formData.append(`description_${lang}`, values[`description_${lang}`] || "");
-      formData.append(`ceo_title_${lang}`, "Famous Coworking Room");
-      formData.append(`ceo_description_${lang}`, "Famous Coworking Room");
-    });
+    // langs.forEach((lang) => {
+    //   formData.append(`description_${lang}`, values[`description_${lang}`] || "");
+    //   formData.append(`ceo_title_${lang}`, "Famous Coworking Room");
+    //   formData.append(`ceo_description_${lang}`, "Famous Coworking Room");
+    // });
 
-    if (Array.isArray(values.services_ids) && values.services_ids.length > 0) {
-      for (const serviceId of values.services_ids) {
-        formData.append("services_ids", serviceId);
-      }
-    }
+    // if (Array.isArray(values.services_ids) && values.services_ids.length > 0) {
+    //   for (const serviceId of values.services_ids) {
+    //     formData.append("services_ids", serviceId);
+    //   }
+    // }
 
     // --- Debug uchun ---
     console.log("FormData contents:");
@@ -228,7 +228,6 @@ const RoomForm = ({ onSave }) => {
           name="preview"
           label="Preview Image"
           valuePropName="fileList"
-          rules={[{ required: true }]}
           getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
         >
           <Upload listType="picture-card" maxCount={1} {...uploadProps}>
@@ -244,7 +243,6 @@ const RoomForm = ({ onSave }) => {
           name="gallery"
           label="Gallery"
           valuePropName="fileList"
-          rules={[{ required: true }]}
           getValueFromEvent={(e) => (Array.isArray(e) ? e : e?.fileList)}
         >
           <Upload listType="picture-card" multiple {...uploadProps}>
@@ -262,78 +260,78 @@ const RoomForm = ({ onSave }) => {
               <Input placeholder="Premium Event Zone" />
             </Form.Item>
           </Col>
-          <Col span={8}>
-            <Form.Item
-              name="capacity_min"
-              label="Min Capacity"
-              rules={[{ required: true }]}
-            >
-              <InputNumber min={1} style={{ width: "100%" }} />
-            </Form.Item>
-          </Col>
-          <Col span={8}>
-            <Form.Item
-              name="capacity_max"
-              label="Max Capacity"
-              rules={[{ required: true }]}
-            >
-              <InputNumber min={1} style={{ width: "100%" }} />
-            </Form.Item>
-          </Col>
+          {/*<Col span={8}>*/}
+          {/*  <Form.Item*/}
+          {/*    name="capacity_min"*/}
+          {/*    label="Min Capacity"*/}
+          {/*    rules={[{ required: true }]}*/}
+          {/*  >*/}
+          {/*    <InputNumber min={1} style={{ width: "100%" }} />*/}
+          {/*  </Form.Item>*/}
+          {/*</Col>*/}
+          {/*<Col span={8}>*/}
+          {/*  <Form.Item*/}
+          {/*    name="capacity_max"*/}
+          {/*    label="Max Capacity"*/}
+          {/*    rules={[{ required: true }]}*/}
+          {/*  >*/}
+          {/*    <InputNumber min={1} style={{ width: "100%" }} />*/}
+          {/*  </Form.Item>*/}
+          {/*</Col>*/}
         </Row>
 
-        <Row gutter={16}>
-          <Col span={8}>
-            <Form.Item
-              name="hourly_price"
-              label="Hourly Price"
-              rules={[{ required: true }]}
-            >
-              <InputNumber min={1} style={{ width: "100%" }} addonAfter="UZS" />
-            </Form.Item>
-          </Col>
-          <Col span={8}>
-            <Form.Item
-              name="daily_price"
-              label="Daily Price"
-              rules={[{ required: true }]}
-            >
-              <InputNumber min={1} style={{ width: "100%" }} addonAfter="UZS" />
-            </Form.Item>
-          </Col>
-          <Col span={8}>
-            <Form.Item
-              name="square"
-              label="Square (m²)"
-              rules={[{ required: true }]}
-            >
-              <InputNumber min={1} style={{ width: "100%" }} />
-            </Form.Item>
-          </Col>
-        </Row>
+        {/*<Row gutter={16}>*/}
+        {/*  <Col span={8}>*/}
+        {/*    <Form.Item*/}
+        {/*      name="hourly_price"*/}
+        {/*      label="Hourly Price"*/}
+        {/*      rules={[{ required: true }]}*/}
+        {/*    >*/}
+        {/*      <InputNumber min={1} style={{ width: "100%" }} addonAfter="UZS" />*/}
+        {/*    </Form.Item>*/}
+        {/*  </Col>*/}
+        {/*  <Col span={8}>*/}
+        {/*    <Form.Item*/}
+        {/*      name="daily_price"*/}
+        {/*      label="Daily Price"*/}
+        {/*      rules={[{ required: true }]}*/}
+        {/*    >*/}
+        {/*      <InputNumber min={1} style={{ width: "100%" }} addonAfter="UZS" />*/}
+        {/*    </Form.Item>*/}
+        {/*  </Col>*/}
+        {/*  <Col span={8}>*/}
+        {/*    <Form.Item*/}
+        {/*      name="square"*/}
+        {/*      label="Square (m²)"*/}
+        {/*      rules={[{ required: true }]}*/}
+        {/*    >*/}
+        {/*      <InputNumber min={1} style={{ width: "100%" }} />*/}
+        {/*    </Form.Item>*/}
+        {/*  </Col>*/}
+        {/*</Row>*/}
 
-        <Form.Item name="virtualization_link" label="Virtualization Link">
-          <Input placeholder="https://aaa.com/afsdfsad" />
-        </Form.Item>
+        {/*<Form.Item name="virtualization_link" label="Virtualization Link">*/}
+        {/*  <Input placeholder="https://aaa.com/afsdfsad" />*/}
+        {/*</Form.Item>*/}
 
         {/* Description Tabs */}
-        <Tabs activeKey={activeTab} onChange={setActiveTab}>
-          {["uz", "ru", "en"].map((lang) => (
-            <TabPane tab={lang.toUpperCase()} key={lang}>
-              <Form.Item
-                name={`description_${lang}`}
-                label={`Description (${lang})`}
-              >
-                <ReactQuill
-                  theme="snow"
-                  style={{ height: 150, width: "100%", display: "inline-block" }}
-                />
-              </Form.Item>
-            </TabPane>
-          ))}
-        </Tabs>
+        {/*<Tabs activeKey={activeTab} onChange={setActiveTab}>*/}
+        {/*  {["uz", "ru", "en"].map((lang) => (*/}
+        {/*    <TabPane tab={lang.toUpperCase()} key={lang}>*/}
+        {/*      <Form.Item*/}
+        {/*        name={`description_${lang}`}*/}
+        {/*        label={`Description (${lang})`}*/}
+        {/*      >*/}
+        {/*        <ReactQuill*/}
+        {/*          theme="snow"*/}
+        {/*          style={{ height: 150, width: "100%", display: "inline-block" }}*/}
+        {/*        />*/}
+        {/*      </Form.Item>*/}
+        {/*    </TabPane>*/}
+        {/*  ))}*/}
+        {/*</Tabs>*/}
 
-        {/* Selects */}
+         Selects
         <Row gutter={16}>
           <Col span={8}>
             <Form.Item
@@ -359,22 +357,22 @@ const RoomForm = ({ onSave }) => {
               />
             </Form.Item>
           </Col>
-          <Col span={8}>
-            <Form.Item
-              name="services_ids"
-              label="Services"
-              rules={[{ required: true }]}
-            >
-              <Select
-                mode="multiple"
-                placeholder="Tanlang"
-                options={services.map((s) => ({
-                  label: s.name_uz,
-                  value: s.id,
-                }))}
-              />
-            </Form.Item>
-          </Col>
+          {/*<Col span={8}>*/}
+          {/*  <Form.Item*/}
+          {/*    name="services_ids"*/}
+          {/*    label="Services"*/}
+          {/*    rules={[{ required: true }]}*/}
+          {/*  >*/}
+          {/*    <Select*/}
+          {/*      mode="multiple"*/}
+          {/*      placeholder="Tanlang"*/}
+          {/*      options={services.map((s) => ({*/}
+          {/*        label: s.name_uz,*/}
+          {/*        value: s.id,*/}
+          {/*      }))}*/}
+          {/*    />*/}
+          {/*  </Form.Item>*/}
+          {/*</Col>*/}
         </Row>
 
         <Button type="primary" htmlType="submit" loading={isPending}>

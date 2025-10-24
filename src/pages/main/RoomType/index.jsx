@@ -5,12 +5,14 @@ import TableList from "./components/TableList";
 import ModalForm from "./components/ModalForm";
 import { usePost } from "../../../hooks";
 import { useQueryClient } from "@tanstack/react-query";
+import {useNavigate} from "react-router-dom";
 
 const RoomTypePage = () => {
   const [open, setOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const { mutate, isPending } = usePost();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   // Modal send
   const handleSubmit = ({ name }) => {
@@ -25,7 +27,7 @@ const RoomTypePage = () => {
       },
       {
         onSuccess: () => {
-          message.success(isEdit ? "Room types updated!" : "Room types added!");
+          message.success(isEdit ? "Hall updated!" : "Hall added!");
           queryClient.invalidateQueries(["room-types"]);
           setOpen(false);
           setEditingItem(null);
@@ -48,39 +50,37 @@ const RoomTypePage = () => {
     >
       <Row justify="space-between" align="middle" style={{ marginBottom: 16 }}>
         <Col>
-          <h2 style={{ marginBottom: 0 }}>Room types</h2>
+          <h2 style={{ marginBottom: 0 }}>Halls</h2>
         </Col>
         <Col>
           <Button
             type="primary"
             icon={<PlusOutlined />}
-            onClick={() => {
-              setEditingItem(null);
-              setOpen(true);
-            }}
+            onClick={() => navigate("/main/room-types/form")}
           >
-            Add Room types
+            Add Hall
           </Button>
         </Col>
       </Row>
 
       <TableList
         onEdit={(record) => {
-          setEditingItem(record);
-          setOpen(true);
+          navigate(`/main/room-types/edit/${record.id}`, {
+            state: { record },
+          })
         }}
       />
 
-      <ModalForm
-        open={open}
-        onCancel={() => {
-          setOpen(false);
-          setEditingItem(null);
-        }}
-        onSubmit={handleSubmit}
-        loading={isPending}
-        editData={editingItem}
-      />
+      {/*<ModalForm*/}
+      {/*  open={open}*/}
+      {/*  onCancel={() => {*/}
+      {/*    setOpen(false);*/}
+      {/*    setEditingItem(null);*/}
+      {/*  }}*/}
+      {/*  onSubmit={handleSubmit}*/}
+      {/*  loading={isPending}*/}
+      {/*  editData={editingItem}*/}
+      {/*/>*/}
     </Card>
   );
 };

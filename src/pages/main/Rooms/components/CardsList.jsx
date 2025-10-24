@@ -1,14 +1,12 @@
-import React, { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Table } from "antd";
 import TableToolbar from "./TableToolbar";
 import getTableColumns from "./columns";
 import { usePost } from "../../../../hooks";
-import Get from "../../../../hooks/modules/getModule";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../../../services";
-import { set } from "date-fns";
 
-const CardList = ({ onEdit, onDelete, refetch }) => {
+const CardList = ({ refetch }) => {
   const navigate = useNavigate();
   const { mutate: sendRequest, isPending } = usePost();
   const [currentPage, setCurrentPage] = useState(1);
@@ -30,7 +28,6 @@ const CardList = ({ onEdit, onDelete, refetch }) => {
       }
     } catch (err) {
       console.error("Rooms fetch error:", err);
-      message.error("Room ma'lumotlarini yuklashda xatolik!");
     }
   }
 

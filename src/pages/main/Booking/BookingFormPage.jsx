@@ -270,7 +270,7 @@ const BookingFormPage = ({ onSave }) => {
               label="Total price"
               rules={[{ required: true }]}
             >
-              <InputNumber min={0} step={10000} className="w-full" />
+              <InputNumber min={0} step={10000} className="w-full" formatter={(value) => parseInt(value.replace(/[^0-9]/g, "") || 0).toLocaleString("en-US")} parser={(val) => val.replace(/[^0-9]/g, "")} />
             </Form.Item>
           </Col>
 
@@ -280,7 +280,7 @@ const BookingFormPage = ({ onSave }) => {
               label="Prepayment"
               rules={[{ required: true }]}
             >
-              <InputNumber min={0} step={10000} className="w-full" />
+              <InputNumber min={0} step={10000} className="w-full" formatter={(value) => parseInt(value.replace(/[^0-9]/g, "") || 0).toLocaleString("en-US")} parser={(val) => val.replace(/[^0-9]/g, "")} />
             </Form.Item>
           </Col>
 

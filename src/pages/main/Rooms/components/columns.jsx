@@ -36,35 +36,35 @@ const getTableColumns = (onEdit, refetch, currentPage, pageSize) => [
     render: (text) => text || "-",
     width: 220,
   },
-  {
-    title: "People",
-    key: "capacity",
-    width: 150,
-    render: (_, record) =>
-      `${record.capacity_min ?? 0} - ${record.capacity_max ?? 0} kishi`,
-  },
-  {
-    title: "Prices",
-    key: "prices",
-    width: 220,
-    render: (_, record) => (
-      <>
-        <div>
-          Soatlik: {record.hourly_price ? `${record.hourly_price} so'm` : "-"}
-        </div>
-        <div>
-          Kunlik: {record.daily_price ? `${record.daily_price} so'm` : "-"}
-        </div>
-      </>
-    ),
-  },
-  {
-    title: "Square (m²)",
-    dataIndex: "square",
-    key: "square",
-    width: 120,
-    render: (val) => (val ? `${val} m²` : "-"),
-  },
+  // {
+  //   title: "People",
+  //   key: "capacity",
+  //   width: 150,
+  //   render: (_, record) =>
+  //     `${record.capacity_min ?? 0} - ${record.capacity_max ?? 0} kishi`,
+  // },
+  // {
+  //   title: "Prices",
+  //   key: "prices",
+  //   width: 220,
+  //   render: (_, record) => (
+  //     <>
+  //       <div>
+  //         Soatlik: {record.hourly_price ? `${record.hourly_price} so'm` : "-"}
+  //       </div>
+  //       <div>
+  //         Kunlik: {record.daily_price ? `${record.daily_price} so'm` : "-"}
+  //       </div>
+  //     </>
+  //   ),
+  // },
+  // {
+  //   title: "Square (m²)",
+  //   dataIndex: "square",
+  //   key: "square",
+  //   width: 120,
+  //   render: (val) => (val ? `${val} m²` : "-"),
+  // },
   {
     title: "Room Type",
     dataIndex: "room_type",
@@ -79,37 +79,37 @@ const getTableColumns = (onEdit, refetch, currentPage, pageSize) => [
     width: 150,
     render: (Building) => Building?.name || "-",
   },
-  {
-    title: "Services",
-    dataIndex: "Services",
-    key: "Services",
-    width: 190,
-    render: (Services) => (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", height: "50px", overflow: "hidden", textOverflow: "ellipsis" }}>
-        {Services && Services.length
-          ? Services.map((s) => (
-              <Tag key={s.id} color="blue">
-                {s.name_uz || s.name}
-              </Tag>
-            ))
-          : "-"}
-      </div>
-    ),
-  },
-  {
-    title: "Virtualization",
-    dataIndex: "virtualization_link",
-    key: "virtualization_link",
-    width: 150,
-    render: (link) =>
-      link ? (
-        <a href={link} target="_blank" rel="noopener noreferrer">
-          See Link
-        </a>
-      ) : (
-        "-"
-      ),
-  },
+  // {
+  //   title: "Services",
+  //   dataIndex: "Services",
+  //   key: "Services",
+  //   width: 190,
+  //   render: (Services) => (
+  //     <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", height: "50px", overflow: "hidden", textOverflow: "ellipsis" }}>
+  //       {Services && Services.length
+  //         ? Services.map((s) => (
+  //             <Tag key={s.id} color="blue">
+  //               {s.name_uz || s.name}
+  //             </Tag>
+  //           ))
+  //         : "-"}
+  //     </div>
+  //   ),
+  // },
+  // {
+  //   title: "Virtualization",
+  //   dataIndex: "virtualization_link",
+  //   key: "virtualization_link",
+  //   width: 150,
+  //   render: (link) =>
+  //     link ? (
+  //       <a href={link} target="_blank" rel="noopener noreferrer">
+  //         See Link
+  //       </a>
+  //     ) : (
+  //       "-"
+  //     ),
+  // },
   {
     title: "Actions",
     key: "actions",
