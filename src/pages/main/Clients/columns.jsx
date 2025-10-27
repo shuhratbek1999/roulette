@@ -20,14 +20,15 @@ const useColumns = ({ refetch, currentPage, pageSize }) => [
     key: "company_name",
     width: 200,
   },
-  // {
-  //   title: "Actions",
-  //   key: "actions",
-  //   width: 100,
-  //   render: (_, record) => (
-  //     <Delete id={record.id} url="/clients/get" refetch={refetch} />
-  //   ),
-  // },
+  {
+      title: "Actions",
+      key: "actions",
+      width: 100,
+      fixed: "right",
+      render: (_, record) => (
+        <Delete id={record.id} url="/clients" refetch={refetch} />
+      ),
+    },
 ];
 
 export default useColumns;
