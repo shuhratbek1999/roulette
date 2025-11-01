@@ -12,28 +12,6 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     key: "index",
     render: (_, __, i) => i + 1,
   },
-  { title: "Client", dataIndex: "client_name", key: "client_name", width: 200 },
-  {
-    title: "Company",
-    dataIndex: "company_name",
-    key: "company_name",
-    width: 200,
-  },
-  { title: "Room", dataIndex: "room_name", key: "room_name", width: 200 },
-  {
-    title: "Start Date",
-    dataIndex: "start_datetime",
-    key: "start_datetime",
-    render: (val) => new Date(val).toLocaleString(),
-    width: 200,
-  },
-  {
-    title: "End Date",
-    dataIndex: "end_datetime",
-    key: "end_datetime",
-    render: (val) => new Date(val).toLocaleString(),
-    width: 200,
-  },
   {
     title: "Week Days",
     key: "weekDays",
@@ -59,6 +37,42 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
         ? startDay
         : `${startDay} - ${endDay}`;
     },
+  },
+  { title: "Client", dataIndex: "client_name", key: "client_name", width: 200 },
+  {
+    title: "Company",
+    dataIndex: "company_name",
+    key: "company_name",
+    width: 200,
+  },
+  { title: "Room", dataIndex: "room_name", key: "room_name", width: 200 },
+  {
+    title: "Start Date",
+    dataIndex: "start_datetime",
+    key: "start_datetime",
+    width: 200,
+    render: (val) => dayjs(val).format("MM.DD.YYYY"),
+  },
+  {
+    title: "End Date",
+    dataIndex: "end_datetime",
+    key: "end_datetime",
+    width: 200,
+    render: (val) => dayjs(val).format("MM.DD.YYYY"),
+  },
+  {
+    title: "Start Hour",
+    dataIndex: "start_datetime",
+    key: "start_hour",
+    width: 120,
+    render: (val) => dayjs(val).format("HH:mm"),
+  },
+  {
+    title: "End Hour",
+    dataIndex: "end_datetime",
+    key: "end_hour",
+    width: 120,
+    render: (val) => dayjs(val).format("HH:mm"),
   },
   {
     title: "Duration",
