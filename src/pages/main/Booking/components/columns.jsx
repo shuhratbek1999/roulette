@@ -54,13 +54,6 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     render: (val) => dayjs(val).format("MM.DD.YYYY"),
   },
   {
-    title: "End Date",
-    dataIndex: "end_datetime",
-    key: "end_datetime",
-    width: 200,
-    render: (val) => dayjs(val).format("MM.DD.YYYY"),
-  },
-  {
     title: "Start Hour",
     dataIndex: "start_datetime",
     key: "start_hour",
