@@ -98,6 +98,26 @@ const Booking = () => {
     }
   };
 
+  const handleSendTomorrow = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    await axios.post(`${API_URL}/reservations/send-to-tg-features`, {}, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      }
+    });
+
+    message.success("Ertangi eventlar Telegram guruhlarga yuborildi!");
+  } catch (error) {
+    message.error(
+      error.response?.data?.message ||
+        "Yuborishda xatolik yuz berdi!"
+    );
+  }
+};
+
+
   const openPaymentModal = (record) => {
     setCurrentBooking(record);
     form.resetFields();
@@ -170,6 +190,10 @@ const Booking = () => {
                     onClick={handleSendTelegram}
                   >
                     Send to Telegram
+                  </Button>
+
+                  <Button icon={<SendOutlined />} onClick={handleSendTomorrow}>
+                    Send to Tomorrow
                   </Button>
                 </div>
 
