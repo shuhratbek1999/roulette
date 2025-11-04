@@ -13,6 +13,13 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     render: (_, __, i) => i + 1,
   },
   {
+    title: "Start Date",
+    dataIndex: "start_datetime",
+    key: "start_datetime",
+    width: 200,
+    render: (val) => dayjs(val).format("MM.DD.YYYY"),
+  },
+  {
     title: "Week Days",
     key: "weekDays",
     width: 250,
@@ -46,13 +53,6 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     width: 200,
   },
   { title: "Room", dataIndex: "room_name", key: "room_name", width: 200 },
-  {
-    title: "Start Date",
-    dataIndex: "start_datetime",
-    key: "start_datetime",
-    width: 200,
-    render: (val) => dayjs(val).format("MM.DD.YYYY"),
-  },
   {
     title: "Start Hour",
     dataIndex: "start_datetime",
