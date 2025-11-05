@@ -31,7 +31,7 @@ export default function StatsCards({ bookings, companies, revenue, debts }) {
       icon: <DollarOutlined />,
     },
     {
-      title: "Qarzdorlar",
+      title: "Qarzdor kompaniyalar",
       value: debts,
       color: "#ff4d4f",
       icon: <BankOutlined />,
