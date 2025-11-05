@@ -74,13 +74,12 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     width: 150,
     render: (val) => {
       if (!val) return "0 hours";
-      const hours = Math.floor(val / (1000 * 60 * 60));
-      const days = Math.floor(hours / 24);
-      const remainingHours = hours % 24;
+      const days = Math.floor(val / 24);
+      const remainingHours = val % 24;
 
       return days > 0
         ? `${days} day - ${remainingHours} hours`
-        : `${hours} hours`;
+        : `${val} hours`;
     },
   },
   {

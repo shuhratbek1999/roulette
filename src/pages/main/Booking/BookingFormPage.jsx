@@ -101,11 +101,12 @@ const BookingFormPage = ({ onSave }) => {
     try {
       const values = await form.validateFields();
       const durationH = computeDurationHours(values.timeStart, values.timeEnd);
+      console.log(durationH);
 
       const formData = {
         start_datetime: values.timeStart.valueOf(),
         end_datetime: values.timeEnd.valueOf(),
-        duration: durationH * 3600000,
+        duration: durationH,
         participants_count: values.participants,
         price: values.total,
         pre_payment: values.prepay,
