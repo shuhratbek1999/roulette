@@ -68,7 +68,8 @@ const HallForm = ({ onSave }) => {
         virtualization_link: editingRoom.virtualization_link,
         room_type_id: editingRoom.room_type_id,
         building_id: editingRoom.building_id,
-        services_ids: editingRoom.ServicesOnRoomTypes?.map((s) => s.service.id) || [],
+        services_ids:
+          editingRoom.ServicesOnRoomTypes?.map((s) => s.service.id) || [],
         ceo_title_uz: editingRoom.ceo_title_uz,
         ceo_title_ru: editingRoom.ceo_title_ru,
         ceo_title_en: editingRoom.ceo_title_en,
@@ -126,7 +127,9 @@ const HallForm = ({ onSave }) => {
       const cleanDesc = stripHtml(desc);
       if (!cleanDesc || cleanDesc.trim() === "") {
         setActiveTab(lang);
-        message.warning(`Iltimos, description (${lang.toUpperCase()}) ni to'ldiring!`);
+        message.warning(
+          `Iltimos, description (${lang.toUpperCase()}) ni to'ldiring!`
+        );
         return;
       }
     }
@@ -173,7 +176,10 @@ const HallForm = ({ onSave }) => {
     langs.forEach((lang) => {
       // formData.append(`description_${lang}`, values[`description_${lang}`] || "");
       formData.append(`ceo_title_${lang}`, values[`ceo_title_${lang}`] || "");
-      formData.append(`ceo_description_${lang}`, values[`ceo_description_${lang}`] || "");
+      formData.append(
+        `ceo_description_${lang}`,
+        values[`ceo_description_${lang}`] || ""
+      );
     });
 
     if (Array.isArray(values.services_ids) && values.services_ids.length > 0) {
@@ -237,7 +243,6 @@ const HallForm = ({ onSave }) => {
             </div>
           </Upload>
         </Form.Item>
-
         {/* Gallery */}
         <Form.Item
           name="gallery"
@@ -253,7 +258,6 @@ const HallForm = ({ onSave }) => {
             </div>
           </Upload>
         </Form.Item>
-
         {/* Basic Info */}
         <Row gutter={16}>
           <Col span={8}>
@@ -280,7 +284,6 @@ const HallForm = ({ onSave }) => {
             </Form.Item>
           </Col>
         </Row>
-
         <Row gutter={16}>
           <Col span={8}>
             <Form.Item
@@ -310,12 +313,10 @@ const HallForm = ({ onSave }) => {
             </Form.Item>
           </Col>
         </Row>
-
         <Form.Item name="virtualization_link" label="Virtualization Link">
           <Input placeholder="https://aaa.com/afsdfsad" />
         </Form.Item>
-
-         Ceo Tabs
+        Ceo Tabs
         <Tabs activeKey={activeTab} onChange={setActiveTab}>
           {["uz", "ru", "en"].map((lang) => (
             <TabPane tab={lang.toUpperCase()} key={lang}>
@@ -334,8 +335,6 @@ const HallForm = ({ onSave }) => {
             </TabPane>
           ))}
         </Tabs>
-
-        Selects
         <Row gutter={16}>
           {/*<Col span={8}>*/}
           {/*  <Form.Item*/}
@@ -370,6 +369,13 @@ const HallForm = ({ onSave }) => {
               <Select
                 mode="multiple"
                 placeholder="Tanlang"
+                showSearch
+                optionFilterProp="label"
+                filterOption={(input, option) =>
+                  (option?.label ?? "")
+                    .toLowerCase()
+                    .includes(input.toLowerCase())
+                }
                 options={services.map((s) => ({
                   label: s.name_uz,
                   value: s.id,
@@ -378,11 +384,13 @@ const HallForm = ({ onSave }) => {
             </Form.Item>
           </Col>
         </Row>
-
         <Button type="primary" htmlType="submit" loading={isPending}>
           {isEdit ? "Update" : "Add"}
         </Button>
-        <Button style={{ marginLeft: 8 }} onClick={() => navigate("/main/room-types")}>
+        <Button
+          style={{ marginLeft: 8 }}
+          onClick={() => navigate("/main/room-types")}
+        >
           Cancel
         </Button>
       </Form>

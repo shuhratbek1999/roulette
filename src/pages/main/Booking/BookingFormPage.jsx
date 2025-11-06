@@ -303,6 +303,10 @@ const BookingFormPage = ({ onSave }) => {
                 placeholder="Select room"
                 options={rooms.map((r) => ({ label: r.name, value: r.id }))}
                 showSearch
+                optionFilterProp="label"
+                filterOption={(input, option) => 
+                  (option?.label ?? "").toLowerCase().includes(input.toLowerCase())
+                }
               />
             </Form.Item>
           </Col>
