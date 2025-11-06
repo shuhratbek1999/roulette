@@ -45,12 +45,44 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
         : `${startDay} - ${endDay}`;
     },
   },
-  { title: "Client", dataIndex: "client_name", key: "client_name", width: 200 },
+  { 
+    title: "Client", 
+    dataIndex: 
+    "client_name", 
+    key: "client_name", 
+    width: 200,
+    render: (text) => (
+      <div
+        style={{
+          maxWidth: 250,
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+        title={text?.replace(/<[^>]+>/g, "")}
+      >
+        {text?.replace(/<[^>]+>/g, "")}
+      </div>
+    ),
+  },
   {
     title: "Company",
     dataIndex: "company_name",
     key: "company_name",
     width: 200,
+    render: (text) => (
+      <div
+        style={{
+          maxWidth: 250,
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+        title={text?.replace(/<[^>]+>/g, "")}
+      >
+        {text?.replace(/<[^>]+>/g, "")}
+      </div>
+    ),
   },
   { title: "Room", dataIndex: "room_name", key: "room_name", width: 200 },
   {

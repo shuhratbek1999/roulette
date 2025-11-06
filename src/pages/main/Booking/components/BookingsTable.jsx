@@ -55,6 +55,7 @@ const BookingsTable = ({
       if (!data?.result) return setReservations([]);
 
       const reservationsData = data.result;
+      reservationsData.sort((a, b) => a.start_datetime - b.start_datetime);
       const uniqueRoomIds = [
         ...new Set(reservationsData.map((r) => r.room_id)),
       ];
