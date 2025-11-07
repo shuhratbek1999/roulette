@@ -17,7 +17,8 @@ export const getBookingColumns = (onEdit, refetch, onPayment) => [
     dataIndex: "start_datetime",
     key: "start_datetime",
     width: 200,
-    render: (val) => dayjs(val).format("MM.DD.YYYY"),
+    sorter: (a, b) => new Date(a.start_datetime) - new Date(b.start_datetime),
+    render: (val) => dayjs(val).format("DD.MM.YYYY"),
   },
   {
     title: "Week Days",
