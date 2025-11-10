@@ -33,6 +33,7 @@ const BookingFormPage = ({ onSave }) => {
   const [clients, setClients] = useState([]);
   const [selectedClientId, setSelectedClientId] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -99,6 +100,8 @@ const BookingFormPage = ({ onSave }) => {
 
   const handleSubmit = async () => {
     try {
+      setSubmitting(true); 
+
       const values = await form.validateFields();
       const durationH = computeDurationHours(values.timeStart, values.timeEnd);
       console.log(durationH);
@@ -137,15 +140,17 @@ const BookingFormPage = ({ onSave }) => {
             navigate("/main/booking");
           },
           onError: (err) => {
-            console.error(err);
             message.error(
               err.response?.data?.message || "Yuborishda xatolik yuz berdi!"
             );
           },
+          onSettled: () => {
+            setSubmitting(false); 
+          }
         }
       );
     } catch (err) {
-      console.log("Validation error:", err);
+      setSubmitting(false);
     }
   };
 
@@ -228,10 +233,10 @@ const BookingFormPage = ({ onSave }) => {
                 className="w-full"
                 format="YYYY-MM-DD HH:mm"
                 showTime={{ format: "HH:mm" }}
-                disabledDate={(current) => {
-                  // O'tgan kunlar disabled
-                  return current && current < dayjs().startOf("day");
-                }}
+                // disabledDate={(current) => {
+                //   // O'tgan kunlar disabled
+                //   return current && current < dayjs().startOf("day");
+                // }}
                 onChange={() => {
                   // timeEnd ni tozalash (agar timeStart o'zgarsa)
                   form.setFieldsValue({ timeEnd: null });
@@ -250,14 +255,14 @@ const BookingFormPage = ({ onSave }) => {
                 className="w-full"
                 format="YYYY-MM-DD HH:mm"
                 showTime={{ format: "HH:mm" }}
-                disabledDate={(current) => {
-                  const startDate = form.getFieldValue("timeStart");
-                  if (!startDate) {
-                    // Agar timeStart tanlanmagan bo'lsa, o'tgan kunlar disabled
-                    return current && current < dayjs().startOf("day");
-                  }
-                  return current && current < dayjs(startDate).startOf("day");
-                }}
+                // disabledDate={(current) => {
+                //   const startDate = form.getFieldValue("timeStart");
+                //   if (!startDate) {
+                //     // Agar timeStart tanlanmagan bo'lsa, o'tgan kunlar disabled
+                //     return current && current < dayjs().startOf("day");
+                //   }
+                //   return current && current < dayjs(startDate).startOf("day");
+                // }}
                 disabledTime={(current) => {
                   const startDate = form.getFieldValue("timeStart");
                   if (!startDate || !current) return {};
@@ -401,6 +406,8 @@ const BookingFormPage = ({ onSave }) => {
           size="large"
           icon={<SaveOutlined />}
           onClick={handleSubmit}
+          disabled={submitting}
+          loading={submitting}
         >
           {id ? "Save changes" : "Add Booking"}
         </Button>
