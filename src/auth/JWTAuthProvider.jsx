@@ -55,7 +55,7 @@ const JWTAuthProvider = ({ children }) => {
         setUserData({
           user: null,
           isLoading: false,
-          isAuthenticated: false,
+          isAuthenticated: true,
         });
         return;
       }

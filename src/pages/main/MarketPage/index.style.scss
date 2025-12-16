@@ -1,0 +1,86 @@
+.market{
+  .content_card{
+    display: flex;
+    flex-direction: column;
+    h1{
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #F9F6FB;
+      margin-bottom: 24px;
+    }
+    h5{
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #F9F6FB;
+      margin-bottom: 8px;
+    }
+    .category_list{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      button{
+        padding: 6px 12px;
+        font-size: 16px;
+        line-height: 24px;
+        text-align: center;
+        color: #F9F6FB;
+        border: 1.5px solid #9C66FF;
+        border-radius: 100px;
+        &:hover{
+          background: #9C66FF;
+        }
+      }
+    }
+    .cards{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      .card{
+        background: #2C2B30;
+        padding: 16px;
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        .top{
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          .avatar{
+            width: 56px;
+            height: 56px;
+            border-radius: 100%;
+          }
+          .seller{
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            color: #F0F2F5;
+          }
+        }
+        .card_category{
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+          span{
+            padding: 2px 8px;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 24px;
+            text-align: center;
+            color: #F9F6FB;
+            background: #9C66FF;
+            border-radius: 100px;
+          }
+        }
+      }
+    }
+  }
+}

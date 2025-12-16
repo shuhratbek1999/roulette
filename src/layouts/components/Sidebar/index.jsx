@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Layout, Menu } from "antd";
 import { NavLink } from "react-router-dom";
-import UserInfo from "../UserInfo";
 import menuItems from "../../../pages/menuItems";
 import "./index.style.scss";
 const { Sider } = Layout;
@@ -26,7 +25,6 @@ const Sidebar = () => {
             )
         )}
       </div>
-      <UserInfo />
     </Sider>
   );
 };

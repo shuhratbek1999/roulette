@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Button, Layout, Menu, theme } from "antd";
 import { Link, useLocation } from "react-router-dom";
-import Sidebar from "../Sidebar";
 import "./index.style.scss";
+import Sidebar from "../Sidebar";
 import Navbar from "../Navbar";
 
 const { Header, Sider, Content } = Layout;
@@ -12,17 +12,13 @@ const MainLayout = ({ children }) => {
   const { pathname } = useLocation();
 
   return (
-    <Layout style={{ height: "100vh" }}>
-      <Sidebar collapsed={collapsed} />
-      <Layout>
-        {pathname.startsWith("/main/crm") || (
-          <Navbar collapsed={collapsed} setCollapsed={setCollapsed} />
-        )}{" "}
-        <Content
-          style={{
-            overflow: "auto",
-          }}
-        >
+    <Layout style={{ height: "100vh", maxWidth: "1312px", margin: "0 auto", paddingTop: 28, paddingBottom: 28 }}>
+      {pathname.startsWith("/main/crm") || (
+        <Navbar collapsed={collapsed} setCollapsed={setCollapsed} />
+      )}{" "}
+      <Layout className="main_wrap" style={{ paddingTop: 20 }}>
+        <Sidebar collapsed={collapsed} />
+        <Content>
           <div
             style={{
               minWidth: 280,

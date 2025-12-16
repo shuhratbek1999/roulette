@@ -1,0 +1,40 @@
+.news_cards{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.news_card{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .card_title{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    h2{
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 28px;
+      color: #F0F2F5;
+    }
+    span{
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #F9F6FBA3;
+    }
+  }
+  .news_banner{
+    width: 100%;
+    border-radius: 16px;
+  }
+  .news_text{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #F0F2F5;
+  }
+}

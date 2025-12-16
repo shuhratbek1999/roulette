@@ -4,7 +4,6 @@ import useRouteGenerator from "../shared/utils/routeGenerator";
 import { Navigate, useLocation } from "react-router-dom";
 import Loading from "./components/Loading";
 import authRoutes from "../pages/auth";
-// import menuItems from "../pages/main";
 import errorRoutes from "../pages/error";
 import AuthLayout from "./components/AuthLayout/index";
 import MainLayout from "./components/MainLayout/index";

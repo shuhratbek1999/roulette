@@ -21,7 +21,7 @@ export default function Login() {
             ENV === "development"
               ? {
                   rememberMe: true,
-                  login: "John51", // 🔑 yangi API uchun login
+                  login: "John51", 
                   password: "John512312",
                 }
               : {
