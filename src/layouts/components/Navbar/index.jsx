@@ -33,6 +33,7 @@ export default function Navbar({ collapsed, setCollapsed }) {
           </button>
           <button className="head_tab" id="notificationBtn">
             <img src={notificationIcon} alt="notification icon" />
+            <span>8</span>
           </button>
           <Link to="/main/profile" className="head_btn" id="profileTab">
             <img src={headAvatar} alt="Avatar" className="avatar" />

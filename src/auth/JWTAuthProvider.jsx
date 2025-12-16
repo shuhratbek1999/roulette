@@ -46,7 +46,6 @@ const JWTAuthProvider = ({ children }) => {
     }
   };
 
-  // sahifa ochilganda foydalanuvchini olish
   useEffect(() => {
     const getAuthUser = async () => {
       let token = localStorage.getItem("token");
@@ -55,12 +54,11 @@ const JWTAuthProvider = ({ children }) => {
         setUserData({
           user: null,
           isLoading: false,
-          isAuthenticated: true,
+          isAuthenticated: true, // agar login ishlashini hohlasang false qil -------------
         });
         return;
       }
 
-      // -------------
       setAuthToken(token);
 
       // Get user -----

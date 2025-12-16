@@ -50,12 +50,27 @@
       }
     }
     .head_tab{
+      position: relative;
       padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #2C2B30A3;
       border-radius: 14px;
+      span{
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 16px;
+        height: 16px;
+        background: #F25134;
+        border-radius: 100%;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        text-align: center;
+        color: #FDFDFD;
+      }
       &:hover{
         background: #FFFFFF29;
       }
