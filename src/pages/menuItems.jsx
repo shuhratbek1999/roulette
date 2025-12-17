@@ -11,6 +11,7 @@ import SwapPage from "./main/SwapPage";
 import EarningsPage from "./main/EarningsPage";
 import MarketDetailPage from "./main/MarketDetailPage";
 import DesignersDetailPage from "./main/DesignersDetailPage";
+import ShopDetailPage from "./main/ShopDetailPage";
 
 const RoleTypes = {
   superadmin: "superadmin",
@@ -76,6 +77,13 @@ const menuItems = [
     // ],
     element: <ShopPage />,
     inSidebar: true,
+  },
+  {
+    key: "shopId",
+    path: `/main/shop/:id`,
+    messageId: "Магазины",
+    element: <ShopDetailPage />,
+    inSidebar: false,
   },
   {
     key: "chat",
