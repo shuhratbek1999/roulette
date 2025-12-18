@@ -20,10 +20,10 @@ export default function Navbar({ collapsed, setCollapsed }) {
         </a>
 
         <div className="head_info">
-          <button className="head_btn" id="walletBtn">
+          <Link to={'/main/finance'} className="head_btn" id="walletBtn">
             <img src={walletIcon} alt="Wallet icon" />
             10 841 ₽
-          </button>
+          </Link>
           <button className="head_btn" id="locationBtn">
             <img src={locationIcon} alt="Location icon" />
             Тверь

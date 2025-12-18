@@ -14,6 +14,7 @@ import DesignersDetailPage from "./main/DesignersDetailPage";
 import ShopDetailPage from "./main/ShopDetailPage";
 import EaningDetailPage from "./main/EarningDetailPage";
 import SwapDetailPage from "./main/SwapDetailPage";
+import FinancePage from "./main/FinancePage";
 
 const RoleTypes = {
   superadmin: "superadmin",
@@ -438,6 +439,13 @@ const menuItems = [
     //   RoleTypes.service_manager,
     // ],
     element: <ProfilePage />,
+    inSidebar: false,
+  },
+  {
+    key: "finance",
+    path: `/main/finance`,
+    messageId: "Мои финансы",
+    element: <FinancePage />,
     inSidebar: false,
   },
 ];

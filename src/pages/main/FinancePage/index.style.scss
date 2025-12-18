@@ -1,0 +1,57 @@
+.finance{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  .content_card{
+    h1{
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #F9F6FB;
+      margin-bottom: 24px;
+    }
+    .finance_wrap{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      .total{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      b{
+        font-weight: 600;
+        font-size: 32px;
+        line-height: 42px;
+        color: #F9F6FB;
+      }
+      span{
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 24px;
+        color: #F9F6FBA3;
+      }
+
+      .tabs{
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        button{
+          padding: 14px;
+          font-weight: 500;
+          font-size: 16px;
+          line-height: 24px;
+          text-align: center;
+          color: #F9F6FB;
+          min-width: 224px;
+          border-radius: 16px;
+          background: #9C66FF;
+          &#withdraw{
+            background: transparent;
+            border: 1.5px solid #9C66FF;
+          } 
+        }
+      }
+    }
+  }
+}
