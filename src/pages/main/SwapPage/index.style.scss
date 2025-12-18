@@ -1,114 +1,86 @@
 .swap{
-  h1{
-    font-weight: 700;
-    font-size: 24px;
-    line-height: 32px;
-    color: #F9F6FB;
-    margin-bottom: 24px;
-  }
-  .cards{
+  .content_card{
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    .card{
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-radius: 24px;
-      background: #2C2B30;
-      &.one{
-        background: linear-gradient(109.93deg, rgba(232, 173, 11, 0.32) -19.11%, rgba(232, 173, 11, 0) 63.49%), linear-gradient(0deg, #2C2B30, #2C2B30);
-        .avatar{
-          img{
-            border: 1px solid #D59F09;
-          }
-          span{
-            background: linear-gradient(133.78deg, #E8AD0B 2.04%, #795900 100%);
-          }
-        }
-      }
-      &.two{
-        background: linear-gradient(109.93deg, rgba(112, 111, 107, 0.4) -19.11%, rgba(112, 111, 107, 0) 63.49%), linear-gradient(0deg, #2C2B30, #2C2B30);
-        .avatar{
-          img{
-            border: 1px solid #71706C;
-          }
-          span{
-            background: linear-gradient(133.78deg, #7C7A76 2.04%, #3A3A3A 100%);
-          }
-        }
-      }
-      &.three{
-        background: linear-gradient(109.93deg, rgba(150, 77, 31, 0.32) -19.11%, rgba(150, 77, 31, 0) 63.49%), linear-gradient(0deg, #2C2B30, #2C2B30);
-        .avatar{
-          img{
-            border: 1px solid #984E20;
-          }
-          span{
-            background: linear-gradient(135deg, #A15322 0%, #6D3816 100%), linear-gradient(133.78deg, #E8AD0B 2.04%, #795900 100%);
-          }
-        }
-      }
-      .info{
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .avatar{
-        position: relative;
-        width: 58px;
-        height: 58px;
-        img{
-          border-radius: 100%;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-        span{
-          position: absolute;
-          bottom: 0;
-          right: 0;
-          color: #F9F6FB;
-          width: 24px;
-          height: 24px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: #1C1C1E;
-          border-radius: 100%;
-        }
-      }
-      .name{
+    h1{
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #F9F6FB;
+      margin-bottom: 24px;
+    }
+    h5{
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #F9F6FB;
+      margin-bottom: 8px;
+    }
+    .cards{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      .card{
+        background: #2C2B30;
+        padding: 16px;
+        border-radius: 24px;
         display: flex;
         flex-direction: column;
-        gap: 2px;
-        h4{
-          font-weight: 600;
-          font-size: 16px;
-          line-height: 24px;
-          color: #F0F2F5;
-        }
-        span{
-          font-weight: 400;
-          font-size: 14px;
-          line-height: 20px;
-          color: #F9F6FBA3;
-        }
-      }
-      .boxs{
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        .box{
+        gap: 12px;
+        .top{
           display: flex;
           align-items: center;
-          gap: 4px;
-          font-weight: 400;
-          font-size: 16px;
-          line-height: 24px;
-          color: #F9F6FB;
+          gap: 12px;
+          .avatar{
+            width: 56px;
+            height: 56px;
+            border-radius: 100%;
+          }
+          .seller_wrap{
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            .depozit{
+              display: flex;
+              align-items: center;
+              gap: 4px;
+              p,
+              span{
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 20px;
+                color: #F9F6FB;
+              }
+              p{
+                color: #F9F6FBA3;
+              }
+            }
+          }
+          .seller{
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            color: #F0F2F5;
+          }
+        }
+        .card_category{
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+          span{
+            padding: 2px 8px;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 24px;
+            text-align: center;
+            color: #F9F6FB;
+            background: #9C66FF;
+            border-radius: 100px;
+          }
         }
       }
     }

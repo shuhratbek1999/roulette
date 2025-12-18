@@ -1,0 +1,126 @@
+.swap_detail {
+  .top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #F9F6FBA3;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #FAFAFA;
+    }
+  }
+
+  .card_info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 24px;
+    background: #2C2B30;
+    margin-bottom: 16px;
+    max-width: 456px;
+
+    .info_top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      h4 {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 24px;
+        color: #F0F2F5;
+      }
+    }
+
+    .name_wrap{
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      .depozit{
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        p,
+        span{
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          color: #F9F6FB;
+        }
+        p{
+          color: #F9F6FBA3;
+        }
+      }
+    }
+  }
+  .detail_tabs{
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    a{
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: #2C2B30;
+      border-radius: 16px;
+      &:hover{
+        background: #9C66FF;
+        .icon{
+          background: #FFFFFF29;
+          svg path{
+            fill: #F9F6FB;
+          }
+        }
+      }
+      h4{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 24px;
+        color: #F9F6FB;
+      }
+      .icon{
+        width: 40px;
+        height: 40px;
+        border-radius: 100%;
+        background: #9C66FF29;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+  .description{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    p{
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #F9F6FB;
+    }
+  }
+}
