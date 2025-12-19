@@ -1,6 +1,7 @@
 import React from "react";
 import "./index.style.scss";
 import { Card } from "antd";
+import Transaction from "./Transaction";
 
 const FinancePage = () => {
   return (
@@ -18,6 +19,7 @@ const FinancePage = () => {
           </div>
         </div>
       </Card>
+      <Transaction /> 
     </section>
   );
 };
