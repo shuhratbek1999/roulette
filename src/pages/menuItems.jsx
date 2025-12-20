@@ -15,6 +15,7 @@ import ShopDetailPage from "./main/ShopDetailPage";
 import EaningDetailPage from "./main/EarningDetailPage";
 import SwapDetailPage from "./main/SwapDetailPage";
 import FinancePage from "./main/FinancePage";
+import ProfileEdit from "./main/ProfilePage/EditForm";
 
 const RoleTypes = {
   superadmin: "superadmin",
@@ -439,6 +440,18 @@ const menuItems = [
     //   RoleTypes.service_manager,
     // ],
     element: <ProfilePage />,
+    inSidebar: false,
+  },
+  {
+    key: "profile edit",
+    path: "/main/profile/edit",
+    messageId: "Пользователи",
+    // hasPermission: [
+    //   RoleTypes.superadmin,
+    //   RoleTypes.sales_manager,
+    //   RoleTypes.service_manager,
+    // ],
+    element: <ProfileEdit />,
     inSidebar: false,
   },
   {
