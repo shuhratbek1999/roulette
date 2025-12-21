@@ -1,10 +1,15 @@
 import React from "react";
 import "./index.style.scss";
+import { Card } from "antd";
+import RouletsCards from "../../../components/RouletteCards";
 const RouletsPage = () => {
   return (
-    <div className="content_wrap">
-      <h1 style={{ color: "white" }}>Roulets Page</h1>
-    </div>
+    <section className="roulettes">
+      <Card className="content_card">
+        <h1>Рулетки</h1>
+        <RouletsCards />
+      </Card>
+    </section>
   );
 };
 

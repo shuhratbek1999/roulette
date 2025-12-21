@@ -9,8 +9,25 @@ import referalImg from "@/assets/referal-img.png";
 import locationIcon from "@/assets/location-icon.svg";
 import copyIcon from "@/assets/copy-icon.svg";
 import clockIcon from "@/assets/clock.svg";
+import successIcon from "@/assets/success-icon.svg";
+import CopyModal from "../../../components/CopyModal";
 
 const ProfilePage = () => {
+  const [showCopyModal, setShowCopyModal] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.referralLink);
+      setShowCopyModal(true);
+
+      setTimeout(() => {
+        setShowCopyModal(false);
+      }, 2000);
+    } catch (err) {
+      console.error("Copy error:", err);
+    }
+  };
+
   const [profile] = useState({
     name: "CRZ MNK",
     username: "@crazymonkey",
@@ -56,8 +73,9 @@ const ProfilePage = () => {
           <div className="info">
             <h1>Реферальная система</h1>
             <p>
-              Отправляйте реферальную ссылку друзьям и получайте 50 ₽ в BTC за каждого
-              друга, который зарегестрируется и примет участие в любой бесплатной рулетке.
+              Отправляйте реферальную ссылку друзьям и получайте 50 ₽ в BTC за
+              каждого друга, который зарегестрируется и примет участие в любой
+              бесплатной рулетке.
             </p>
           </div>
           <img src={referalImg} alt="Referral illustration" />
@@ -68,7 +86,7 @@ const ProfilePage = () => {
             <p>Ваша реферальная ссылка</p>
             <div className="link_wrap">
               <span>{profile.referralLink}</span>
-              <button className="copy_btn">
+              <button className="copy_btn" onClick={handleCopy}>
                 <img src={copyIcon} alt="Copy icon" />
               </button>
             </div>
@@ -96,7 +114,11 @@ const ProfilePage = () => {
               <React.Fragment key={index}>
                 <div className="item">
                   <div className="info">
-                    <img src={usersAvatar} alt={`Avatar of ${user.name}`} className="avatar" />
+                    <img
+                      src={usersAvatar}
+                      alt={`Avatar of ${user.name}`}
+                      className="avatar"
+                    />
                     <div className="name">
                       <b>{user.name}</b>
                       <span>{user.username}</span>
@@ -108,12 +130,18 @@ const ProfilePage = () => {
                     <img src={clockIcon} alt="Clock icon" />
                   )}
                 </div>
-                {index < invitedUsers.length - 1 && <div className="line"></div>}
+                {index < invitedUsers.length - 1 && (
+                  <div className="line"></div>
+                )}
               </React.Fragment>
             ))}
           </div>
         </div>
       </Card>
+
+      {showCopyModal && (
+        <CopyModal />
+      )}
     </section>
   );
 };

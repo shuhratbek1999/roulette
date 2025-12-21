@@ -1,0 +1,82 @@
+.page_modal {
+  position: fixed;
+  inset: 0;
+  background: #01010129;
+  backdrop-filter: blur(40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+
+  &__content {
+    background: #1C1C1E;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 24px;
+    padding: 24px 16px;
+    animation: scaleIn 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 26px;
+      text-align: center;
+      color: #FDFDFD;
+    }
+
+    .close_btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #F9F6FB;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .btn {
+      padding: 14px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      border: none;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: center;
+      color: #F9F6FB;
+    }
+
+    .cancel {
+      border: 1.5px solid #9C66FF;
+      background: transparent;
+    }
+
+    .submit {
+      background: #9C66FF;
+    }
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

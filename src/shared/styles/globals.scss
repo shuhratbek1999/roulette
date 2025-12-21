@@ -15,7 +15,10 @@ a {
 }
 
 body {
+  font-family: "Manrope", sans-serif;
   font-style: normal;
+  font-weight: 400px;
+  padding: 0px 16px;
 }
 
 .montaga {
@@ -147,4 +150,7 @@ button{
   border-radius: 24px;
   background: #1C1C1E;
   border: none;
+}
+ul li{
+  list-style: none;
 }

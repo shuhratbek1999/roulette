@@ -16,6 +16,8 @@ import EaningDetailPage from "./main/EarningDetailPage";
 import SwapDetailPage from "./main/SwapDetailPage";
 import FinancePage from "./main/FinancePage";
 import ProfileEdit from "./main/ProfilePage/EditForm";
+import RoultsDetailPage from "./main/RouletsDetailPage";
+import RouletsCreatePage from "./main/RouletsPage/RouletsCreate";
 
 const RoleTypes = {
   superadmin: "superadmin",
@@ -211,6 +213,30 @@ const menuItems = [
     // ],
     element: <RouletsPage />,
     inSidebar: true,
+  },
+  {
+    key: "roulets",
+    path: `/main/roulets/:id`,
+    messageId: "Рулетки",
+    // hasPermission: [
+    //   RoleTypes.superadmin,
+    //   RoleTypes.sales_manager,
+    //   RoleTypes.service_manager,
+    // ],
+    element: <RoultsDetailPage />,
+    inSidebar: false,
+  },
+  {
+    key: "roulets",
+    path: "/main/roulets/create",
+    messageId: "Рулетки",
+    // hasPermission: [
+    //   RoleTypes.superadmin,
+    //   RoleTypes.sales_manager,
+    //   RoleTypes.service_manager,
+    // ],
+    element: <RouletsCreatePage />,
+    inSidebar: false,
   },
   {
     key: "swap",
