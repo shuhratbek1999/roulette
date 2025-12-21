@@ -392,10 +392,8 @@
             }
 
             .file_message {
-              padding: 12px 16px;
               display: flex;
-              align-items: center;
-              gap: 12px;
+              flex-direction: column;
               min-width: 250px;
 
               .file_icon {
@@ -423,9 +421,17 @@
               }
 
               .message_time {
-                font-size: 11px;
-                color: #7a7a7a;
-                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                justify-content: end;
+                margin-top: 1px;
+                span{
+                  font-size: 12px;
+                  line-height: 16px;
+                  text-align: right;
+                  color: #F9F6FBA3;
+                }
               }
             }
 

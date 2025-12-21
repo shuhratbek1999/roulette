@@ -382,7 +382,6 @@ const ChatPage = () => {
                           </div>
                         ) : msg.type === "file" ? (
                           <div className="file_message">
-                            <div className="file_icon">📎</div>
                             <div className="file_info">
                               <p className="file_name">{msg.fileName}</p>
                               <span className="file_size">{msg.fileSize}</span>
