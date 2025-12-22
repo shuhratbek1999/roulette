@@ -12,62 +12,6 @@
     { key: "canceled", label: "Отменены" },
   ];
 
-  // /* CARDS DATA */
-  // const CARDS = [
-  //   {
-  //     id: 1,
-  //     status: "active",
-  //     shop: "Магазин “Прометей”",
-  //     title: "Розыгрыш для постоянных покупателей",
-  //     stateText: "Регистрация",
-  //     stateColor: "green",
-  //     date: "01.11.25 в 18:00",
-  //     price: "Бесплатно",
-  //     limit: "500 человек",
-  //     prizes: Array(10).fill("Купон в нашем боте на 5 000 ₽"),
-  //     members: 124,
-  //   },
-  //   {
-  //     id: 2,
-  //     status: "active",
-  //     shop: "Магазин “Прометей”",
-  //     title: "Розыгрыш для постоянных покупателей",
-  //     stateText: "Регистрация",
-  //     stateColor: "green",
-  //     date: "12.12.25 в 22:00",
-  //     price: "Бесплатно",
-  //     limit: "100 человек",
-  //     prizes: Array(10).fill("Купон в нашем боте на 5 000 ₽"),
-  //     members: 100,
-  //   },
-  //   {
-  //     id: 3,
-  //     status: "finished",
-  //     shop: "Магазин “Прометей”",
-  //     title: "Розыгрыш для клиентов",
-  //     stateText: "Завершён",
-  //     stateColor: "orange",
-  //     date: "01.10.25 в 18:00",
-  //     price: "Бесплатно",
-  //     limit: "500 человек",
-  //     prizes: Array(5).fill("Купон на 3 000 ₽"),
-  //     members: 89,
-  //   },
-  //   {
-  //     id: 4,
-  //     status: "canceled",
-  //     shop: "Магазин “Прометей”",
-  //     title: "Отменённый розыгрыш",
-  //     stateText: "Отменён",
-  //     stateColor: "red",
-  //     date: "—",
-  //     price: "Бесплатно",
-  //     limit: "500 человек",
-  //     prizes: Array(3).fill("Купон на 1 000 ₽"),
-  //     members: 0,
-  //   },
-  // ];
-
   const RouletsCards = () => {
     const [activeTab, setActiveTab] = useState("active");
     const [openPrizes, setOpenPrizes] = useState({});
