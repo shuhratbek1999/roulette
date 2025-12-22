@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { Card } from "antd";
 import swapData from "../../../data/swapData";
 import "./index.style.scss";
-import caretDown from "../../../assets/caret-down.svg";
+import caretLeft from "../../../assets/caret-left.svg";
 import caretRight from "../../../assets/caret-right.svg";
 import verifiedIcon from "../../../assets/verified.svg";
 import moneyBag from "../../../assets/money-bag.svg";
@@ -25,7 +25,7 @@ const SwapDetailPage = () => {
           {/* TOP SECTION */}
           <div className="top">
             <button onClick={() => navigate(-1)}>
-              <img src={caretDown} alt="caret Down" />
+              <img src={caretLeft} alt="caret Down" />
               Назад
             </button>
             <h1>{item.name}</h1>

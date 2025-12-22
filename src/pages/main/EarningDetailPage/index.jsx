@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Card } from "antd";
 import "./index.style.scss";
-import caretDown from "../../../assets/caret-down.svg";
 import caretRight from "../../../assets/caret-right.svg";
+import caretLeft from "../../../assets/caret-left.svg";
 import earningData from "../../../data/earningData";
 import EarningModal from "./EarningModal";
 
@@ -23,7 +23,7 @@ const EarningDetailPage = () => {
           <Card className="content_card">
             <div className="top">
               <button onClick={() => navigate(-1)}>
-                <img src={caretDown} alt="caret Down" />
+                <img src={caretLeft} alt="caret Down" />
                 Назад
               </button>
               <h1>{item.title}</h1>

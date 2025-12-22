@@ -7,8 +7,8 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "./index.style.scss";
-import caretDown from "../../../assets/caret-down.svg";
 import caretRight from "../../../assets/caret-right.svg";
+import caretLeft from "../../../assets/caret-left.svg";
 import verifiedIcon from "../../../assets/verified.svg";
 import designersData from "../../../data/designersData";
 
@@ -28,7 +28,7 @@ const DesignersDetailPage = () => {
         <Card className="content_card">
           <div className="top">
             <button onClick={() => navigate(-1)}>
-              <img src={caretDown} alt="caret Down" />
+              <img src={caretLeft} alt="caret Down" />
               Назад
             </button>
             <h1>{item.name}</h1>

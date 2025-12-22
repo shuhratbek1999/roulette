@@ -2,8 +2,8 @@ import React from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { Card } from "antd";
 import "./index.style.scss";
-import caretDown from "../../../assets/caret-down.svg";
 import caretRight from "../../../assets/caret-right.svg";
+import caretLeft from "../../../assets/caret-left.svg";
 import verifiedIcon from "../../../assets/verified.svg";
 import marketData from "../../../data/marketData"; // marketData.js faylingiz manzili
 
@@ -24,7 +24,7 @@ const MarketDetailPage = () => {
           {/* TOP SECTION */}
           <div className="top">
             <button onClick={() => navigate(-1)}>
-              <img src={caretDown} alt="caret Down" />
+              <img src={caretLeft} alt="caret Down" />
               Назад
             </button>
             <h1>{item.name}</h1>
