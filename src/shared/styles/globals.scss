@@ -26,6 +26,7 @@ body {
   font-weight: 400;
   font-style: normal;
 }
+
 .antd-input-style {
   padding: 6px 10px;
   outline: none;
@@ -46,7 +47,7 @@ body {
 
 .custom-table {
   width: 100%;
- 
+
   &,
   th,
   td {
@@ -63,26 +64,34 @@ body {
 
 /* Styling the scrollbar container */
 ::-webkit-scrollbar {
-  width: 10px !important; /* Width of the scrollbar */
-  height: 10px !important; /* Height of the scrollbar (horizontal scrollbar) */
+  width: 10px !important;
+  /* Width of the scrollbar */
+  height: 10px !important;
+  /* Height of the scrollbar (horizontal scrollbar) */
 }
 
 /* Styling the scrollbar track */
 ::-webkit-scrollbar-track {
-  background-color: #f1f1f1; /* Light background color */
-  border-radius: 10px; /* Rounded corners for the track */
+  background-color: #f1f1f1;
+  /* Light background color */
+  border-radius: 10px;
+  /* Rounded corners for the track */
 }
 
 /* Styling the scrollbar thumb */
 ::-webkit-scrollbar-thumb {
-  background-color: #888; /* Darker color for the thumb */
-  border-radius: 10px; /* Rounded corners for the thumb */
-  border: 2px solid #f1f1f1; /* Optional border around the thumb */
+  background-color: #888;
+  /* Darker color for the thumb */
+  border-radius: 10px;
+  /* Rounded corners for the thumb */
+  border: 2px solid #f1f1f1;
+  /* Optional border around the thumb */
 }
 
 /* Styling the scrollbar thumb when hovered */
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #555; /* Darker thumb on hover */
+  background-color: #555;
+  /* Darker thumb on hover */
 }
 
 /* Optional: Hide the scrollbar if not hovered */
@@ -96,10 +105,11 @@ body {
 }
 
 
-body{
+body {
   background: #010101;
   position: relative;
-  &::after{
+
+  &::after {
     content: '';
     position: absolute;
     bottom: 0;
@@ -112,45 +122,77 @@ body{
     z-index: -1;
   }
 }
-.main_wrap{
+
+.main_wrap {
   display: flex;
   align-items: start;
   gap: 24px;
 }
-main{
+
+main {
   height: calc(100vh - 156px);
   overflow: auto;
-  &::-webkit-scrollbar{
+
+  &::-webkit-scrollbar {
     display: none;
   }
 }
-a{
+
+a {
   transition: .3s ease all;
   text-decoration: none;
 }
-input{
+
+input {
   border: none;
   outline: none;
 }
-button{
+
+button {
   background: transparent;
   outline: none;
   border: none;
   cursor: pointer;
   transition: .3s ease all;
 }
-.ant-form-item{
+
+.ant-form-item {
   margin: 0;
 }
-.ant-layout{
+
+.ant-layout {
   background: transparent;
 }
 
-.content_card{
+.content_card {
   border-radius: 24px;
   background: #1C1C1E;
   border: none;
 }
-ul li{
+
+ul li {
   list-style: none;
+}
+
+.prev_page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    color: #F9F6FBA3;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 32px;
+    color: #FAFAFA;
+  }
 }

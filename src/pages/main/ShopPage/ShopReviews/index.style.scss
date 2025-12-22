@@ -1,0 +1,158 @@
+.shop_reviews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  color: #fff;
+
+  .reviews_left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .review_card {
+    background: #2C2B30;
+    border-radius: 24px;
+    padding: 16px;
+    .review_header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 16px;
+  
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .head_info{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+        .name{
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        h4 {
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 24px;
+          color: #F9F6FB;
+        }
+        .date {
+          font-size: 14px;
+          line-height: 20px;
+          color: #F9F6FBA3;
+        }
+      }
+      span {
+        font-size: 14px;
+        line-height: 20px;
+        color: #9C66FF;
+      }
+    }
+    
+    .stars_wrap{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      .stars{
+        display: flex;
+        align-items: center;
+      }
+      span{
+        font-size: 16px;
+        line-height: 24px;
+        color: #F9F6FBA3;
+      }
+    }
+  
+    .review_text {
+      font-size: 16px;
+      line-height: 24px;
+      color: #F9F6FB;
+    }
+  }
+
+
+  .reviews_right {
+    background: #2C2B30;
+    border-radius: 24px;
+    padding: 16px;
+    text-align: center;
+    position: sticky;
+    top: 24px;
+    max-height: fit-content;
+
+    .result{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 70px;
+      color: #F9F6FB;
+    }
+    .stars{
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .count {
+      font-size: 14px;
+      line-height: 20px;
+      color: #F9F6FBA3;
+    }
+  }
+
+  .progress_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .progress_item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    .top{
+      display: flex;
+      justify-content: space-between;
+    }
+    span {
+      font-size: 14px;
+      line-height: 20px;
+      color: #F9F6FBA3;
+    }
+
+    b {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      text-align: right;
+      color: #F9F6FB;
+    }
+
+    .ant-progress-bg {
+      background: #9C66FF;
+    }
+    .ant-progress {
+      height: 6px;
+      display: flex;
+    }
+    .ant-progress-inner {
+      background: #F9F6FB52;
+    }
+  }
+
+}

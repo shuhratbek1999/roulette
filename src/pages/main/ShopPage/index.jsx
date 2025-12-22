@@ -2,63 +2,39 @@ import React, { useState } from "react";
 import "./index.style.scss";
 import { Card } from "antd";
 import ShopCard from "./ShopCard";
-import shopData from "../../../data/shopData";
-import xIcon from "../../../assets/x-icon.svg"; 
+import ShopRules from "./ShopRules";
+import RouletsCards from "../../../components/RouletteCards";
+import ShopReviews from "./ShopReviews";
+import ShopBanner from "./ShopBanner";
 
 const ShopPage = () => {
-  // Categories state
-  const [categories, setCategories] = useState([
-    "Выпечка",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-    "Напитки",
-  ]);
+  const [activeTab, setActiveTab] = useState(0);
 
-  // Delete category function
-  const handleDeleteCategory = (index) => {
-    setCategories((prev) => prev.filter((_, i) => i !== index));
-  };
+  const tabs = [
+    { label: "Товары", component: <ShopCard /> },
+    { label: "Отзывы", component: <ShopReviews /> },
+    { label: "Правила", component: <ShopRules /> },
+    { label: "Рулетки", component: <RouletsCards /> },
+  ];
 
   return (
     <section className="shop">
       <div className="content_wrap">
+        <ShopBanner />
         <Card className="content_card">
-          <h1>Магазины</h1>
-
-          <div className="category">
-            <h5>Категории товаров</h5>
-            <div className="category_list">
-              {categories.map((item, index) => (
-                <button key={index}>
-                  {item} 
-                  <span 
-                    style={{ cursor: "pointer", marginLeft: "5px" }} 
-                    onClick={() => handleDeleteCategory(index)}
-                  >
-                    <img src={xIcon} alt="X icon" />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="cards">
-            {shopData.map((item) => (
-              <ShopCard
-                key={item.id}
-                id={item.id}
-                banner={item.banner}
-                name={item.name}
-                text={item.text}
-              />
+          <div className="category_tabs">
+            {tabs.map((tab, index) => (
+              <button
+                key={index}
+                className={`tab ${activeTab === index ? "active" : ""}`}
+                onClick={() => setActiveTab(index)}
+              >
+                {tab.label}
+              </button>
             ))}
+          </div>
+          <div className="content">
+            {tabs[activeTab].component}
           </div>
         </Card>
       </div>

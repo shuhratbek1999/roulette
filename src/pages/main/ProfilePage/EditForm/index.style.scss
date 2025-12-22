@@ -5,44 +5,6 @@
   .content_card {
     color: #fff;
 
-    .top {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-
-      .back_btn {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        background: transparent;
-        border: none;
-        color: #F9F6FBA3;
-        font-size: 16px;
-        font-weight: 400;
-        cursor: pointer;
-        padding: 0;
-        width: fit-content;
-        transition: color 0.2s;
-
-        &:hover {
-          color: #F0F2F5;
-        }
-
-        img {
-          width: 24px;
-          height: 24px;
-        }
-      }
-
-      h1 {
-        font-size: 24px;
-        font-weight: 600;
-        color: #F0F2F5;
-        margin: 0;
-      }
-    }
-
     form {
       display: flex;
       flex-direction: column;

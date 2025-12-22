@@ -1,26 +1,4 @@
 .roulets_detail {
-  .top {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    button {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 24px;
-      color: #F9F6FBA3;
-    }
-
-    h1 {
-      font-weight: 700;
-      font-size: 24px;
-      line-height: 32px;
-      color: #FAFAFA;
-    }
-  }
 
   .detail_body {
     grid-template-columns: 1fr 1fr;

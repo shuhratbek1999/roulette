@@ -21,7 +21,7 @@ const EarningDetailPage = () => {
       <section className="earning_detail">
         <div className="content_wrap">
           <Card className="content_card">
-            <div className="top">
+            <div className="prev_page">
               <button onClick={() => navigate(-1)}>
                 <img src={caretLeft} alt="caret Down" />
                 Назад

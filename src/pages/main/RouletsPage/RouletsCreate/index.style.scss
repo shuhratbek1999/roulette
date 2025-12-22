@@ -4,21 +4,8 @@
   padding: 0;
 
   // Top section
-  .top {
+  .prev_page {
     margin-bottom: 24px;
-
-    .back_button {
-      &:hover {
-        color: #fff;
-      }
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 600;
-      color: #F9F6FB;
-      margin: 0;
-    }
   }
 
   // Form Container

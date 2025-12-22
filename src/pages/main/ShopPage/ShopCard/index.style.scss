@@ -1,0 +1,112 @@
+.shop_cards {
+  display: flex;
+  flex-direction: column;
+
+  .category_list {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    overflow: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    button {
+      position: relative;
+      padding: 6px 12px;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: center;
+      color: #F9F6FB;
+      border: 1.5px solid #9C66FF;
+      border-radius: 100px;
+
+      &:hover {
+        background: #9C66FF;
+
+        span {
+          opacity: 1;
+        }
+      }
+
+      span {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+        background: #9C66FF;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: .3s ease all;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+
+    .card {
+      background: #2C2B30;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      .avatar {
+        border-radius: 20px;
+        height: 220px;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .info {
+        padding: 8px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        span {
+          font-weight: 500;
+          font-size: 14px;
+          line-height: 20px;
+          color: #F9F6FB;
+        }
+
+        .rating {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+
+          b {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 20px;
+            color: #F9F6FB;
+          }
+
+          span {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+            color: #F9F6FBA3;
+          }
+        }
+
+        p {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          color: #F9F6FBA3;
+        }
+      }
+    }
+  }
+}

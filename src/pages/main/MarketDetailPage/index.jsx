@@ -22,7 +22,7 @@ const MarketDetailPage = () => {
       <div className="content_wrap">
         <Card className="content_card">
           {/* TOP SECTION */}
-          <div className="top">
+          <div className="prev_page">
             <button onClick={() => navigate(-1)}>
               <img src={caretLeft} alt="caret Down" />
               Назад

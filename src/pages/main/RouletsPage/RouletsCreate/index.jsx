@@ -115,7 +115,7 @@ const RouletsCreatePage = () => {
         <div className="content_wrap">
           <Card className="content_card">
             {/* TOP */}
-            <div className="top">
+            <div className="prev_page">
               <button onClick={() => navigate(-1)} className="back_button">
                 <img src={caretLeft} alt="" />
                 Назад

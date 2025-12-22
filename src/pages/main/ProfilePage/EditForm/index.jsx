@@ -54,7 +54,7 @@ const ProfileEdit = () => {
   return (
     <section className="profile_edit">
       <Card className="content_card">
-        <div className="top">
+        <div className="prev_page">
           <button className="back_btn" onClick={() => navigate(-1)}>
             <img src={caretLeft} alt="Back" />
             Назад
@@ -179,35 +179,3 @@ const ProfileEdit = () => {
 };
 
 export default ProfileEdit;
-
-
-
-
-
-
-
-
-
-// import React, { useState } from "react";
-// import "./index.style.scss";
-// import { Card } from "antd";
-// import { Link } from "react-router-dom";
-
-// const ProfileEdit = () => {
-//   return (
-//     <section className="profile">
-//       {/* Profile Edit form */}
-//       <Card className="content_card">
-//         <div className="top">
-//           <button onClick={() => navigate(-1)}>
-//             <img src={caretLeft} alt="caret Down" />
-//             Назад
-//           </button>
-//           <h1>Редактировать прфиль</h1>
-//         </div>
-//       </Card>
-//     </section>
-//   );
-// };
-
-// export default ProfileEdit;
