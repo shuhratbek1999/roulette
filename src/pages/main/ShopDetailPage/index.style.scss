@@ -1,90 +1,27 @@
 .market_detail {
+  .content_wrap{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
   .prev_page {
     margin-bottom: 24px;
   }
-
-  .card_info {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px 16px 52px;
-    border-radius: 24px;
-    background: #2C2B30;
-    margin-bottom: 16px;
-
-    .info_top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-
-      h4 {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        font-weight: 600;
-        font-size: 16px;
-        line-height: 24px;
-        color: #F0F2F5;
-      }
-    }
-  }
-  .category_list {
+  .market_breadcrumb{
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-
-    span {
-      padding: 2px 8px;
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 24px;
-      text-align: center;
-      color: #F9F6FB;
-      background: #9C66FF;
-      border-radius: 100px;
-    }
-  }
-  .detail_tabs{
-    margin-bottom: 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 12px;
+    margin-bottom: 24px;
+    h1,
+    span,
     a{
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      background: #2C2B30;
-      border-radius: 16px;
-      &:hover{
-        background: #9C66FF;
-        .icon{
-          background: #FFFFFF29;
-          svg path{
-            fill: #F9F6FB;
-          }
-        }
-      }
-      h4{
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-weight: 600;
-        font-size: 16px;
-        line-height: 24px;
-        color: #F9F6FB;
-      }
-      .icon{
-        width: 40px;
-        height: 40px;
-        border-radius: 100%;
-        background: #9C66FF29;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 32px;
+      color: #FAFAFA;
+    }
+    h1{
+      color: #F9F6FBA3;
     }
   }
   .description{
@@ -98,42 +35,74 @@
       color: #F9F6FB;
     }
   }
+  .more{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #9C66FF;
+    max-width: fit-content;
+    margin: 4px auto 0;
+  }
 
   .card_wrap{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    align-items: start;
     gap: 16px;
-    margin-bottom: 20px;
-    .detail_tabs{
-      a:nth-child(1){
-        grid-column: span 2;
+    .product_img{
+      position: relative;
+      .heart{
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        background: #1C1C1EA3;
+        backdrop-filter: blur(40px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
     }
     .banner_img{
-      width: 100%;
-      height: 456px;
+      height: 375px;
+      min-width: 375px;
+      max-width: 375px;
+      object-fit: cover;
       border-radius: 24px;
     }
-    .right{
+    .info{
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      .list_wrap{
+      gap: 12px;
+      .top{
         display: flex;
-        flex-direction: column;
-        gap: 8px;
-        padding: 16px;
-        border-radius: 24px;
-        background: #2C2B30;
-        p{
-          font-weight: 400;
-          font-size: 16px;
-          line-height: 24px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        h2{
+          font-weight: 600;
+          font-size: 22px;
+          line-height: 28px;
           color: #F9F6FB;
         }
-        .category_list{
-          span{
+        .rating{
+          display: flex;
+          align-items: center;
+          gap: 2px;
+          .rating_num{
             font-size: 14px;
+            line-height: 20px;
+            color: #F9F6FB;
+          }
+          .reviews_num{
+            font-size: 12px;
+            line-height: 16px;
+            color: #F9F6FBA3;
+            margin-left: 2px;
           }
         }
       }
