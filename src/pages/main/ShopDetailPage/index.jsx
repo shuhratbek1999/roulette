@@ -78,7 +78,7 @@ const ShopDetailPage = () => {
               <div className="description_wrap">
                 <div className="description">
                   {item.description
-                    .slice(0, showFullDescription ? item.description.length : 2) // default 2 qator ko‘rsatiladi
+                    .slice(0, showFullDescription ? item.description.length : 1) 
                     .map((desc, index) => (
                       <p key={index}>{desc}</p>
                     ))
