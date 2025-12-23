@@ -75,19 +75,16 @@ const ShopDetailPage = () => {
                   <span className="reviews_num">{item.reviews}</span>
                 </div>
               </div>
-              <div
-                className="description_wrap"
-              >
-                <div className={`description overflow-hidden transition-all duration-300`}
-                style={{
-                  height: showFullDescription ? "auto" : "310px",
-                  overflow: showFullDescription ? "auto" : "hidden",
-                }}>
-                  {item.description.map((desc, index) => (
-                    <p key={index}>{desc}</p>
-                  ))}
+              <div className="description_wrap">
+                <div className="description">
+                  {item.description
+                    .slice(0, showFullDescription ? item.description.length : 2) // default 2 qator ko‘rsatiladi
+                    .map((desc, index) => (
+                      <p key={index}>{desc}</p>
+                    ))
+                  }
                 </div>
-                <button className="more mt-2 flex items-center gap-1" onClick={toggleDescription}>
+                <button className="more" onClick={toggleDescription}>
                   {showFullDescription ? "Скрыть" : "Показать полностью"}
                   <img src={caretDown} alt="caret down" width={20} height={20}
                     style={{
@@ -96,8 +93,6 @@ const ShopDetailPage = () => {
                   />
                 </button>
               </div>
-
-
             </div>
           </div>
         </Card>

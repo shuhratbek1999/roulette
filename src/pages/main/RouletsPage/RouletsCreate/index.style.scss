@@ -79,51 +79,6 @@
     }
   }
 
-  // Custom Select
-  .custom_select {
-    position: relative;
-    width: 100%;
-    min-height: 60px;
-
-    .ant-select-selector {
-      background: #2C2B30 !important;
-      border: none !important;
-      border-radius: 16px !important;
-      padding: 28px 12px 8px !important;
-      height: auto !important;
-      min-height: 60px;
-      color: #F9F6FB !important;
-      font-size: 16px;
-      line-height: 24px;
-      transition: all 0.2s;
-      box-shadow: none !important;
-
-      .ant-select-selection-placeholder {
-        color: transparent;
-        font-size: 16px;
-      }
-
-      .ant-select-selection-item {
-        color: #F9F6FB;
-        font-size: 16px;
-      }
-    }
-
-    &.ant-select-focused {
-      .ant-select-selector {
-        background: #2C2B30 !important;
-        box-shadow: none !important;
-      }
-    }
-
-    .ant-select-arrow {
-      position: absolute;
-      right: 12px;
-      top: 63%;
-      transform: translateY(-50%);
-    }
-  }
-
   // Custom DatePicker
   .custom_datepicker {
     background: #2C2B30;
@@ -332,16 +287,10 @@
     text-align: center;
     color: #F9F6FB;
     min-height: 52px;
+    box-shadow: none !important;
 
     &:hover {
-      background: #8b5ce47a !important;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
-      transform: translateY(-1px);
-    }
-    
-    &:active {
-      transform: translateY(0);
-      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+      background: #9C66FF7A !important;
     }
   }
 }

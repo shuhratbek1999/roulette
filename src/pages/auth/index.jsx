@@ -9,6 +9,11 @@ const authRoutes = [
   },
 
   {
+    path: "/auth/register",
+    element: <ForgotPassword />,
+  },
+
+  {
     path: "/auth/forgot-password",
     element: <ForgotPassword />,
   },

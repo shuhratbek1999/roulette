@@ -1,20 +1,22 @@
 //This is a login page
 
 import React from "react";
-import logo from "../../../assets/logo.svg";
-import styles from "./index.module.scss";
+import "./index.style.scss";
 import { Button, Checkbox, Form, Input } from "antd";
 import { useAuthActions } from "../../../auth/JWTAuthProvider";
 import { ENV } from "../../../shared/env";
+import { Link } from "react-router-dom";
+import logo from "../../../assets/logo.svg";
+import telegram from "../../../assets/telegram.svg";
 
 export default function Login() {
   const { signInUser } = useAuthActions();
-
+  
   return (
-    <div className={styles.container}>
-      <div className={styles.card}>
-        <img src={logo} alt="" />
-
+    <div className="register_container">
+      <div className="register_card">
+        <img src={logo} alt="Logo" width={86} height={86} className="register-logo" />
+        <h2>Вход в аккаунт</h2>
         <Form
           onFinish={signInUser}
           initialValues={
@@ -38,7 +40,7 @@ export default function Login() {
               },
             ]}
           >
-            <Input type="text" placeholder={"User name"} />
+            <Input type="text" placeholder={"Логин"} />
           </Form.Item>
 
           <Form.Item
@@ -56,17 +58,31 @@ export default function Login() {
               }),
             ]}
           >
-            <Input.Password placeholder={"Parol:"} />
+            <Input.Password placeholder={"Пароль"} />
           </Form.Item>
 
           <Form.Item name="rememberMe" valuePropName="checked">
-            <Checkbox>Eslab qolish</Checkbox>
+            <Checkbox className="checkbox">Запомнить пароль</Checkbox>
           </Form.Item>
+
           <Form.Item>
             <Button style={{ width: "100%" }} htmlType="submit" type="primary">
-              Kirish
+              Войти
             </Button>
           </Form.Item>
+          <p className="no-account">
+            Нет аккаунта?
+            <Link to="/auth/register">Зарегистрироваться</Link>
+          </p>
+          <div className="line_wrap">
+            <div className="line"></div>
+            <span>или</span>
+            <div className="line"></div>
+          </div>
+          <a href="https://t.me/roulette_bot" target="_blank" className="tg_link">
+            <img src={telegram} alt="Telegram" />
+            Войти через Телеграм
+          </a>
         </Form>
       </div>
     </div>
