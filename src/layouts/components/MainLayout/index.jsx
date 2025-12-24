@@ -1,18 +1,18 @@
 import React, { useState } from "react";
-import { Button, Layout, Menu, theme } from "antd";
-import { Link, useLocation } from "react-router-dom";
+import { Layout } from "antd";
+import {  useLocation } from "react-router-dom";
 import "./index.style.scss";
 import Sidebar from "../Sidebar";
 import Navbar from "../Navbar";
-
-const { Header, Sider, Content } = Layout;
+import PageMenu from "../PageMenu";
+const { Content } = Layout;
 
 const MainLayout = ({ children }) => {
   const [collapsed, setCollapsed] = useState(window.innerWidth < 500);
   const { pathname } = useLocation();
 
   return (
-    <Layout style={{ maxWidth: "1312px", margin: "0 auto", paddingTop: 128, paddingBottom: 28 }}>
+    <Layout className="layout_wrap">
       {pathname.startsWith("/main/crm") || (
         <Navbar collapsed={collapsed} setCollapsed={setCollapsed} />
       )}{" "}
@@ -28,6 +28,7 @@ const MainLayout = ({ children }) => {
           </div>
         </Content>
       </Layout>
+      <PageMenu />
     </Layout>
   );
 };

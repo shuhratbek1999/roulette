@@ -18,6 +18,7 @@ import FinancePage from "./main/FinancePage";
 import ProfileEdit from "./main/ProfilePage/EditForm";
 import RoultsDetailPage from "./main/RouletsDetailPage";
 import RouletsCreatePage from "./main/RouletsPage/RouletsCreate";
+import HomePage from "./main/HomePage";
 
 const RoleTypes = {
   superadmin: "superadmin",
@@ -26,6 +27,19 @@ const RoleTypes = {
 };
 
 const menuItems = [
+  {
+    key: "home",
+    path: "/main/home",
+    messageId: "Главная",
+    // hasPermission: [
+    //   RoleTypes.superadmin,
+    //   RoleTypes.sales_manager,
+    //   RoleTypes.service_manager,
+    // ],
+    element: <HomePage />,
+    inSidebar: false,
+  },
+
   {
     key: "news",
     icon: (

@@ -1,0 +1,76 @@
+.home_page{
+  .home_wrap{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    .location_btn{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      background: #1C1C1E;
+      .info{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        .info_name{
+          display: flex;
+          align-items: start;
+          flex-direction: column;
+          gap: 2px;
+          span{
+            font-size: 12px;
+            line-height: 16px;
+            color: #F9F6FBA3;
+          }
+          h4{
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 20px;
+            color: #F9F6FB;
+          }
+        }
+      }
+    }
+    .cards_wrap{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      .cards{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card{
+        position: relative;
+        padding: 12px 16px;
+        border-radius: 24px;
+        background: #1C1C1E;
+        min-height: 150px;
+        overflow: hidden;
+        &:hover{
+          background: #1c1c1ea4;
+        }
+        &.mini{
+          min-height: 104px;
+        }
+        &.full{
+          grid-column: span 2;
+        }
+        img{
+          position: absolute;
+          bottom: 0;
+          right: 0;
+        }
+        h4{
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 24px;
+          color: #F9F6FB;
+        }
+      }
+    }
+  }
+}

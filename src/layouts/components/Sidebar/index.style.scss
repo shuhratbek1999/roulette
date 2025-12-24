@@ -78,3 +78,10 @@ aside{
         }
     }
 }
+
+
+@media screen and (max-width: 776px) {
+    aside{
+        display: none;
+    }
+}

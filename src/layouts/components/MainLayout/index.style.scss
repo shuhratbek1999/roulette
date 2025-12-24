@@ -1,3 +1,9 @@
+.layout_wrap{
+    max-width: 1312px;
+    margin: 0 auto;
+    padding-top: 128px;
+    padding-bottom: 28px;
+}
 .ant-menu{
     background: transparent !important;
 }
@@ -8,4 +14,10 @@
 
 :where(.css-dev-only-do-not-override-49qm).ant-menu-light .ant-menu-item-selected{
     background: rgba(255, 255, 255, 0.477);
+}
+
+@media screen and (max-width: 776px) {
+    .layout_wrap{
+        padding: 82px 0px 103px;
+    }
 }
