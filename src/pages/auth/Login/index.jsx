@@ -8,6 +8,8 @@ import { ENV } from "../../../shared/env";
 import { Link } from "react-router-dom";
 import logo from "../../../assets/logo.svg";
 import telegram from "../../../assets/telegram.svg";
+import user from "../../../assets/user.svg";
+import lock from "../../../assets/lock.svg";
 
 export default function Login() {
   const { signInUser } = useAuthActions();
@@ -36,10 +38,11 @@ export default function Login() {
             rules={[
               {
                 required: true,
-                message: "Foydalanuvchi loginini kiritish majburiy!",
+                message: "Ошибка: Требуется ввод логина!",
               },
             ]}
-          >
+          > 
+            <img src={user} alt="User icon" className="form_icon" />
             <Input type="text" placeholder={"Логин"} />
           </Form.Item>
 
@@ -50,7 +53,7 @@ export default function Login() {
                 validator(_, value) {
                   if (!value) {
                     return Promise.reject(
-                      new Error("Parolni kiritish majburiy!")
+                      new Error("Ошибка: Требуется ввод пароля!")
                     );
                   }
                   return Promise.resolve();
@@ -58,6 +61,7 @@ export default function Login() {
               }),
             ]}
           >
+            <img src={lock} alt="Lock icon" className="form_icon" />
             <Input.Password placeholder={"Пароль"} />
           </Form.Item>
 

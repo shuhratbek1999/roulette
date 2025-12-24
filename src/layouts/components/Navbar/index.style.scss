@@ -1,4 +1,11 @@
 .header {
+  position: fixed;
+  z-index: 99;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1312px;
   padding: 16px 40px;
   background: #2C2B30A3;
   backdrop-filter: blur(40px);

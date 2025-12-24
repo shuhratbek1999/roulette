@@ -7,10 +7,12 @@ const PageModal = ({
   onSubmit,
   title,
   children,
-  submitText = "Участвовать",
-  closeText = "Назад",
+  submitText,
+  closeText,
 }) => {
   if (!isOpen) return null;
+
+  const showFooter = submitText || closeText;
 
   return (
     <section className="page_modal" onClick={onClose}>
@@ -31,14 +33,20 @@ const PageModal = ({
         <div className="page_modal__body">{children}</div>
 
         {/* FOOTER */}
-        <div className="page_modal__footer">
-          <button className="btn submit" onClick={onSubmit}>
-            {submitText}
-          </button>
-          <button className="btn cancel" onClick={onClose}>
-            {closeText}
-          </button>
-        </div>
+        {showFooter && (
+          <div className="page_modal__footer">
+            {submitText && (
+              <button className="btn submit" onClick={onSubmit}>
+                {submitText}
+              </button>
+            )}
+            {closeText && (
+              <button className="btn cancel" onClick={onClose}>
+                {closeText}
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

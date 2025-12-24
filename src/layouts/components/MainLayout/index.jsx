@@ -12,16 +12,16 @@ const MainLayout = ({ children }) => {
   const { pathname } = useLocation();
 
   return (
-    <Layout style={{ height: "100vh", maxWidth: "1312px", margin: "0 auto", paddingTop: 28, paddingBottom: 28 }}>
+    <Layout style={{ maxWidth: "1312px", margin: "0 auto", paddingTop: 128, paddingBottom: 28 }}>
       {pathname.startsWith("/main/crm") || (
         <Navbar collapsed={collapsed} setCollapsed={setCollapsed} />
       )}{" "}
-      <Layout className="main_wrap" style={{ paddingTop: 20 }}>
+      <Layout className="main_wrap">
         <Sidebar collapsed={collapsed} />
         <Content>
           <div
             style={{
-              minWidth: 280,
+              minWidth: 310,
             }}
           >
             {children}

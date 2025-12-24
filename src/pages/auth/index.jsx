@@ -1,6 +1,7 @@
 /// Routes for anonymus users
 import ForgotPassword from "./ForgotPassword";
 import Login from "./Login";
+import Register from "./Register";
 
 const authRoutes = [
   {
@@ -10,7 +11,7 @@ const authRoutes = [
 
   {
     path: "/auth/register",
-    element: <ForgotPassword />,
+    element: <Register />,
   },
 
   {
