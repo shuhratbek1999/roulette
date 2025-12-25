@@ -38,3 +38,20 @@
     color: #F0F2F5;
   }
 }
+
+
+@media screen and (max-width: 776px) {
+  .news_cards,
+  .news_card{
+    gap: 12px;
+  } 
+  .news_card .card_title h2 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .news_card .card_title span{
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+}

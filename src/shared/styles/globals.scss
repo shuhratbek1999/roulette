@@ -189,3 +189,10 @@ ul li {
     color: #FAFAFA;
   }
 }
+
+
+@media screen and (max-width: 776px) {
+  .ant-card .ant-card-body{
+    padding: 16px;  
+  }   
+}
