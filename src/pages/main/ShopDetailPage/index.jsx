@@ -34,7 +34,7 @@ const ShopDetailPage = () => {
   return (
     <section className="market_detail">
       <div className="content_wrap">
-        <Card className="content_card">
+        <Card className="content_card bg-none">
           {/* TOP SECTION */}
           <div className="prev_page">
             <button onClick={() => navigate(-1)}>

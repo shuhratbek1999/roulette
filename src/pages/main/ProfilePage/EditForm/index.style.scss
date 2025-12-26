@@ -169,11 +169,13 @@
 }
 
 // Responsive design
-@media (max-width: 768px) {
+@media (max-width: 776px) {
   .profile_edit {
+    padding: 16px;
+    .prev_page{
+      display: none;
+    }
     .content_card {
-      padding: 20px;
-
       .top {
         margin-bottom: 24px;
 
@@ -183,14 +185,15 @@
       }
 
       form {
-        gap: 20px;
-
+        gap: 8px;
+        align-items: center;
+        max-width: 100%;
         .avatar_section {
-          padding: 20px 0;
+          padding: 0 0 8px;
 
           .avatar_wrapper {
-            width: 100px;
-            height: 100px;
+            width: 135px;
+            height: 135px;
 
             .camera_btn {
               width: 32px;
@@ -216,6 +219,8 @@
         .submit_btn {
           padding: 14px;
           font-size: 14px;
+          width: 100%;
+          max-width: 100%;
         }
       }
     }

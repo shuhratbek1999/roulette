@@ -104,3 +104,32 @@
     }
   }
 }
+
+
+
+@media screen and (max-width: 776px) {
+  .swap_detail {
+    .card_info{
+      max-width: 100%;
+      margin-bottom: 8px;
+      .avatar{
+        width: 44px;
+        height: 44px;
+      }
+    }
+    .detail_tabs {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .content_card{
+      background: none;
+    }
+    .prev_page{
+      display: none;
+    }   
+    .description{
+      gap: 14px;
+    }
+  }
+}

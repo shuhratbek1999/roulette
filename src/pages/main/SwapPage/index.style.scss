@@ -86,3 +86,19 @@
     }
   }
 }
+
+
+@media screen and (max-width: 776px) {
+  .swap {
+    .content_card{
+      background: none;
+      h1{
+        display: none;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  }  
+} 

@@ -40,6 +40,7 @@ const SwapDetailPage = () => {
                 width={56}
                 height={56}
                 style={{ borderRadius: "100px" }}
+                className="avatar"
               />
               <div className="name_wrap">
                 <h4>

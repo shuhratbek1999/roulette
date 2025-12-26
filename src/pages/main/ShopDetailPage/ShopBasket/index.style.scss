@@ -137,3 +137,41 @@
     }
   }
 }
+
+
+
+@media (max-width: 776px) {
+  .shop_basket {
+    gap: 20px;
+    .basket_wrap {
+      .basket_selects {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .items {
+        .item {
+          h4{
+            font-size: 14px;
+            line-height: 20px;
+          }
+          .conten {
+           flex-direction: column;
+           align-items: start;
+           gap: 16px;
+           .basket_btn{
+            width: 100%;
+           }
+           .boxs{
+            .box{
+              span{
+                font-size: 14px;
+                line-height: 20px;
+              }
+            }
+           }
+          }
+        }
+      }
+    }
+  }
+}

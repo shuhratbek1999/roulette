@@ -101,7 +101,7 @@ const menuItems = [
   {
     key: "shopId",
     path: `/main/shop/:id`,
-    messageId: "Магазины",
+    messageId: "Прометей",
     element: <ShopDetailPage />,
     inSidebar: false,
   },
@@ -243,7 +243,7 @@ const menuItems = [
   {
     key: "roulets",
     path: "/main/roulets/create",
-    messageId: "Рулетки",
+    messageId: "Создание рулетки",
     // hasPermission: [
     //   RoleTypes.superadmin,
     //   RoleTypes.sales_manager,
@@ -398,7 +398,7 @@ const menuItems = [
       </svg>
     ),
     path: "/main/earnings",
-    messageId: "Заработок",
+    messageId: "Задание",
     // hasPermission: [
     //   RoleTypes.superadmin,
     //   RoleTypes.sales_manager,
@@ -410,6 +410,7 @@ const menuItems = [
   {
     key: "earningsID",
     path: `/main/earnings/:id`,
+    messageId: "Задание",
     element: <EaningDetailPage />,
     inSidebar: false,
   },
@@ -485,7 +486,7 @@ const menuItems = [
   {
     key: "profile edit",
     path: "/main/profile/edit",
-    messageId: "Пользователи",
+    messageId: "Редактировать профиль",
     // hasPermission: [
     //   RoleTypes.superadmin,
     //   RoleTypes.sales_manager,

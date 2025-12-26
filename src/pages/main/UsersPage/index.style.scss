@@ -114,3 +114,14 @@
     }
   }
 }
+
+@media screen and (max-width: 776px) {
+  .users {
+    .content_card{
+      background: none;
+    }
+    h1{
+      display: none;
+    }
+  }
+}

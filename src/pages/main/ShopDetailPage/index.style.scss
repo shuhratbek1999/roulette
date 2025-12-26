@@ -109,3 +109,52 @@
     }
   }
 }
+
+
+@media (max-width: 1050px) {
+  .market_detail {
+    .card_wrap{
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+}
+
+@media (max-width: 776px) {
+  .market_detail{
+    padding: 16px;
+    .prev_page,
+    .market_breadcrumb{
+      display: none;
+    }
+    .card_wrap {
+      .product_img{
+        width: 100%;
+      }
+      .banner_img{
+        width: 100%;
+        max-width: 100%;
+        min-width: auto;
+      }
+      .info{
+        padding: 16px;
+        border-radius: 24px;
+        background: #1C1C1E;
+        .top{
+          h2 {
+            font-size: 18px;
+            color: #F9F6FB;
+          }
+        }
+      }
+    }
+    .content_card.bg-none{
+      background: none;
+      padding: 0;
+      .ant-card-body{
+        padding: 0;
+        background: none;
+      }
+    }
+  }
+}

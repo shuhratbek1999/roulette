@@ -421,7 +421,7 @@
   .roulets_detail {
     .content_wrap {
       .content_card {
-        padding: 20px 16px;
+        padding: 0;
       }
     }
 
@@ -433,8 +433,14 @@
       }
     }
 
+    .form_section{
+      padding: 16px;
+      border-radius: 24px;
+      background: #1C1C1E;
+    }
+
     .form_container {
-      gap: 24px;
+      gap: 12px;
     }
   }
 }
