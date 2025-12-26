@@ -7,3 +7,15 @@
     color: #F9F6FB;    
   }
 }
+
+@media (max-width: 768px) {
+  .roulettes {
+    h1{
+      display: none;
+    }
+    .content_card{
+      background: none;
+      padding-top: 0 !important;
+    }
+  }
+}
