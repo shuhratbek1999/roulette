@@ -154,5 +154,37 @@
       background: #F9F6FB52;
     }
   }
+}
 
+
+@media (max-width: 776px) {
+  .shop_reviews{
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+    .reviews_right{
+      position: static;    
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      .result{
+        min-width: 153px;
+      }
+      .count{
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+    .progress_list{
+      width: 100%;
+      gap: 8px;
+    }
+    .progress_item {
+      b,
+      span{
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+  }
 }

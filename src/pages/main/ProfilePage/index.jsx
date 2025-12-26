@@ -48,9 +48,9 @@ const ProfilePage = () => {
     <section className="profile">
       {/* Profile info */}
       <Card className="content_card">
-        <h1>Мой профиль</h1>
+        <h1 className="profile_title">Мой профиль</h1>
         <div className="profile_info">
-          <img src={profileAvatar} alt="User profile avatar" />
+          <img src={profileAvatar} alt="User profile avatar" className="avatar" />
           <div className="profile_info-wrap">
             <div className="info">
               <div className="name">

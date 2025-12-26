@@ -187,3 +187,10 @@
     }
   }
 }
+
+
+@media (max-width: 768px) {
+  .cards_content .cards{
+    grid-template-columns: 1fr;
+  }
+}

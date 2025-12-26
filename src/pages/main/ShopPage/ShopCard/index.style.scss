@@ -110,3 +110,26 @@
     }
   }
 }
+
+
+
+@media (max-width: 776px) {
+  .shop_cards {
+    .cards {
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      .card {
+        .avatar{
+          height: 165px;
+        }
+      }
+    }
+    .category_list{
+      margin-bottom: 12px;
+      button{
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+  }
+}

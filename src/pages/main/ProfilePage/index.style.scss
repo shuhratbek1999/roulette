@@ -222,3 +222,89 @@
     }
   }
 }
+
+
+@media (max-width: 776px) {
+  .profile {
+    gap: 12px;
+    padding: 0px 16px;
+    .profile_title{
+      display: none;
+    }
+    h1{
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .profile_info{
+      margin-top: 0;
+      .avatar{
+        width: 76px;
+        height: 76px;
+
+      }
+    }
+    .referal {
+      gap: 10px;
+      padding: 0;
+      border-radius: 0px;
+      background: none;
+      min-height: auto;
+      &::after{
+        display: none;
+      }
+      img{
+        position: absolute;
+        bottom: auto;
+        right: 65%;
+        top: 20px;
+        transform: translate(50%, 0px);
+        height: 214px;
+      }
+      .info{
+        gap: 224px;
+      }
+    }
+    .referal_bottom {
+      grid-template-columns: 1fr;
+      .boxs{
+        gap: 0;
+        .box{
+          gap: 2px;
+          &:nth-child(2){
+            border-left: 1px solid #F9F6FB14;
+          }
+          b{
+            font-size: 22px;
+            line-height: 28px;
+          }
+          span{
+            font-size: 14px;
+            line-height: 20px;
+          }
+        }
+      }
+    }
+
+    .profile_users {
+      gap: 16px;
+      .items {
+        .item{
+          .avatar{
+            width: 46px;
+            height: 46px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .profile .profile_info-wrap{
+    flex-direction: column;
+    gap: 8px;
+    .info{
+      gap: 2px;
+    }
+  }
+}

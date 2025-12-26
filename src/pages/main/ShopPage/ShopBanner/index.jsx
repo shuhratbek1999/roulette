@@ -35,7 +35,7 @@ const ShopBanner = () => {
             </Link>
             <Link to="" className="sms_btn">
               <img src={smsIcon} alt="SMS" />
-              Написать
+              <span>Написать</span>
             </Link>
           </div>
           <div className="items">

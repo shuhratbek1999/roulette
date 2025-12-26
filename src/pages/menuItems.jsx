@@ -473,7 +473,7 @@ const menuItems = [
   {
     key: "profile",
     path: "/main/profile",
-    messageId: "Пользователи",
+    messageId: "Мой профиль",
     // hasPermission: [
     //   RoleTypes.superadmin,
     //   RoleTypes.sales_manager,

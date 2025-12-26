@@ -5,7 +5,7 @@ import xIcon from "../../../../assets/x-icon.svg";
 import shopData from "../../../../data/shopData";
 import "./index.style.scss";
 
-const ShopCard = ({ id, name, banner, text, rating, reviews }) => {
+const ShopCard = () => {
   const [categories, setCategories] = useState([
     "Товар",
     "Город",

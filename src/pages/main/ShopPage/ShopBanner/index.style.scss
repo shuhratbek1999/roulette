@@ -82,3 +82,65 @@
     }
   }
 }
+
+
+
+@media (max-width: 776px) {
+  .shop_banner {
+    gap: 0;
+    padding: 0 0 12px;
+    .prev_page{
+      display: none;
+    }
+    .banner_wrap {
+      .banner_img{
+        height: 121px;
+      }
+      .banner_info{
+        padding: 0px 16px;
+        margin-top: -28px;
+        .box{
+          gap: 12px;
+          img{
+            width: 88px;
+            height: 88px;
+            border-radius: 20px;
+          }
+        }
+        .box_text {
+          h2 {
+            font-size: 18px;
+            line-height: 26px;
+          }
+          p{
+            font-size: 12px;
+            line-height: 16px;
+          }
+        }
+        .sms_btn {
+          padding: 10px;
+          width: 44px;
+          height: 44px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          span{
+            display: none;
+          }
+        }
+      }
+      .items {
+        margin-top: 12px;
+        padding: 0 16px;
+        .item{
+          padding: 12px;
+          h2{
+            font-size: 18px;
+            line-height: 26px;
+          }
+          
+        }
+      }
+    }
+  }
+}
