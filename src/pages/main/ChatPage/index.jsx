@@ -1,13 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./index.style.scss";
 import { Card, Input, Avatar, Upload, message as antMessage } from "antd";
-import {
-  SearchOutlined,
-  SendOutlined,
-  PaperClipOutlined,
-  MoreOutlined,
-  SmileOutlined,
-} from "@ant-design/icons";
+import { MoreOutlined } from "@ant-design/icons";
 
 import searchIcon from "@/assets/search.svg";
 import msgStats from "@/assets/msg-stats.svg";
@@ -21,6 +15,7 @@ const ChatPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [chatMessages, setChatMessages] = useState({});
   const fileInputRef = useRef(null);
+  const messagesEndRef = useRef(null);
 
   // Sample chat data - add more chats as needed
   const allChats = [
@@ -258,12 +253,21 @@ const ChatPage = () => {
     ? getMessagesForChat(selectedChat.id)
     : [];
 
+  useEffect(() => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  }, [selectedChat, currentMessages.length]);
+
+
   return (
     <section className="chat_page">
       <Card className="content_card">
         <div className="content_wrap">
           {/* Chat List */}
-          <div className="chat_list">
+          <div className={`chat_list ${selectedChat ? "hidden" : ""}`}>
             <div className="chat_list_header">
               <label htmlFor="searchInput">
                 <img src={searchIcon} alt="Search" />
@@ -283,9 +287,8 @@ const ChatPage = () => {
                 filteredChats.map((chat) => (
                   <div
                     key={chat.id}
-                    className={`chat_item ${
-                      selectedChat?.id === chat.id ? "active" : ""
-                    }`}
+                    className={`chat_item ${selectedChat?.id === chat.id ? "active" : ""
+                      }`}
                     onClick={() => handleChatSelect(chat)}
                   >
                     <div className="chat_avatar">
@@ -348,9 +351,8 @@ const ChatPage = () => {
                   {currentMessages.map((msg) => (
                     <div
                       key={msg.id}
-                      className={`message_item ${
-                        msg.sender === "me" ? "my_message" : "other_message"
-                      }`}
+                      className={`message_item ${msg.sender === "me" ? "my_message" : "other_message"
+                        }`}
                     >
                       {msg.sender === "other" && (
                         <div className="message_avatar">
@@ -403,6 +405,7 @@ const ChatPage = () => {
                       </div>
                     </div>
                   ))}
+                  <div ref={messagesEndRef} />
                 </div>
 
                 {/* Message Input */}

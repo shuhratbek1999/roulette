@@ -39,6 +39,7 @@ const MarketDetailPage = () => {
                 width={56}
                 height={56}
                 style={{ borderRadius: "100px" }}
+                className="avatar"
               />
               <h4>
                 {item.name}

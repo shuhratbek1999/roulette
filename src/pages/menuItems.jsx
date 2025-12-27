@@ -368,6 +368,7 @@ const menuItems = [
   {
     key: "designersID",
     path: `/main/designers/:id`,
+    messageId: "Дизайнеры",
     element: <DesignersDetailPage />,
     inSidebar: false,
   },

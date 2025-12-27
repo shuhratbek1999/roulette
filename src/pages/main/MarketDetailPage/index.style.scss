@@ -103,3 +103,30 @@
     background: none;
   }
 }
+
+
+@media (max-width: 776px) {
+  .market_detail {
+    .card_info{
+      padding: 16px;
+      .avatar{
+        width: 44px;
+        height: 44px;
+      }
+    }
+    .category_list {
+      span{
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+    .detail_tabs{
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .description{
+      gap: 12px;
+    }
+  }
+}

@@ -280,3 +280,27 @@
     }
   }
 }
+
+
+@media (max-width: 776px) {
+  .finance{
+    gap: 12px;
+    padding: 16px; 
+    .content_card {
+      h1{
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .finance_wrap {
+        .tabs{
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          button{
+            min-width: auto;
+          }
+        }
+      }
+    }
+  }
+}

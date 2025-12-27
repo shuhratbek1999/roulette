@@ -1,4 +1,7 @@
 .designers_detail {
+  .prev_page{
+    margin-bottom: 24px;
+  }
   .designers_info{
     display: flex;
     align-items: start;
@@ -138,6 +141,58 @@
       font-size: 16px;
       line-height: 24px;
       color: #F9F6FB;
+    }
+  }
+}
+
+
+@media screen and (max-width: 776px) {
+  .designers_detail {
+    padding: 16px 0;
+    .content_card{
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .ant-card .ant-card-body{
+      padding: 0;
+    }
+    .prev_page{
+      display: none;
+    }
+    .detail_tabs{
+      margin-bottom: 0;
+    }
+    .designers_info {
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 16px;
+      .designers_slide {
+        max-width: 100%;
+        .swiper-slide{
+          width: 100% !important;   
+          height: 375px;
+          img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+    }
+    .info_wrap{
+      padding: 0px 16px;
+    }
+    .card_info{
+      padding: 16px;
+      .avatar{
+        width: 44px;
+        height: 44px;
+      }
+    }
+    .description{
+      gap: 12px;
+      padding: 0px 16px;
     }
   }
 }

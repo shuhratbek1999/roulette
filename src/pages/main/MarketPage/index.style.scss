@@ -87,3 +87,49 @@
     }
   }
 }
+
+
+
+@media (max-width: 776px) {
+  .market {
+    .content_card {
+      background: none;
+      border-radius: 0;
+      h5,
+      h1{
+        display: none;
+      }
+      .category_list{
+        flex-wrap: nowrap;
+        overflow: auto;
+        margin-bottom: 16px;
+        &::-webkit-scrollbar{
+          display: none;
+        }
+        button{
+          white-space: nowrap;
+          font-size: 14px;
+          line-height: 20px;
+        }
+      }
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        .card{
+          .top {
+            .avatar{
+              width: 44px;
+              height: 44px;
+            }
+          }
+          .card_category {
+            span{
+              font-size: 14px;
+              line-height: 20px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
