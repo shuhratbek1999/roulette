@@ -8,6 +8,7 @@
   justify-content: center;
   z-index: 999;
   padding: 16px;
+  overflow: hidden;
 
   &__content {
     background: #1C1C1E;
@@ -24,8 +25,13 @@
   &__header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-
+    align-items: start;
+    .clear_tab{
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #9C66FF;
+    }
     h3 {
       font-weight: 600;
       font-size: 18px;
@@ -40,6 +46,15 @@
       font-size: 20px;
       cursor: pointer;
       color: #F9F6FB;
+    }
+  }
+
+  .page_modal__body{
+    overflow: auto;
+    height: 60vh;
+    max-height: fit-content;
+    &::-webkit-scrollbar{
+      display: none;
     }
   }
 
@@ -79,5 +94,30 @@
   to {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+
+
+@media screen and (max-width: 776px) {
+  .page_modal {
+    align-items: end;
+    padding: 16px 0 0 0;
+    &__content{
+      position: relative;
+      max-width: 100%;
+      border-radius: 24px 24px 0 0;
+      &::after{
+        content: '';
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: #FFFFFF29;
+        border-radius: 24px;
+      }
+    }
   }
 }

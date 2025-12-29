@@ -1,10 +1,42 @@
 .roulets_detail {
-
+  overflow-x: hidden;
   .detail_body {
     grid-template-columns: 1fr 1fr;
     display: grid;
     gap: 16px;
     margin-top: 24px;
+
+    .winners_link{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px;
+      border-radius: 16px;
+      background: #2C2B30;
+      margin-bottom: 16px;
+      .title{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        .icon{
+          width: 40px;
+          height: 40px;
+          border-radius: 100%;
+          background: #9C66FF29;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        h4{
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 24px;
+          color: #F9F6FB  ;
+        }
+      }
+    }
 
     .card {
       padding: 16px;
@@ -360,13 +392,19 @@
 }
 
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 776px) {
   .roulets_detail{
+    .detail_body{
+      grid-template-columns: 1fr;
+    }
     .content_card{
       background: transparent;
     }
     .prev_page button{
       display: none;
     }  
+    .form_container{
+      max-width: 100%;
+    }
   }
 }

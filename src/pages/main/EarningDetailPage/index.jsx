@@ -1,20 +1,27 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Card } from "antd";
+import { Card, Input } from "antd";
 import "./index.style.scss";
+import PageModal from "@/components/PageModal";
 import caretRight from "../../../assets/caret-right.svg";
 import caretLeft from "../../../assets/caret-left.svg";
 import earningData from "../../../data/earningData";
-import EarningModal from "./EarningModal";
 
 const EarningDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const item = earningData.find((el) => el.id === Number(id));
 
   if (!item) return <h2>Загрузка не найден</h2>;
+
+  const handleSubmit = () => {
+    setOpen(false);
+    // navigate("/main/roulets/create");
+  };
+
 
   return (
     <>
@@ -32,7 +39,7 @@ const EarningDetailPage = () => {
             <img className="banner" src={item.img} />
 
             <div className="detail_tabs">
-              <button onClick={() => setIsModalOpen(true)}>
+              <button onClick={() => setOpen(true)}>
                 <h4>
                   <div className="icon">
                     <svg
@@ -77,7 +84,22 @@ const EarningDetailPage = () => {
         </div>
       </section>
 
-      {isModalOpen && <EarningModal onClose={() => setIsModalOpen(false)} />}
+      {/* {isModalOpen && <EarningModal onClose={() => setIsModalOpen(false)} />} */}
+      <PageModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        onSubmit={handleSubmit}
+        title="Отправить созданного бота?"
+        submitText="Отправить"
+        closeText="Назад"
+      >
+        <div className="earning_modal">
+          <div className="inp_group">
+            <input placeholder="Логин бота (формата @botname)" />
+            <input placeholder="API ключ бота" />
+          </div>
+        </div>
+      </PageModal>
     </>
   );
 };

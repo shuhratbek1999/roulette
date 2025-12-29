@@ -9,6 +9,7 @@ const PageModal = ({
   children,
   submitText,
   closeText,
+  clearTab,
 }) => {
   if (!isOpen) return null;
 
@@ -22,7 +23,11 @@ const PageModal = ({
       >
         {/* HEADER */}
         <div className="page_modal__header">
-          <div style={{ width: "10px" }}></div>
+          {clearTab && (
+            <button className="clear_tab" onClick={clearTab.onClick}>
+              {clearTab.text}
+            </button>
+          )}
           <h3>{title}</h3>
           <button className="close_btn" onClick={onClose}>
             ✕

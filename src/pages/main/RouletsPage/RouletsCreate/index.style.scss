@@ -1,6 +1,5 @@
 .roulets_detail {
   min-height: 100vh;
-  background: #000000;
   padding: 0;
 
   // Top section
@@ -417,7 +416,7 @@
 }
 
 // Responsive Design
-@media (max-width: 768px) {
+@media (max-width: 776px) {
   .roulets_detail {
     .content_wrap {
       .content_card {
@@ -441,11 +440,16 @@
 
     .form_container {
       gap: 12px;
+      max-width: 100%;
     }
     .prev_page h1{
       font-size: 16px;
       line-height: 24px;
       text-align: center;
+    }
+    .submit_button{
+      max-width: 100%;
+      width: 100%;
     }
   }
 }

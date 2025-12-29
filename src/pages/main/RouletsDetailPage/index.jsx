@@ -4,9 +4,11 @@ import { Card } from "antd";
 import "./index.style.scss";
 import PageModal from "@/components/PageModal";
 import caretLeft from "../../../assets/caret-left.svg";
+import caretRight from "../../../assets/caret-right.svg";
 import avatar from "../../../assets/swap-avatar.png";
 import avatarMini from "../../../assets/avatar-mini.png";
 import copyIcon from "../../../assets/copy-icon.svg";
+import diceIcon from "../../../assets/dice.svg";
 
 import { ROULETS_DATA } from "../../../data/rouletsData";
 import CopyModal from "../../../components/CopyModal";
@@ -62,6 +64,15 @@ const RoultsDetailPage = () => {
           <div className="detail_body">
             {/* LEFT */}
             <div className="left">
+              <Link to="" className="winners_link">
+                <div className="title">
+                  <div className="icon">
+                    <img src={diceIcon} alt="Dice icon" />
+                  </div>
+                  <h4>Как выбираются победители?</h4>
+                </div>
+                <img src={caretRight} alt="Caret right" />
+              </Link>
               <div className="card">
                 {/* TOP */}
                 <div className="card_top">

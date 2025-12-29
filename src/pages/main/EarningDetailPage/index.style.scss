@@ -60,6 +60,30 @@
   }
 }
 
+.earning_modal{
+  width: 100%;
+  border-radius: 24px;
+  .inp_group{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    input{
+      padding: 18px 12px;
+      border-radius: 16px;
+      background: #2C2B30;
+      width: 100%;
+      font-family: Manrope;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      color: #FDFDFD;
+      &::placeholder{
+        color: #F9F6FBA3;
+      }
+    }
+  }
+}
 
 
 @media screen and (max-width: 776px) {

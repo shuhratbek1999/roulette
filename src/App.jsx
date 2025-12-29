@@ -6,6 +6,7 @@ import { QueryClient } from "react-query";
 import AppLayout from "./layouts/index";
 import { LanguageProvider, LOCALES } from "./i18n";
 import ReactQueryProvider from "./Providers/react-query";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -13,6 +14,7 @@ function App() {
   return (
     <ReactQueryProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <LanguageProvider defaultLocale={LOCALES.UZBEK}>
           <ConfigProvider
             theme={{
