@@ -161,7 +161,10 @@
   .shop_reviews{
     display: flex;
     flex-direction: column-reverse;
-    gap: 16px;
+    gap: 12px;
+    .reviews_left{
+      gap: 12px;
+    }
     .reviews_right{
       position: static;    
       display: flex;

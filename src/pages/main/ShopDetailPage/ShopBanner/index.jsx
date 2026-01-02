@@ -1,16 +1,18 @@
 import React, { useState } from "react";
 import "./index.style.scss";
 import { Card } from "antd";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import shopData from "../../../../data/shopData";
 
 import caretLeft from "../../../../assets/caret-left.svg";
 import smsIcon from "../../../../assets/sms-icon.svg";
 import starIcon from "../../../../assets/star-filled.svg";
-import shopBanner from "../../../../assets/shop-banner.png";
-import avatarBanner from "../../../../assets/avatar-banner.png";
 
 const ShopBanner = () => {
   const navigate = useNavigate();
+  const { id } = useParams();
+
+  const item = shopData.find((el) => el.id === Number(id));
 
   return (
     <Card className="content_card">
@@ -24,13 +26,13 @@ const ShopBanner = () => {
         </div>
 
         <div className="banner_wrap">
-          <img src={shopBanner} alt="Banner" className="banner_img" />
+          <img src={item.banner} alt="Banner" className="banner_img" />
           <div className="banner_info">
             <Link to="" className="box">
-              <img src={avatarBanner} alt="Avatar" />
+              <img src={item.avatar} alt="Avatar" />
               <div className="box_text">
-                <h2>Прометей</h2>
-                <p>Спустился с небес к тебе</p>
+                <h2>{item.name}</h2>
+                <p>{item.text}</p>
               </div>
             </Link>
             <Link to="" className="sms_btn">
@@ -42,12 +44,12 @@ const ShopBanner = () => {
             <div className="item">
               <h2>
                 <img src={starIcon} alt="Star" />
-                4.7
+                {item.rating}
               </h2>
-              <p>3000+ отзывов</p>
+              <p>{item.reviews} отзывов </p>
             </div>
             <div className="item">
-              <h2>6000+</h2>
+              <h2>{item.order}</h2>
               <p>Заказов</p>
             </div>
           </div>

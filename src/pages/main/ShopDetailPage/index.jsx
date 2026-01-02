@@ -1,108 +1,136 @@
 import React, { useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
-import { Card } from "antd";
 import "./index.style.scss";
-import ShopData from "../../../data/shopData";
-import caretLeft from "../../../assets/caret-left.svg";
-import caretDown from "../../../assets/caret-down2.svg";
-import starIcon from "../../../assets/star-filled.svg";
-import heartFilled from "../../../assets/heart-filled.svg";
-import heartAdd from "../../../assets/heart-add.svg";
-import ShopReviews from "../ShopPage/ShopReviews";
-import ShopBasket from "./ShopBasket";
+import { Card } from "antd";
+import ProductCard from "@/components/ProductCard";
+import ShopRules from "./ShopRules";
+import ShopReviews from "./ShopReviews";
+import ShopBanner from "./ShopBanner";
+import RouletsCards from "../../../components/RouletteCards";
+import PageModal from "../../../components/PageModal";
+import CustomSelect from "../../../components/CustomSelect";
+import CustomInputTags from "../../../components/CustomInputTags";
 
 const ShopDetailPage = () => {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const [liked, setLiked] = useState(false); 
-  const [showFullDescription, setShowFullDescription] = useState(false);
+  const [activeTab, setActiveTab] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [focusState, setFocusState] = useState({});
+  const [productTags, setProductTags] = useState([]);
 
-  const toggleDescription = () => {
-    setShowFullDescription((prev) => !prev);
+  // Tabs
+  const tabs = [
+    { label: "Товары", component: <ProductCard /> },
+    { label: "Отзывы", component: <ShopReviews /> },
+    { label: "Правила", component: <ShopRules /> },
+    { label: "Рулетки", component: <RouletsCards /> },
+  ];
+
+  // Form data
+  const [formData, setFormData] = useState({
+    productTags: [],
+    city: "",
+    district: "",
+  });
+
+  /* HANDLERS */
+  const handleFocus = (key) =>
+    setFocusState((prev) => ({ ...prev, [key]: true }));
+
+  const handleBlur = (key) =>
+    setFocusState((prev) => ({ ...prev, [key]: false }));
+
+  const handleFormChange = (field, value) =>
+    setFormData((prev) => ({ ...prev, [field]: value }));
+
+
+  /* SELECT OPTIONS */
+  const CITY_OPTIONS = [
+    { value: "barnaul", label: "Барнаул" },
+    { value: "moscow", label: "Москва" },
+  ];
+
+  const DISTRICT_OPTIONS = [
+    { value: "industrial", label: "Индустриальный район" },
+    { value: "industrial2", label: "Индустриальный 2" },
+  ];
+
+  // Submit handler
+  const handleSubmit = () => {
+    setProductTags([]);
+    setFormData({
+      city: "",
+      district: "",
+    });
+    setOpen(false);
   };
-
-  const toggleHeart = () => {
-    setLiked(!liked);
+  const clearTab = () => {
+    setProductTags([]);
+    setFormData({
+      city: "",
+      district: "",
+    });
   };
-
-  const item = ShopData.find((el) => el.id === Number(id));
-
-  if (!item) {
-    return <h2>Товар не найден</h2>;
-  }
 
   return (
-    <section className="market_detail">
+    <section className="shop_detail">
       <div className="content_wrap">
-        <Card className="content_card bg-none">
-          {/* TOP SECTION */}
-          <div className="prev_page">
-            <button onClick={() => navigate(-1)}>
-              <img src={caretLeft} alt="caret Down" />
-              Назад
-            </button>
-          </div>
-
-          <div className="market_breadcrumb">
-            <Link onClick={() => navigate(-1)}>Прометей</Link>
-            <span>/</span>
-            <h1>{item.name}</h1>
-          </div>
-
-          {/* CARD INFO */}
-          <div className="card_wrap">
-            <div className="product_img relative">
-              <button className="heart absolute top-2 right-2" onClick={toggleHeart}>
-                <img
-                  src={liked ? heartFilled : heartAdd}
-                  alt={liked ? "heart filled" : "heart add"}
-                />
-              </button>
-
-              <img
-                src={item.banner}
-                alt="Shop banner"
-                className="banner_img"
-              />
-            </div>
-            {/* DESCRIPTION */}
-            <div className="info">
-              <div className="top">
-                <h2>{item.name}</h2>
-                <div className="rating">
-                  <img src={starIcon} alt="starIcon" width={20} height={20} />
-                  <span className="rating_num">{item.rating}</span>
-                  <span className="reviews_num">{item.reviews}</span>
-                </div>
-              </div>
-              <div className="description_wrap">
-                <div className="description">
-                  {item.description
-                    .slice(0, showFullDescription ? item.description.length : 1) 
-                    .map((desc, index) => (
-                      <p key={index}>{desc}</p>
-                    ))
-                  }
-                </div>
-                <button className="more" onClick={toggleDescription}>
-                  {showFullDescription ? "Скрыть" : "Показать полностью"}
-                  <img src={caretDown} alt="caret down" width={20} height={20}
-                    style={{
-                      transform: showFullDescription ? "rotateX(180deg)" : "rotateX(0deg)",
-                    }}
-                  />
-                </button>
-              </div>
-            </div>
-          </div>
-        </Card>
-
-        <ShopBasket />
-        
+        <ShopBanner />
+        <button className="filter_btn" onClick={() => setOpen(true)}>Фильтры</button>
         <Card className="content_card">
-          <ShopReviews />
+          <div className="category_tabs">
+            {tabs.map((tab, index) => (
+              <button
+                key={index}
+                className={`tab ${activeTab === index ? "active" : ""}`}
+                onClick={() => setActiveTab(index)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div className="content">
+            {tabs[activeTab].component}
+          </div>
         </Card>
       </div>
+
+      <PageModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        onSubmit={handleSubmit}
+        title="Фильтры"
+        submitText="Сохранить"
+        clearTab={{
+          text: "Сбросить",
+          onClick: clearTab,
+        }}
+      >
+        <div className="filter_selects">
+          <CustomInputTags
+            label="Товары"
+            value={productTags}
+            onChange={setProductTags}
+          />
+
+          <CustomSelect
+            label="Город"
+            value={formData.city}
+            focused={focusState.city}
+            onChange={(v) => handleFormChange("city", v)}
+            onFocus={() => handleFocus("city")}
+            onBlur={() => handleBlur("city")}
+            options={CITY_OPTIONS}
+          />
+          <CustomSelect
+            label="Любой район"
+            value={formData.district}
+            focused={focusState.district}
+            onChange={(v) => handleFormChange("district", v)}
+            onFocus={() => handleFocus("district")}
+            onBlur={() => handleBlur("district")}
+            options={DISTRICT_OPTIONS}
+          />
+        </div>
+      </PageModal>
     </section>
   );
 };

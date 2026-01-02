@@ -1,8 +1,12 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation  } from 'react-router-dom'
 import React from 'react'
 import './index.style.scss'
 
 export default function PageMenu() {
+  const location = useLocation(); // hozirgi URL ni olish
+
+  // Funksiya: agar hozirgi path /main/shop yoki /main/product/:id bo'lsa
+  const isShopActive = location.pathname.startsWith('/main/shop') || location.pathname.startsWith('/main/product');
   return (
     <div className='menu'>
       <div className="tabs">
@@ -16,7 +20,7 @@ export default function PageMenu() {
           Главная
         </NavLink>
         <NavLink to="/main/shop"
-          className={({ isActive }) => (isActive ? "active" : "")}
+          className={() => (isShopActive ? "active" : "")} 
         >
           <svg
             width="24"

@@ -1,163 +1,77 @@
-.market_detail {
+.shop_detail{
   .content_wrap{
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
-  .prev_page {
-    margin-bottom: 24px;
-  }
-  .market_breadcrumb{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-    h1,
-    span,
-    a{
-      font-weight: 700;
-      font-size: 24px;
-      line-height: 32px;
-      color: #FAFAFA;
-    }
-    h1{
-      color: #F9F6FBA3;
-    }
-  }
-  .description{
+  .content_card{
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    p{
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 24px;
-      color: #F9F6FB;
+    .ant-card-body{
+      padding: 0;
     }
-  }
-  .more{
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 20px;
-    color: #9C66FF;
-    max-width: fit-content;
-    margin: 4px auto 0;
-  }
-
-  .card_wrap{
-    display: flex;
-    align-items: start;
-    gap: 16px;
-    .product_img{
-      position: relative;
-      .heart{
-        position: absolute;
-        top: 16px;
-        right: 16px;
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-        background: #1C1C1EA3;
-        backdrop-filter: blur(40px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
+    .content{
+      padding: 24px;
     }
-    .banner_img{
-      height: 375px;
-      min-width: 375px;
-      max-width: 375px;
-      object-fit: cover;
-      border-radius: 24px;
-    }
-    .info{
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      .top{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        h2{
-          font-weight: 600;
-          font-size: 22px;
-          line-height: 28px;
-          color: #F9F6FB;
-        }
-        .rating{
-          display: flex;
-          align-items: center;
-          gap: 2px;
-          .rating_num{
-            font-size: 14px;
-            line-height: 20px;
-            color: #F9F6FB;
-          }
-          .reviews_num{
-            font-size: 12px;
-            line-height: 16px;
-            color: #F9F6FBA3;
-            margin-left: 2px;
-          }
+    .category_tabs{
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      .tab{
+        width: 100%;
+        padding: 12px;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 24px;
+        color: #F9F6FBA3;
+        border-bottom: 1px solid #F9F6FB14;
+        &:hover,
+        &.active{
+          color: #9C66FF;
+          border-bottom: 1px solid #9C66FF;
         }
       }
     }
   }
-}
-
-
-@media (max-width: 1050px) {
-  .market_detail {
-    .card_wrap{
-      flex-direction: column;
-      gap: 20px;
-    }
+  .filter_btn{
+    padding: 6px 12px;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    color: #F9F6FB;
+    border-radius: 100px;
+    background: #9C66FF;
+  }
+  .filter_selects{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 }
+
+
 
 @media (max-width: 776px) {
-  .market_detail{
-    padding: 16px;
-    .prev_page,
-    .market_breadcrumb{
-      display: none;
-    }
-    .card_wrap {
-      .product_img{
-        width: 100%;
-      }
-      .banner_img{
-        width: 100%;
-        max-width: 100%;
-        min-width: auto;
-      }
-      .info{
-        padding: 16px;
-        border-radius: 24px;
-        background: #1C1C1E;
-        .top{
-          h2 {
-            font-size: 18px;
-            color: #F9F6FB;
+  .shop_detail {
+    padding-top: 20px;
+    .content_wrap{
+      gap: 0;
+      .content_card{
+        background: none;
+        border-radius: 24px 24px 0 0;
+        &:nth-child(2){
+          border-radius: 0 0 24px 24px;
+          background: none;
+        }
+        .category_tabs{
+          background: #1C1C1E;
+          .tab{
+            padding: 8px 14px;
           }
         }
+        .content {
+          padding: 20px 16px;
+        }
       }
-    }
-    .content_card.bg-none{
-      background: none;
-      padding: 0;
-      .ant-card-body{
-        padding: 0;
-        background: none;
-      }
-    }
-    .description{
-      gap: 12px;
     }
   }
 }

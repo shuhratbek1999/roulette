@@ -37,15 +37,14 @@ const ShopCard = () => {
             <img src={item.banner} alt="market avatar" className="avatar" />
 
             <div className="info">
-              <span>
+              <h4>
                 {item.name}
-              </span>
+              </h4>
+              <p>{item.text}</p>
               <div className="rating">
                 <img src={starIcon} alt="Star icon" />
                 <b>{item.rating}</b>
-                <span>{item.reviews}</span>
               </div>
-              <p>{item.text}</p>
             </div>
           </Link>
         ))}

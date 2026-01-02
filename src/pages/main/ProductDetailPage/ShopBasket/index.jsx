@@ -93,7 +93,7 @@ const ShopBasket = () => {
 
   /* RENDER */
   return (
-    <Card className="content_card">
+    <Card className="content_card bg-none">
       <div className="shop_basket">
         {/* TABS */}
         <div className="basket_tab">
