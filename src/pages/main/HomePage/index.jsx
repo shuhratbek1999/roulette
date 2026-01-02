@@ -9,6 +9,7 @@ import homeCardImg4 from '@/assets/home__card-img4.png'
 import homeCardImg5 from '@/assets/home__card-img5.png'
 import homeCardImg6 from '@/assets/home__card-img6.png'
 import homeCardImg7 from '@/assets/home__card-img7.png'
+import homeCardImg8 from '@/assets/home__card-img8.png'
 import { Link } from 'react-router-dom'
 
 export default function HomePage() {
@@ -41,35 +42,40 @@ export default function HomePage() {
             <div className="cards">
               <Link to={"/main/news"} className="card mini">
                 <h4>Новости</h4>
-                <img src={homeCardImg1} alt="homeCardImg1" />
+                <img src={homeCardImg1} alt="homeCardImg1" width={64} height={90} />
               </Link>
               <Link to={"/main/swap"} className="card">
                 <h4>Обменники</h4>
-                <img src={homeCardImg2} alt="homeCardImg2" />
+                <img src={homeCardImg2} alt="homeCardImg2" width={94} height={132} />
               </Link>
-              <Link to={"/main/earnings"} className="card">
+              <Link to={"/main/earnings"} className="card mini">
                 <h4>Заработок</h4>
-                <img src={homeCardImg3} alt="homeCardImg3" />
+                <img src={homeCardImg3} alt="homeCardImg3" width={64} height={90} />
+              </Link>
+              <Link to={"/main/finance"} className="card">
+                <h4>Финансы</h4>
+                <img src={homeCardImg7} alt="homeCardImg7" width={94} height={132} />
               </Link>
             </div>
             <div className="cards">
               <Link to={"/main/market"} className="card">
                 <h4>Барахолка</h4>
-                <img src={homeCardImg4} alt="homeCardImg4" />
+                <img src={homeCardImg4} alt="homeCardImg4" width={94} height={132} />
               </Link>
               <Link to={"/main/designers"} className="card mini">
                 <h4>Дизайнеры</h4>
-                <img src={homeCardImg5} alt="homeCardImg5" />
+                <img src={homeCardImg5} alt="homeCardImg5" width={64} height={90} />
               </Link>
               <Link to={"/main/users"} className="card">
                 <h4>Пользователи</h4>
-                <img src={homeCardImg6} alt="homeCardImg6" />
+                <img src={homeCardImg6} alt="homeCardImg6" width={94} height={132} />
+              </Link>
+              <Link to={""} className="card mini">
+                <h4>Мои заказы</h4>
+                <img src={homeCardImg8} alt="homeCardImg8" width={64} height={90} />
               </Link>
             </div>
-            <Link to={"/main/finance"} className="card full mini">
-              <h4>Финансы</h4>
-              <img src={homeCardImg7} alt="homeCardImg7" />
-            </Link>
+            
           </div>
         </div>
       </section>
