@@ -21,24 +21,27 @@
       color: #F9F6FB;
       border: 1.5px solid #9C66FF;
       border-radius: 100px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
 
       &:hover {
         background: #9C66FF;
 
         span {
+          display: block;
           opacity: 1;
         }
       }
-
       span {
-        position: absolute;
-        top: 50%;
-        right: 10px;
-        transform: translateY(-50%);
+        // position: absolute;
+        // top: 50%;
+        // right: 10px;
+        // transform: translateY(-50%);
         background: #9C66FF;
         width: 24px;
         height: 24px;
-        display: flex;
+        display: none;
         align-items: center;
         justify-content: center;
         opacity: 0;

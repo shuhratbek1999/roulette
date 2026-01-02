@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import starIcon from "../../../../assets/star-filled.svg";
-import xIcon from "../../../../assets/x-icon.svg";
-import shopData from "../../../../data/shopData";
+import starIcon from "../../assets/star-filled.svg";
+import xIcon from "../../assets/x-icon.svg";
+import shopData from "../../data/shopData";
 import "./index.style.scss";
 
 const ShopCard = () => {

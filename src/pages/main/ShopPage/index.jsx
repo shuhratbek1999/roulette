@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./index.style.scss";
 import { Card } from "antd";
-import ShopCard from "./ShopCard";
+import ShopCard from "@/components/ShopCard";
 import ShopRules from "./ShopRules";
 import ShopReviews from "./ShopReviews";
 import ShopBanner from "./ShopBanner";
@@ -26,6 +26,7 @@ const ShopPage = () => {
 
   // Form data
   const [formData, setFormData] = useState({
+    productTags: [],
     city: "",
     district: "",
   });
@@ -62,6 +63,7 @@ const ShopPage = () => {
     setOpen(false);
   };
   const clearTab = () => {
+    setProductTags([]);
     setFormData({
       city: "",
       district: "",
