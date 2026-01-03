@@ -11,7 +11,7 @@ const NotificationModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   const handleMarkAllRead = () => {
-    markAllRead();        // ✅ TO‘G‘RI
+    markAllRead();  
     setConfirmOpen(false);
     onClose();
   };

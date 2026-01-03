@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./index.style.scss";
 import searchIcon from "@/assets/search.svg";
 
 const CityModal = ({ isOpen, onClose, onSelectCity, currentCity }) => {
-  const [searchQuery, setSearchQuery] = React.useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [show, setShow] = useState(false);
 
   const cities = [
     "Тверь",
@@ -29,12 +30,25 @@ const CityModal = ({ isOpen, onClose, onSelectCity, currentCity }) => {
     onClose();
   };
 
+  // show class add
+  useEffect(() => {
+    if (isOpen) {
+      const timer = setTimeout(() => setShow(true), 10);
+      return () => clearTimeout(timer);
+    } else {
+      setShow(false);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
-    <section className="city_modal" onClick={onClose}>
+    <section className={`city_modal ${show ? "show" : ""}`} onClick={onClose}>
       <div className="container">
-        <div className="city_modal__content" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="city_modal__content"
+          onClick={(e) => e.stopPropagation()}
+        >
           {/* HEADER */}
           <div className="city_modal__header">
             <div style={{ width: "10px" }}></div>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./index.style.scss";
 
 const PageModal = ({
@@ -11,12 +11,26 @@ const PageModal = ({
   closeText,
   clearTab,
 }) => {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      const timer = setTimeout(() => setShow(true), 10);
+      return () => clearTimeout(timer);
+    } else {
+      setShow(false);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const showFooter = submitText || closeText;
 
   return (
-    <section className="page_modal" onClick={onClose}>
+    <section
+      className={`page_modal ${show ? "show" : ""}`}
+      onClick={onClose}
+    >
       <div
         className="page_modal__content"
         onClick={(e) => e.stopPropagation()}

@@ -103,10 +103,17 @@
   .page_modal {
     align-items: end;
     padding: 16px 0 0 0;
+    &.show{
+      .page_modal__content{
+        margin-bottom: 0;
+      }  
+    }
     &__content{
       position: relative;
       max-width: 100%;
       border-radius: 24px 24px 0 0;
+      margin-bottom: -200px;
+      transition: .3s ease all;
       &::after{
         content: '';
         position: absolute;
