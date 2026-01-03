@@ -10,7 +10,6 @@ import earningData from "../../../data/earningData";
 const EarningDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  // const [isModalOpen, setIsModalOpen] = useState(false);
   const [open, setOpen] = useState(false);
 
   const item = earningData.find((el) => el.id === Number(id));
@@ -19,7 +18,6 @@ const EarningDetailPage = () => {
 
   const handleSubmit = () => {
     setOpen(false);
-    // navigate("/main/roulets/create");
   };
 
 
