@@ -11,7 +11,6 @@ const Sidebar = () => {
   const location = useLocation();
   const pathname = location.pathname;
 
-  // SHOP uchun umumiy active logic
   const isShopActive =
     pathname === "/main/shop" ||
     pathname.startsWith("/main/shop/") ||
