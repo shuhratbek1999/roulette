@@ -28,9 +28,11 @@ const Sidebar = () => {
               <Menu key={item.key} selectable={false}>
                 <NavLink
                   to={item.path}
-                  className={() =>
+                  className={({ isActive }) =>
                     `menuTab ${
-                      item.key === "shop" && isShopActive ? "active" : ""
+                      isActive || (item.key === "shop" && isShopActive)
+                        ? "active"
+                        : ""
                     }`
                   }
                 >
