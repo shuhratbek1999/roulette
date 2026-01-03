@@ -51,6 +51,18 @@
         background: #1C1C1E;
         min-height: 150px;
         overflow: hidden;
+        &::after{
+          content: '';
+          position: absolute;
+          bottom: -233px;
+          right: -233px;
+          width: 233px;
+          height: 233px;
+          background: #BE9AFF;
+          // backdrop-filter: blur(200px);
+          filter: blur(200px);
+          pointer-events: none;
+        }
         &:hover{
           background: #1c1c1ea4;
         }
@@ -64,8 +76,11 @@
           position: absolute;
           bottom: 0;
           right: 0;
+          z-index: 1;
         }
         h4{
+          position: relative;
+          z-index: 1;
           font-weight: 600;
           font-size: 16px;
           line-height: 24px;

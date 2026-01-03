@@ -20,6 +20,7 @@ import RouletsCreatePage from "./main/RouletsPage/RouletsCreate";
 import HomePage from "./main/HomePage";
 import ProductDetailPage from "./main/ProductDetailPage";
 import ShopDetailPage from "./main/ShopDetailPage";
+import NotificationPage from "./main/NotificationPage";
 
 const RoleTypes = {
   superadmin: "superadmin",
@@ -539,6 +540,13 @@ const menuItems = [
     path: `/main/finance`,
     messageId: "Мои финансы",
     element: <FinancePage />,
+    inSidebar: false,
+  },
+  {
+    key: "notification",
+    path: `/main/notification`,
+    messageId: "Уведомления",
+    element: <NotificationPage />,
     inSidebar: false,
   },
 ];
