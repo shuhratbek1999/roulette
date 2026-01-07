@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./index.style.scss";
 import { Card } from "antd";
 import { Link } from "react-router-dom";
+import jwtAxios from "@/auth/jwt-api";
 
 import profileAvatar from "@/assets/profile-avatar.png";
 import usersAvatar from "@/assets/market_avatar.png";
@@ -9,33 +10,24 @@ import referalImg from "@/assets/referal-img.png";
 import locationIcon from "@/assets/location-icon.svg";
 import copyIcon from "@/assets/copy-icon.svg";
 import clockIcon from "@/assets/clock.svg";
-import successIcon from "@/assets/success-icon.svg";
 import CopyModal from "../../../components/CopyModal";
 
 const ProfilePage = () => {
+  const [profile, setProfile] = useState(null);
+  const [transactions, setTransactions] = useState([]);
   const [showCopyModal, setShowCopyModal] = useState(false);
+  const [selectedCity, setSelectedCity] = useState(null);
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.referralLink);
-      setShowCopyModal(true);
+  useEffect(() => {
+    fetchProfile();
+    fetchTransactions();
 
-      setTimeout(() => {
-        setShowCopyModal(false);
-      }, 2000);
-    } catch (err) {
-      console.error("Copy error:", err);
+    const savedCity = localStorage.getItem("selectedCity");
+    if (savedCity) {
+      setSelectedCity(JSON.parse(savedCity));
     }
-  };
+  }, []);
 
-  const [profile] = useState({
-    name: "CRZ MNK",
-    username: "@crazymonkey",
-    location: "Тверь",
-    referralLink: "link.com/useref link",
-    invitedFriends: 6,
-    earned: 250,
-  });
 
   const invitedUsers = [
     { name: "DOGtg", username: "@dogtguser", reward: null },
@@ -44,24 +36,74 @@ const ProfilePage = () => {
     { name: "DOGtg", username: "@dogtguser", reward: 50 },
   ];
 
+  // Copy referral link
+  const handleCopy = async () => {
+    if (!profile?.referralLink) return;
+    try {
+      await navigator.clipboard.writeText(profile.referralLink);
+      setShowCopyModal(true);
+      setTimeout(() => setShowCopyModal(false), 2000);
+    } catch (err) {
+      console.error("Copy error:", err);
+    }
+  };
+
+  // Fetch user profile
+  const fetchProfile = async () => {
+    try {
+      const res = await jwtAxios.post("/users/me");
+      if (res.data?.status) {
+        setProfile(res.data.user);
+      }
+    } catch (err) {
+      console.error("Profile fetch error:", err);
+    }
+  };
+
+  // Fetch transactions
+  const fetchTransactions = async () => {
+    try {
+      const res = await jwtAxios.get("/users/transactions/list", {
+        params: { page_size: 50, prev_id: 0 },
+      });
+      if (res.data?.status) {
+        setTransactions(res.data.transactions);
+      }
+    } catch (err) {
+      console.error("Transactions fetch error:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchProfile();
+    fetchTransactions();
+  }, []);
+
+
+  if (!profile) return <p>Loading...</p>;
+
   return (
     <section className="profile">
       {/* Profile info */}
       <Card className="content_card">
         <h1 className="profile_title">Мой профиль</h1>
         <div className="profile_info">
-          <img src={profileAvatar} alt="User profile avatar" className="avatar" />
+          <img
+            src={profile.photo || profileAvatar}
+            alt="User profile avatar"
+            className="avatar"
+          />
           <div className="profile_info-wrap">
             <div className="info">
               <div className="name">
-                <h3>{profile.name}</h3>
-                <span>{profile.username}</span>
+                <h3>{profile.username}</h3>
+                <span>{`@${profile.login}`}</span>
               </div>
               <Link to="/main/profile/edit">Редактировать</Link>
             </div>
             <button className="location">
               <img src={locationIcon} alt="Location icon" />
-              {profile.location}
+              {selectedCity?.name || "Не указано"}
             </button>
           </div>
         </div>
@@ -85,7 +127,7 @@ const ProfilePage = () => {
           <div className="referal_link">
             <p>Ваша реферальная ссылка</p>
             <div className="link_wrap">
-              <span>{profile.referralLink}</span>
+              <span>{profile.referralLink || "Нет ссылки"}</span>
               <button className="copy_btn" onClick={handleCopy}>
                 <img src={copyIcon} alt="Copy icon" />
               </button>
@@ -94,11 +136,11 @@ const ProfilePage = () => {
 
           <div className="boxs">
             <div className="box">
-              <b>{profile.invitedFriends} друзей</b>
+              <b>6 друзей</b>
               <span>Приглашено</span>
             </div>
             <div className="box">
-              <b>{profile.earned} ₽</b>
+              <b>250 ₽</b>
               <span>Заработано</span>
             </div>
           </div>
@@ -139,9 +181,7 @@ const ProfilePage = () => {
         </div>
       </Card>
 
-      {showCopyModal && (
-        <CopyModal />
-      )}
+      {showCopyModal && <CopyModal />}
     </section>
   );
 };

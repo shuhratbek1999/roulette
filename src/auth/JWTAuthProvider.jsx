@@ -1,208 +1,91 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import jwtAxios, { setAuthToken, setSiteId } from "./jwt-api";
-import { useNavigate } from "react-router-dom";
-import { notification } from "antd";
-import { defaultPage } from "../shared/const";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import jwtAxios, { setAuthToken } from "./jwt-api";
 
-const JWTDataContext = createContext({});
-const JWTActionsContext = createContext({});
+const AuthContext = createContext(null);
 
-export const useAuthDatas = () => useContext(JWTDataContext);
-export const useAuthActions = () => useContext(JWTActionsContext);
+export const JWTAuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
-const JWTAuthProvider = ({ children }) => {
-  const [userData, setUserData] = useState({
-    user: null,
-    isAuthenticated: false,
-    isLoading: true,
-  });
-
-  const navigate = useNavigate();
-
-  // refresh token orqali yangi access token olish
-  const refreshAccessToken = async () => {
-    try {
-      const refreshToken = localStorage.getItem("refresh_token");
-      if (!refreshToken) return null;
-
-      const res = await jwtAxios.post("/auth/refresh", {
-        refresh_token: refreshToken,
-      });
-
-      const { access_token, user } = res.data.result;
-      localStorage.setItem("token", access_token);
-      setAuthToken(access_token);
-
-      setUserData({
-        user,
-        isAuthenticated: true,
-        isLoading: false,
-      });
-
-      return access_token;
-    } catch (err) {
-      console.error("Refresh token xatosi:", err);
-      return null;
-    }
-  };
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    const getAuthUser = async () => {
-      let token = localStorage.getItem("token");
-
+    const initAuth = async () => {
       if (!token) {
-        setUserData({
-          user: null,
-          isLoading: false,
-          isAuthenticated: true, // agar login ishlashini hohlasang false qil -------------
-        });
+        setIsLoading(false);
         return;
       }
-
-      setAuthToken(token);
-
-      // Get user -----
       try {
-        const userRes = await jwtAxios.get("/auth/check-token");
-        const uData = localStorage.getItem("user");
-        setUserData({
-          user: uData ? JSON.parse(uData) : null,
-          isAuthenticated: true,
-          isLoading: false,
-        });
-        setSiteId(userRes?.data?.result?.user?.site_id);
+        setAuthToken(token);
+        const res = await jwtAxios.post("/users/me");
+        setUser(res.data.user);
+        setIsAuthenticated(true);
       } catch (err) {
-        if (err.response?.status === 401) {
-          console.error("Check token xatosi:", err);
-          const newToken = await refreshAccessToken();
-          if (!newToken) {
-            logout();
-          }
-        } else {
-          setUserData({
-            user: null,
-            isLoading: false,
-            isAuthenticated: false,
-          });
-        }
+        logout();
+      } finally {
+        setIsLoading(false);
       }
     };
-
-    getAuthUser();
+    initAuth();
   }, []);
 
-  // Login
-  const signInUser = async ({ login, password }) => {
-    setUserData((prev) => ({ ...prev, isLoading: true }));
+  const login = async (data) => {
+    const res = await jwtAxios.post("/users/auth", data);
+    const token = res.data.access_token;
 
+    localStorage.setItem("token", token);
+    setAuthToken(token);
+
+    const me = await jwtAxios.post("/users/me");
+    setUser(me.data.user);
+    setIsAuthenticated(true);
+
+    return true; 
+  };
+
+  const signUpUser = async (data) => {
     try {
-      const res = await jwtAxios.post("/auth/sign-in", {
-        login,
-        password,
-      });
+      const res = await jwtAxios.post("/users/reg", data);
 
-      const { access_token, refresh_token, user } = res.data.result;
+      const token = res.data.access_token;
+      if (token) {
+        localStorage.setItem("token", token);
+        setAuthToken(token);
 
-      // Tokenlarni saqlash
-      setAuthToken(access_token);
-      localStorage.setItem("token", access_token);
-      localStorage.setItem("refresh_token", refresh_token);
-      if (user?.role) {
-        localStorage.setItem("role", user.role);
-        localStorage.setItem("user", JSON.stringify(user));
+        const me = await jwtAxios.post("/users/me");
+        setUser(me.data.user);
+        setIsAuthenticated(true);
       }
 
-      setUserData({
-        user,
-        isAuthenticated: true,
-        isLoading: false,
-      });
-
-      navigate(defaultPage);
-    } catch (error) {
-      console.log(error);
-
-      notification.error({
-        message: error.response?.data?.message || "Login yoki parol noto‘g‘ri",
-      });
-
-      setUserData({
-        user: null,
-        isAuthenticated: false,
-        isLoading: false,
-      });
+      return res.data;
+    } catch (err) {
+      console.error("Registration xatosi:", err);
+      throw err;
     }
   };
 
-  // Logout
-  const logout = async () => {
-    setAuthToken();
-    setSiteId();
-
+  const logout = () => {
     localStorage.removeItem("token");
-    localStorage.removeItem("refresh_token");
-    localStorage.removeItem("role");
-    localStorage.removeItem("user");
-
-    setUserData({
-      user: null,
-      isLoading: false,
-      isAuthenticated: false,
-    });
-    navigate("/auth/login");
-  };
-
-  // refetchProfile
-  const refetchProfile = async () => {
-    try {
-      // const userRes = await jwtAxios.get("/auth/sign-in");
-
-      // setSiteId(userRes?.data?.result?.user?.site_id);
-      // setUserData({
-      //   user: userRes?.data?.result?.user,
-      //   isAuthenticated: true,
-      //   isLoading: false,
-      // });
-      // localStorage.setItem("role", user.role || "");
-
-      const userRes = await jwtAxios.get("/auth/sign-in");
-      const user = userRes?.data?.result?.user;
-
-      if (user) {
-        setSiteId(user.site_id);
-        setUserData({
-          user,
-          isAuthenticated: true,
-          isLoading: false,
-        });
-        localStorage.setItem("role", user.role || "");
-      }
-
-
-      return userRes;
-    } catch (error) {
-      console.error("Profile refetch xatosi:", error);
-      return null;
-    }
+    setAuthToken(null);
+    setUser(null);
+    setIsAuthenticated(false);
   };
 
   return (
-    <JWTDataContext.Provider
+    <AuthContext.Provider
       value={{
-        ...userData,
+        user,
+        isAuthenticated,
+        isLoading,
+        login,
+        logout,
+        signUpUser,
       }}
     >
-      <JWTActionsContext.Provider
-        value={{
-          signInUser,
-          logout,
-          refetchProfile,
-        }}
-      >
-        {children}
-      </JWTActionsContext.Provider>
-    </JWTDataContext.Provider>
+      {children}
+    </AuthContext.Provider>
   );
 };
 
-export default JWTAuthProvider;
+export const useAuthDatas = () => useContext(AuthContext);

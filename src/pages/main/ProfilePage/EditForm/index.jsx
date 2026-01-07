@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./index.style.scss";
-import { Card } from "antd";
+import { Card, message, Modal } from "antd";
 import { useNavigate } from "react-router-dom";
+import jwtAxios from "@/auth/jwt-api";
 
 import profileAvatar from "@/assets/profile-avatar.png";
 import caretLeft from "@/assets/caret-left.svg";
@@ -13,12 +14,12 @@ import smileIcon from "@/assets/smile-icon.svg";
 
 const ProfileEdit = () => {
   const navigate = useNavigate();
-  
+
   const [formData, setFormData] = useState({
-    displayName: "CRZ MNK",
-    oldPassword: "",
-    newPassword: "",
-    confirmPassword: "",
+    username: "",
+    old_password: "",
+    new_password: "",
+    new_password_repeat: "",
   });
 
   const [avatarPreview, setAvatarPreview] = useState(profileAvatar);
@@ -26,29 +27,57 @@ const ProfileEdit = () => {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  // Fetch profile to fill form
+  const fetchProfile = async () => {
+    try {
+      const res = await jwtAxios.post("/users/me");
+      if (res.data?.status) {
+        const user = res.data.user;
+        setFormData((prev) => ({ ...prev, username: user.username }));
+        setAvatarPreview(user.photo || profileAvatar);
+      }
+    } catch (err) {
+      console.error("Profile fetch error:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+
   const handleAvatarChange = (e) => {
     const file = e.target.files[0];
     if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setAvatarPreview(reader.result);
-      };
+      reader.onloadend = () => setAvatarPreview(reader.result);
       reader.readAsDataURL(file);
     }
   };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", formData);
+    try {
+      const payload = {
+        photo: avatarPreview,
+        username: formData.username,
+        old_password: formData.old_password,
+        new_password: formData.new_password,
+        new_password_repeat: formData.new_password_repeat,
+      };
+      const res = await jwtAxios.post("/users/set/profile", payload);
+      if (res.data?.status) {
+        message.success("Профиль обновлен успешно!");
+        navigate(-1);
+      }
+    } catch (err) {
+      console.error("Profile update error:", err);
+      message.error("Ошибка при обновлении профиля");
+    }
   };
 
   return (
@@ -63,10 +92,10 @@ const ProfileEdit = () => {
         </div>
 
         <form onSubmit={handleSubmit}>
-          {/* Avatar Upload */}
+          {/* Avatar */}
           <div className="avatar_section">
             <div className="avatar_wrapper">
-              <img src={avatarPreview} alt="Profile avatar" className="avatar" />
+              <img src={avatarPreview} alt="Avatar" className="avatar" />
               <label htmlFor="avatar-upload" className="camera_btn">
                 <img src={cameraIcon} alt="Upload" />
               </label>
@@ -78,97 +107,54 @@ const ProfileEdit = () => {
                 style={{ display: "none" }}
               />
             </div>
-            <span className="username">crazymonkey</span>
           </div>
 
-          {/* Display Name Input */}
+          {/* Username */}
           <div className="input_group">
-            <label htmlFor="displayName">
-              <img src={smileIcon} alt="Name" />
+            <label htmlFor="username">
+              <img src={smileIcon} alt="Username" />
             </label>
             <input
-              id="displayName"
+              id="username"
               type="text"
-              name="displayName"
-              value={formData.displayName}
+              name="username"
+              value={formData.username}
               onChange={handleInputChange}
-              placeholder="Отображаемое имя"
+              placeholder="Имя пользователя"
             />
           </div>
 
-          {/* Old Password Input */}
-          <div className="input_group password_group">
-            <label htmlFor="oldPassword">
-              <img src={lockIcon} alt="Lock" />
-            </label>
-            <div className="password_wrapper">
-              <input
-                id="oldPassword"
-                type={showOldPassword ? "text" : "password"}
-                name="oldPassword"
-                value={formData.oldPassword}
-                onChange={handleInputChange}
-                placeholder="Старый пароль"
-              />
-              <button
-                type="button"
-                className="eye_btn"
-                onClick={() => setShowOldPassword(!showOldPassword)}
-              >
-                <img src={showOldPassword ? eyeIcon : eyeOffIcon} alt="Toggle" />
-              </button>
-            </div>
-          </div>
+          {/* Passwords */}
+          {["old_password", "new_password", "new_password_repeat"].map((field, i) => {
+            const placeholders = ["Старый пароль", "Новый пароль", "Повторите новый пароль"];
+            const showStates = [showOldPassword, showNewPassword, showConfirmPassword];
+            const setShowStates = [setShowOldPassword, setShowNewPassword, setShowConfirmPassword];
+            return (
+              <div className="input_group password_group" key={i}>
+                <label htmlFor={field}>
+                  <img src={lockIcon} alt="Lock" />
+                </label>
+                <div className="password_wrapper">
+                  <input
+                    id={field}
+                    type={showStates[i] ? "text" : "password"}
+                    name={field}
+                    value={formData[field]}
+                    onChange={handleInputChange}
+                    placeholder={placeholders[i]}
+                  />
+                  <button
+                    type="button"
+                    className="eye_btn"
+                    onClick={() => setShowStates[i](!showStates[i])}
+                  >
+                    <img src={showStates[i] ? eyeIcon : eyeOffIcon} alt="Toggle" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
 
-          {/* New Password Input */}
-          <div className="input_group password_group">
-            <label htmlFor="newPassword">
-              <img src={lockIcon} alt="Lock" />
-            </label>
-            <div className="password_wrapper">
-              <input
-                id="newPassword"
-                type={showNewPassword ? "text" : "password"}
-                name="newPassword"
-                value={formData.newPassword}
-                onChange={handleInputChange}
-                placeholder="Новый пароль"
-              />
-              <button
-                type="button"
-                className="eye_btn"
-                onClick={() => setShowNewPassword(!showNewPassword)}
-              >
-                <img src={showNewPassword ? eyeIcon : eyeOffIcon} alt="Toggle" />
-              </button>
-            </div>
-          </div>
-
-          {/* Confirm Password Input */}
-          <div className="input_group password_group">
-            <label htmlFor="confirmPassword">
-              <img src={lockIcon} alt="Lock" />
-            </label>
-            <div className="password_wrapper">
-              <input
-                id="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleInputChange}
-                placeholder="Повторите новый пароль"
-              />
-              <button
-                type="button"
-                className="eye_btn"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              >
-                <img src={showConfirmPassword ? eyeIcon : eyeOffIcon} alt="Toggle" />
-              </button>
-            </div>
-          </div>
-
-          {/* Submit Button */}
           <button type="submit" className="submit_btn">
             Сохранить изменения
           </button>

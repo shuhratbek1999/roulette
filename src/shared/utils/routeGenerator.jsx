@@ -3,16 +3,23 @@ import { Routes, Route } from "react-router-dom";
 function useRouteGenerator(routes) {
   return (
     <Routes>
-      {routes.map((route) => {
-        if (
-          !route?.hasPermission?.length || route?.hasPermission?.includes(localStorage.getItem("role"))) {
-          if (Array.isArray(route.path)) {
-            return route.path.map((path) => (
-              <Route {...route} path={path} key={route.url}></Route>
-            ));
-          }
-          return <Route {...route} key={route.url}></Route>;
+      {routes.map((route, index) => {
+        if (Array.isArray(route.path)) {
+          return route.path.map((path, pIndex) => (
+            <Route
+              key={route.url || `${path}-${pIndex}`}
+              path={path}
+              element={route.element}
+            />
+          ));
         }
+        return (
+          <Route
+            key={route.url || index}
+            path={route.path}
+            element={route.element}
+          />
+        );
       })}
     </Routes>
   );

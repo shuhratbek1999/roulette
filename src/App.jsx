@@ -1,6 +1,6 @@
 import "react-quill/dist/quill.snow.css";
 import { BrowserRouter } from "react-router-dom";
-import JWTAuthProvider from "./auth/JWTAuthProvider";
+import { JWTAuthProvider } from "./auth/JWTAuthProvider";
 import { ConfigProvider } from "antd";
 import { QueryClient } from "react-query";
 import AppLayout from "./layouts/index";

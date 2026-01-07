@@ -1,1 +1,1 @@
-export const defaultPage = "/main/dashboard";
+export const defaultPage = "/main/profile";
