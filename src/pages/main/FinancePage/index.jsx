@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, message } from "antd";
 import Transaction from "./Transaction";
 import PageModal from "../../../components/PageModal";
@@ -8,6 +8,7 @@ import CustomSelect from "../../../components/CustomSelect";
 import copyIcon from "../../../assets/copy-icon.svg";
 import qrCode from "../../../assets/qr-code.svg";
 import "./index.style.scss";
+import jwtAxios from "../../../auth/jwt-api";
 
 const DEPOSIT_TABS = [
   { key: "BTC", label: "BTC", address: "Z38fh28fhs&HDFDSFHg7e2fh898efhe7hf927ehfduwfhwdfwdf", qr: qrCode },
@@ -38,6 +39,7 @@ const FinancePage = () => {
   const [walletPhone, setWalletPhone] = useState("");
   const [focusState, setFocusState] = useState({});
   const [errors, setErrors] = useState({ walletAddress: false, withdrawAmount: false, withdrawMethod: false });
+  const [user, setUser] = useState(null);
 
   /* ------------- FOCUS HANDLERS ------------- */
   const handleFocus = (key) => setFocusState(prev => ({ ...prev, [key]: true }));
@@ -74,10 +76,27 @@ const FinancePage = () => {
     setWithdrawAmount("");
     setWithdrawMethod("");
     setWalletBank("");
-    setWalletPhone(""); 
+    setWalletPhone("");
     setErrors({ walletAddress: false, withdrawAmount: false, withdrawMethod: false, walletBank: false, walletPhone: false });
     setModalType(null);
   };
+
+  const fetchMe = async () => {
+    try {
+      const res = await jwtAxios.post("/users/me");
+
+      if (res.data?.status) {
+        setUser(res.data.user);
+      }
+    } catch (err) {
+      console.error("User fetch error:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchMe();
+  }, []);
+
 
   return (
     <>
@@ -86,9 +105,14 @@ const FinancePage = () => {
           <h1>Мои финансы</h1>
           <div className="finance_wrap">
             <div className="total">
-              <b>0,00145463 BTC</b>
-              <span>≈ 13 137.71 ₽</span>
+              <b>
+                {user ? `${user.balance} BTC` : "— BTC"}
+              </b>
+              <span>
+                {user ? `≈ ${user.balance_rub} ₽` : "— ₽"}
+              </span>
             </div>
+
             <div className="tabs">
               <button onClick={() => setModalType("deposit")}>Пополнить</button>
               <button id="withdraw" onClick={() => setModalType("withdraw")}>Вывести</button>

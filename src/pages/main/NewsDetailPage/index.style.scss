@@ -33,6 +33,16 @@
     flex-direction: column;
     gap: 12px;
   }
+  .additional_photos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    img{
+      width: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+  }
 }
 
 

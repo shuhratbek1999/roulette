@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
-import "./index.style.scss";
+import React, { useState, useEffect, useCallback } from "react";
 import { Card } from "antd";
 import { Link } from "react-router-dom";
 import jwtAxios from "@/auth/jwt-api";
+import { getImageUrl, handleImageError } from "@/services/helper/imageHelper";
+import "./index.style.scss";
 
-import profileAvatar from "@/assets/profile-avatar.png";
 import usersAvatar from "@/assets/market_avatar.png";
 import referalImg from "@/assets/referal-img.png";
 import locationIcon from "@/assets/location-icon.svg";
@@ -18,17 +18,7 @@ const ProfilePage = () => {
   const [showCopyModal, setShowCopyModal] = useState(false);
   const [selectedCity, setSelectedCity] = useState(null);
 
-  useEffect(() => {
-    fetchProfile();
-    fetchTransactions();
-
-    const savedCity = localStorage.getItem("selectedCity");
-    if (savedCity) {
-      setSelectedCity(JSON.parse(savedCity));
-    }
-  }, []);
-
-
+  // Mock invited users data - should come from API in production
   const invitedUsers = [
     { name: "DOGtg", username: "@dogtguser", reward: null },
     { name: "DOGtg", username: "@dogtguser", reward: 50 },
@@ -36,20 +26,8 @@ const ProfilePage = () => {
     { name: "DOGtg", username: "@dogtguser", reward: 50 },
   ];
 
-  // Copy referral link
-  const handleCopy = async () => {
-    if (!profile?.referralLink) return;
-    try {
-      await navigator.clipboard.writeText(profile.referralLink);
-      setShowCopyModal(true);
-      setTimeout(() => setShowCopyModal(false), 2000);
-    } catch (err) {
-      console.error("Copy error:", err);
-    }
-  };
-
   // Fetch user profile
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async () => {
     try {
       const res = await jwtAxios.post("/users/me");
       if (res.data?.status) {
@@ -58,10 +36,10 @@ const ProfilePage = () => {
     } catch (err) {
       console.error("Profile fetch error:", err);
     }
-  };
+  }, []);
 
   // Fetch transactions
-  const fetchTransactions = async () => {
+  const fetchTransactions = useCallback(async () => {
     try {
       const res = await jwtAxios.get("/users/transactions/list", {
         params: { page_size: 50, prev_id: 0 },
@@ -72,15 +50,42 @@ const ProfilePage = () => {
     } catch (err) {
       console.error("Transactions fetch error:", err);
     }
+  }, []);
+
+  // Copy referral link to clipboard
+  const handleCopy = async () => {
+    if (!profile?.referralLink) return;
+    
+    try {
+      await navigator.clipboard.writeText(profile.referralLink);
+      setShowCopyModal(true);
+      setTimeout(() => setShowCopyModal(false), 2000);
+    } catch (err) {
+      console.error("Copy error:", err);
+    }
   };
 
+  // Load saved city from localStorage
+  useEffect(() => {
+    const savedCity = localStorage.getItem("selectedCity");
+    if (savedCity) {
+      setSelectedCity(JSON.parse(savedCity));
+    }
+  }, []);
+
+  // Fetch data on mount
   useEffect(() => {
     fetchProfile();
     fetchTransactions();
-  }, []);
+  }, [fetchProfile, fetchTransactions]);
 
-
-  if (!profile) return <p>Loading...</p>;
+  if (!profile) {
+    return (
+      <section className="profile">
+        <p>Loading...</p>
+      </section>
+    );
+  }
 
   return (
     <section className="profile">
@@ -89,9 +94,10 @@ const ProfilePage = () => {
         <h1 className="profile_title">Мой профиль</h1>
         <div className="profile_info">
           <img
-            src={profile.photo || profileAvatar}
+            src={getImageUrl(profile.photo, null)}
             alt="User profile avatar"
             className="avatar"
+            onError={(e) => handleImageError(e, null)}
           />
           <div className="profile_info-wrap">
             <div className="info">
@@ -172,9 +178,7 @@ const ProfilePage = () => {
                     <img src={clockIcon} alt="Clock icon" />
                   )}
                 </div>
-                {index < invitedUsers.length - 1 && (
-                  <div className="line"></div>
-                )}
+                {index < invitedUsers.length - 1 && <div className="line" />}
               </React.Fragment>
             ))}
           </div>

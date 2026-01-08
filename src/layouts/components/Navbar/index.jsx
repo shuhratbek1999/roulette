@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { Header } from "antd/es/layout/layout";
 import { Link, useLocation } from "react-router-dom";
 import jwtAxios from "@/auth/jwt-api";
 import { useNotificationStore } from "@/data/notificationStore";
 import { getRouteMeta } from "@/shared/routes/helper";
+import { getImageUrl, handleImageError } from "@/services/helper/imageHelper";
 import menuItems from "@/pages/menuItems";
 import "./index.style.scss";
 
@@ -15,7 +16,6 @@ import walletIcon from "../../../assets/wallet.svg";
 import locationIcon from "../../../assets/location-icon.svg";
 import headsetIcon from "../../../assets/headset.svg";
 import notificationIcon from "../../../assets/notification.svg";
-import headAvatar from "../../../assets/head-avatar.png";
 import plusIcon from "../../../assets/plus.svg";
 
 export default function Navbar() {
@@ -26,35 +26,30 @@ export default function Navbar() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
-
   const [user, setUser] = useState(null);
-  const [selectedCity, setSelectedCity] = useState("—");
   const [city, setCity] = useState(null);
 
   const { notifications, setNotifications } = useNotificationStore();
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
-  /* ---------------- FETCH USER ---------------- */
-  const fetchMe = async () => {
+  // Fetch user data
+  const fetchMe = useCallback(async () => {
     try {
       const res = await jwtAxios.post("/users/me");
       if (res.data?.status) {
         setUser(res.data.user);
-        setSelectedCity(res.data.user.city_id ? `Город #${res.data.user.city_id}` : "Не выбран");
       }
     } catch (err) {
       console.error("User fetch error:", err);
     }
-  };
-
-  useEffect(() => {
-    fetchMe();
   }, []);
 
-  const handleCitySelect = (city) => {
-    setCity(city);
-    localStorage.setItem("selectedCity", JSON.stringify(city));
-  };
+  // Refetch user data when pathname changes
+  useEffect(() => {
+    fetchMe();
+  }, [fetchMe, pathname]);
+
+  // Load saved city from localStorage
   useEffect(() => {
     const savedCity = localStorage.getItem("selectedCity");
     if (savedCity) {
@@ -62,15 +57,20 @@ export default function Navbar() {
     }
   }, []);
 
-
+  // Handle city selection
+  const handleCitySelect = (newCity) => {
+    setCity(newCity);
+    localStorage.setItem("selectedCity", JSON.stringify(newCity));
+  };
 
   const balanceRub = user?.balance_rub ?? 0;
   const username = user?.username ?? "—";
-  const avatar = user?.photo || headAvatar;
+  const avatar = getImageUrl(user?.photo, null);
 
   return (
     <>
       <Header className="header">
+        {/* Desktop Header */}
         <div className="head_wrap">
           <Link to="/main/home" className="logo">
             <img src={logo} alt="Logo" />
@@ -85,7 +85,7 @@ export default function Navbar() {
 
             <div className="city_tab">
               <button onClick={() => setIsModalOpen(true)} className="head_btn">
-                <img src={locationIcon} />
+                <img src={locationIcon} alt="Location" />
                 {city ? city.name : "Выбрать город"}
               </button>
             </div>
@@ -103,23 +103,32 @@ export default function Navbar() {
             </button>
 
             <Link to="/main/profile" className="head_btn" id="profileTab">
-              <img src={avatar} alt="Avatar" className="avatar" />
+              <img 
+                src={avatar} 
+                alt="Avatar" 
+                className="avatar"
+                onError={(e) => handleImageError(e, null)}
+              />
               {username}
             </Link>
           </div>
         </div>
 
-        {/* ---------------- MOBILE ---------------- */}
+        {/* Mobile Header */}
         <div className="head_mob">
           <div className="left">
             <Link to="/main/profile" className="head_avatar" id="profileTab">
-              <img src={avatar} alt="Avatar" className="avatar" />
+              <img 
+                src={avatar} 
+                alt="Avatar" 
+                className="avatar"
+                onError={(e) => handleImageError(e, null)}
+              />
             </Link>
 
             {isHome && (
               <div className="profile_name">
                 <b>{username}</b>
-
                 <Link to="/main/finance" className="wallet_wrap" id="walletBtn">
                   <div className="head_wallet">
                     <img src={walletIcon} alt="wallet" />
@@ -148,7 +157,7 @@ export default function Navbar() {
         </div>
       </Header>
 
-      {/* ---------------- MODALS ---------------- */}
+      {/* Modals */}
       <CityModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -165,4 +174,3 @@ export default function Navbar() {
     </>
   );
 }
-

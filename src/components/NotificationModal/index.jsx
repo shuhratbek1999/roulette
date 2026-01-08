@@ -1,17 +1,24 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./index.style.scss";
 import readIcon from "@/assets/read-icon.svg";
 import PageModal from "../PageModal";
 import { useNotificationStore } from "@/data/notificationStore";
 
 const NotificationModal = ({ isOpen, onClose }) => {
-  const { notifications, markAllRead } = useNotificationStore();
+  const { notifications, loading, error, fetchNotifications, markAllRead } = useNotificationStore();
   const [confirmOpen, setConfirmOpen] = useState(false);
+
+  // Fetch notifications when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      fetchNotifications(50, true);
+    }
+  }, [isOpen, fetchNotifications]);
 
   if (!isOpen) return null;
 
   const handleMarkAllRead = () => {
-    markAllRead();  
+    markAllRead();
     setConfirmOpen(false);
     onClose();
   };
@@ -31,7 +38,15 @@ const NotificationModal = ({ isOpen, onClose }) => {
           </div>
 
           <div className="notification_body">
-            {notifications.map(item => (
+            {loading && <div className="loading">Загрузка...</div>}
+
+            {error && <div className="error">Ошибка: {error}</div>}
+
+            {!loading && !error && notifications.length === 0 && (
+              <div className="empty">Нет уведомлений</div>
+            )}
+
+            {!loading && !error && notifications.map(item => (
               <div
                 key={item.id}
                 className={`item ${!item.isRead ? "new" : ""}`}

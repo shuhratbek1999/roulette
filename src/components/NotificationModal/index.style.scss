@@ -67,6 +67,9 @@
     &::-webkit-scrollbar{
       display: none;
     }
+    .empty{
+      color: #FFF;
+    }
     .item{
       position: relative;
       display: flex;

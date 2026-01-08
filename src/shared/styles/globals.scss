@@ -128,7 +128,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 24px;
-  overflow: visible; 
+  overflow: visible;
 }
 
 a {
@@ -190,15 +190,21 @@ ul li {
   }
 }
 
+.empty {
+  color: #FFF;
+}
+
 
 @media screen and (max-width: 776px) {
-  body{
+  body {
     padding: 0;
-    &::after{
+
+    &::after {
       display: none;
     }
   }
-  .ant-card .ant-card-body{
-    padding: 16px;  
-  }   
+
+  .ant-card .ant-card-body {
+    padding: 16px;
+  }
 }

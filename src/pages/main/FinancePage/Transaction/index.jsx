@@ -11,7 +11,7 @@ const Transaction = () => {
 
   const fetchTransactions = async () => {
     try {
-      const res = await jwtAxios.get("/kek/users/transactions/list", {
+      const res = await jwtAxios.get("/users/transactions/list", {
         params: {
           page_size: 50,
           prev_id: 0,

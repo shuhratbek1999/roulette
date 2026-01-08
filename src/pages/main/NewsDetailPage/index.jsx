@@ -1,21 +1,65 @@
-import React from "react";
-import { useParams } from "react-router-dom";
-import { newsData } from "@/data/newsData";
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { getArticleById } from "@/services/api/articles";
+import { getImageUrl } from "@/services/helper/imageHelper";
 import "./index.style.scss";
 import calendarIcon from "@/assets/calendar.svg";
 import caretLeft from "@/assets/caret-left.svg";
-import { useNavigate } from "react-router-dom";
 
 const NewsDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [article, setArticle] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const newsItem = newsData.find(
-    (item) => item.id === Number(id)
-  );
+  useEffect(() => {
+    const fetchArticle = async () => {
+      try {
+        setLoading(true);
+        const response = await getArticleById(Number(id));
 
-  if (!newsItem) {
-    return <h2>Новость не найдена</h2>;
+        if (response.status && response.article) {
+          setArticle(response.article);
+        } else {
+          setError("Новость не найдена");
+        }
+      } catch (err) {
+        console.error("Error loading article:", err);
+        setError("Ошибка загрузки новости");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (id) {
+      fetchArticle();
+    }
+  }, [id]);
+
+  // Format Unix timestamp to readable date
+  const formatDate = (timestamp) => {
+    const date = new Date(timestamp * 1000);
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
+    return `${day}.${month}.${year}`;
+  };
+
+  if (loading) {
+    return (
+      <div className="content_wrap">
+        <div className="loading">Загрузка...</div>
+      </div>
+    );
+  }
+
+  if (error || !article) {
+    return (
+      <div className="content_wrap">
+        <div className="error">{error || "Новость не найдена"}</div>
+      </div>
+    );
   }
 
   return (
@@ -29,16 +73,30 @@ const NewsDetailPage = () => {
         </div>
         <img
           className="news_banner"
-          src={newsItem.banner}
-          alt={newsItem.title}
+          src={getImageUrl(article.photos?.[0])}
+          alt={article.name}
         />
         <div className="body">
-          <h1>{newsItem.title}</h1>
+          <h1>{article.name}</h1>
           <span className="news_date">
             <img src={calendarIcon} alt="calendar icon" />
-            {newsItem.date}
+            {formatDate(article.date)}
           </span>
-          <p className="news_text">{newsItem.text}</p>
+          <p className="news_text">{article.content}</p>
+
+          {/* Additional photos if any */}
+          {article.photos && article.photos.length > 1 && (
+            <div className="additional_photos">
+              {article.photos.slice(1).map((photoUuid, index) => (
+                <img
+                  key={index}
+                  src={getImageUrl(photoUuid)}
+                  alt={`${article.name} - photo ${index + 2}`}
+                  className="additional_photo"
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

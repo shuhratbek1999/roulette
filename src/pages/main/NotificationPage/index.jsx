@@ -1,9 +1,14 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useEffect } from "react";
 import "./index.style.scss";
 import { useNotificationStore } from "@/data/notificationStore";
 
 const NotificationPage = () => {
-  const { notifications } = useNotificationStore();
+  const { notifications, loading, error, fetchNotifications } = useNotificationStore();
+
+  // Fetch notifications on mount
+  useEffect(() => {
+    fetchNotifications(50, true);
+  }, [fetchNotifications]);
 
   const dayOrder = (day) => {
     if (day === "Сегодня") return 0;
@@ -30,7 +35,15 @@ const NotificationPage = () => {
     <section className="notification">
       <div className="notification_content">
         <div className="notification_body">
-          {sortedNotifications.map((item) => {
+          {loading && <div className="loading">Загрузка...</div>}
+
+          {error && <div className="error">Ошибка: {error}</div>}
+
+          {!loading && !error && sortedNotifications.length === 0 && (
+            <div className="empty">Нет уведомлений</div>
+          )}
+
+          {!loading && !error && sortedNotifications.map((item) => {
             const showDay = item.day !== lastDay;
             lastDay = item.day;
 
@@ -52,3 +65,4 @@ const NotificationPage = () => {
 };
 
 export default NotificationPage;
+

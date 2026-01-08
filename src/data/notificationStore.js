@@ -1,43 +1,45 @@
 import { create } from "zustand";
+import { getNotifications } from "@/services/api/notifications";
 
-export const useNotificationStore = create((set) => ({
-  notifications: [
-    {
-      id: 1,
-      isRead: false,
-      text: "Поздравляем! Вы заняли 4-е место в лоттереи от магазина “Юность. Напишите магазину чтобы получить свой приз.",
-      time: "16:40",
-      day: "Сегодня",
-    },
-    {
-      id: 2,
-      isRead: false,
-      text: "Поздравляем! Вы заняли 4-е место в лоттереи от магазина “Юность. Напишите магазину чтобы получить свой приз.",
-      time: "16:40",
-      day: "Вчера",
-    },
-    {
-      id: 3,
-      isRead: true,
-      text: "Поздравляем! Вы заняли 4-е место в лоттереи от магазина “Юность. Напишите магазину чтобы получить свой приз.",
-      time: "16:40",
-      day: "22.10.2025",
-    },
-    {
-      id: 4,
-      isRead: true,
-      text: "Поздравляем! Вы заняли 4-е место в лоттереи от магазина “Юность. Напишите магазину чтобы получить свой приз.",
-      time: "16:40",
-      day: "22.10.2025",
-    },
-    {
-      id: 5,
-      isRead: true,
-      text: "Поздравляем! Вы заняли 4-е место в лоттереи от магазина “Юность. Напишите магазину чтобы получить свой приз.",
-      time: "16:40",
-      day: "21.10.2025",
-    },
-  ],
+export const useNotificationStore = create((set, get) => ({
+  notifications: [],
+  loading: false,
+  error: null,
+  hasMore: true,
+  prevId: 0,
+
+  // Fetch notifications from API
+  fetchNotifications: async (pageSize = 50, reset = false) => {
+    set({ loading: true, error: null });
+    
+    try {
+      const currentPrevId = reset ? 0 : get().prevId;
+      const response = await getNotifications(pageSize, currentPrevId);
+      
+      const newNotifications = response.data || [];
+      
+      set((state) => ({
+        notifications: reset 
+          ? newNotifications 
+          : [...state.notifications, ...newNotifications],
+        loading: false,
+        hasMore: newNotifications.length === pageSize,
+        prevId: newNotifications.length > 0 
+          ? newNotifications[newNotifications.length - 1].id 
+          : currentPrevId,
+      }));
+    } catch (error) {
+      set({ 
+        loading: false, 
+        error: error.message || "Ошибка загрузки уведомлений" 
+      });
+    }
+  },
+
+  // Refresh notifications (reset and fetch)
+  refreshNotifications: async () => {
+    await get().fetchNotifications(50, true);
+  },
 
   setNotifications: (notifications) => set({ notifications }),
 
