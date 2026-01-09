@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import shopService from "../../../services/api/shopService";
 import "./index.style.scss";
-import { Card } from "antd";
+import { Card, Spin, Alert } from "antd";
 import ProductCard from "@/components/ProductCard";
 import ShopRules from "./ShopRules";
 import ShopReviews from "./ShopReviews";
@@ -11,6 +13,10 @@ import CustomSelect from "../../../components/CustomSelect";
 import CustomInputTags from "../../../components/CustomInputTags";
 
 const ShopDetailPage = () => {
+  const { id } = useParams();
+  const [shop, setShop] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
   const [open, setOpen] = useState(false);
   const [focusState, setFocusState] = useState({});
@@ -18,10 +24,22 @@ const ShopDetailPage = () => {
 
   // Tabs
   const tabs = [
-    { label: "Товары", component: <ProductCard /> },
-    { label: "Отзывы", component: <ShopReviews /> },
-    { label: "Правила", component: <ShopRules /> },
-    { label: "Рулетки", component: <RouletsCards /> },
+    {
+      label: "Товары",
+      component: <ProductCard shopId={id} />,
+    },
+    {
+      label: "Отзывы",
+      component: <ShopReviews shopId={id} />,
+    },
+    {
+      label: "Правила",
+      component: <ShopRules rules={shop?.rules} />,
+    },
+    {
+      label: "Рулетки",
+      component: <RouletsCards shopId={id} />,
+    },
   ];
 
   // Form data
@@ -30,6 +48,32 @@ const ShopDetailPage = () => {
     city: "",
     district: "",
   });
+
+  useEffect(() => {
+    if (id) {
+      fetchShopDetails();
+    }
+  }, [id]);
+
+  const fetchShopDetails = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const data = await shopService.getShopById(id);
+
+      if (data.status && data.shop) {
+        setShop(data.shop);
+      } else {
+        setError(data.message || "Магазин маълумотларини олишда хато");
+      }
+    } catch (err) {
+      console.error("Fetch shop error:", err);
+      setError("Серверга уланишда муаммо");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   /* HANDLERS */
   const handleFocus = (key) =>
@@ -41,18 +85,6 @@ const ShopDetailPage = () => {
   const handleFormChange = (field, value) =>
     setFormData((prev) => ({ ...prev, [field]: value }));
 
-
-  /* SELECT OPTIONS */
-  const CITY_OPTIONS = [
-    { value: "barnaul", label: "Барнаул" },
-    { value: "moscow", label: "Москва" },
-  ];
-
-  const DISTRICT_OPTIONS = [
-    { value: "industrial", label: "Индустриальный район" },
-    { value: "industrial2", label: "Индустриальный 2" },
-  ];
-
   // Submit handler
   const handleSubmit = () => {
     setProductTags([]);
@@ -62,6 +94,7 @@ const ShopDetailPage = () => {
     });
     setOpen(false);
   };
+
   const clearTab = () => {
     setProductTags([]);
     setFormData({
@@ -70,12 +103,64 @@ const ShopDetailPage = () => {
     });
   };
 
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <Spin size="large" />
+        <p>Юкланмоқда...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <Alert message="Хато" description={error} type="error" showIcon />
+      </div>
+    );
+  }
+
+  if (!shop) {
+    return (
+      <div className="no-shop">
+        <Alert
+          message="Магазин топилмади"
+          description="Узр, бу магазин мавжуд эмас ёки ўчирилган"
+          type="warning"
+          showIcon
+        />
+      </div>
+    );
+  }
+
   return (
     <section className="shop_detail">
       <div className="content_wrap">
-        <ShopBanner />
-        <button className="filter_btn" onClick={() => setOpen(true)}>Фильтры</button>
+        <ShopBanner
+          banner={shop.banner}
+          photo={shop.photo}
+          shopName={shop.username}
+          description={shop.short_description}
+          statusText={shop.status_text}
+          isStopped={shop.is_stopped}
+        />
+
+        <button className="filter_btn" onClick={() => setOpen(true)}>
+          Фильтры
+        </button>
+
         <Card className="content_card">
+          <div className="shop_header">
+            <h1>{shop.username}</h1>
+            <div className="shop_meta">
+              <span
+                className={`status ${shop.is_stopped ? "stopped" : "active"}`}
+              >
+                {shop.status_text}
+              </span>
+            </div>
+          </div>
+
           <div className="category_tabs">
             {tabs.map((tab, index) => (
               <button
@@ -87,9 +172,8 @@ const ShopDetailPage = () => {
               </button>
             ))}
           </div>
-          <div className="content">
-            {tabs[activeTab].component}
-          </div>
+
+          <div className="content">{tabs[activeTab].component}</div>
         </Card>
       </div>
 
@@ -118,7 +202,10 @@ const ShopDetailPage = () => {
             onChange={(v) => handleFormChange("city", v)}
             onFocus={() => handleFocus("city")}
             onBlur={() => handleBlur("city")}
-            options={CITY_OPTIONS}
+            options={[
+              { value: "barnaul", label: "Барнаул" },
+              { value: "moscow", label: "Москва" },
+            ]}
           />
           <CustomSelect
             label="Любой район"
@@ -127,7 +214,10 @@ const ShopDetailPage = () => {
             onChange={(v) => handleFormChange("district", v)}
             onFocus={() => handleFocus("district")}
             onBlur={() => handleBlur("district")}
-            options={DISTRICT_OPTIONS}
+            options={[
+              { value: "industrial", label: "Индустриальный район" },
+              { value: "industrial2", label: "Индустриальный 2" },
+            ]}
           />
         </div>
       </PageModal>

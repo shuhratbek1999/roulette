@@ -1,20 +1,56 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import shopService from "../../services/api/shopService";
 import starIcon from "../../assets/star-filled.svg";
 import xIcon from "../../assets/x-icon.svg";
-import shopData from "../../data/shopData";
 import "./index.style.scss";
 
 const ShopCard = () => {
-  const [categories, setCategories] = useState([
-    "Товар",
-    "Город",
-    "Район",
-  ]);
+  const [categories, setCategories] = useState(["Товар", "Город", "Район"]);
+  const [shops, setShops] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetchShops();
+  }, []);
+
+  const fetchShops = async () => {
+    try {
+      setLoading(true);
+      const data = await shopService.getShopsList(50, 0);
+
+      if (data.status && data.shops) {
+        setShops(data.shops);
+      }
+    } catch (err) {
+      console.error("Error fetching shops:", err);
+      setError("Магазинларни юклашда хато");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleDeleteCategory = (index) => {
     setCategories((prev) => prev.filter((_, i) => i !== index));
   };
+
+  if (loading) {
+    return (
+      <div className="shop_cards">
+        <div className="loading">Юкланмоқда...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="shop_cards">
+        <div className="error">{error}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="shop_cards">
       <div className="category_list">
@@ -32,24 +68,25 @@ const ShopCard = () => {
       </div>
 
       <div className="cards">
-        {shopData.map((item) => (
-          <Link to={`/main/shop/${item.id}`} className="card">
-            <img src={item.banner} alt="market avatar" className="avatar" />
+        {shops.map((shop) => (
+          <Link to={`/main/shop/${shop.id}`} className="card" key={shop.id}>
+            <img
+              src={shop.banner || "https://via.placeholder.com/300x200"}
+              alt="market avatar"
+              className="avatar"
+            />
 
             <div className="info">
-              <h4>
-                {item.name}
-              </h4>
-              <p>{item.text}</p>
+              <h4>{shop.username}</h4>
+              <p>{shop.short_description || "Тавсиф мавжуд эмас"}</p>
               <div className="rating">
                 <img src={starIcon} alt="Star icon" />
-                <b>{item.rating}</b>
+                <b>{shop.status_text}</b>
               </div>
             </div>
           </Link>
         ))}
       </div>
-
     </div>
   );
 };
