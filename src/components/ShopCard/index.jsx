@@ -5,6 +5,16 @@ import starIcon from "../../assets/star-filled.svg";
 import xIcon from "../../assets/x-icon.svg";
 import "./index.style.scss";
 
+const getImageUrl = (uuid) => {
+  if (!uuid) return null;
+
+  if (uuid.startsWith("http")) {
+    return uuid;
+  }
+
+  return `https://messenger-app.cc/kek/files/get?uuid=${uuid}`;
+};
+
 const ShopCard = () => {
   const [categories, setCategories] = useState(["Товар", "Город", "Район"]);
   const [shops, setShops] = useState([]);
@@ -21,7 +31,11 @@ const ShopCard = () => {
       const data = await shopService.getShopsList(50, 0);
 
       if (data.status && data.shops) {
-        setShops(data.shops);
+        const formattedShops = data.shops.map((shop) => ({
+          ...shop,
+          bannerUrl: getImageUrl(shop.banner),
+        }));
+        setShops(formattedShops);
       }
     } catch (err) {
       console.error("Error fetching shops:", err);
@@ -33,6 +47,12 @@ const ShopCard = () => {
 
   const handleDeleteCategory = (index) => {
     setCategories((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleImageError = (e, fallbackSrc) => {
+    if (e.target.src !== fallbackSrc) {
+      e.target.src = fallbackSrc;
+    }
   };
 
   if (loading) {
@@ -71,9 +91,12 @@ const ShopCard = () => {
         {shops.map((shop) => (
           <Link to={`/main/shop/${shop.id}`} className="card" key={shop.id}>
             <img
-              src={shop.banner || "https://via.placeholder.com/300x200"}
+              src={shop.bannerUrl || "https://via.placeholder.com/300x200"}
               alt="market avatar"
               className="avatar"
+              onError={(e) =>
+                handleImageError(e, "https://via.placeholder.com/300x200")
+              }
             />
 
             <div className="info">

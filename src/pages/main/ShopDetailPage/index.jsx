@@ -61,6 +61,7 @@ const ShopDetailPage = () => {
       setError(null);
 
       const data = await shopService.getShopById(id);
+      console.log(data, "dataaa");
 
       if (data.status && data.shop) {
         setShop(data.shop);
@@ -150,17 +151,6 @@ const ShopDetailPage = () => {
         </button>
 
         <Card className="content_card">
-          <div className="shop_header">
-            <h1>{shop.username}</h1>
-            <div className="shop_meta">
-              <span
-                className={`status ${shop.is_stopped ? "stopped" : "active"}`}
-              >
-                {shop.status_text}
-              </span>
-            </div>
-          </div>
-
           <div className="category_tabs">
             {tabs.map((tab, index) => (
               <button
